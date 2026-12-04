@@ -1,0 +1,44 @@
+name: Deploy Naturkoll to Firebase
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'firebase.json'
+      - '.github/workflows/firebase-hosting.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: naturkoll-firebase-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare static site
+        run: |
+          mkdir -p dist
+          cp index.html dist/index.html
+      - name: Install Firebase CLI
+        run: npm install --global firebase-tools@14
+      - name: Deploy hosting only
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          set -euo pipefail
+          test -n "$FIREBASE_SERVICE_ACCOUNT" || { echo "Missing FIREBASE_SERVICE_ACCOUNT secret"; exit 1; }
+          umask 077
+          credentials="$(mktemp "$RUNNER_TEMP/naturkoll-XXXXXX.json")"
+          trap 'rm -f "$credentials"' EXIT
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$credentials"
+          unset FIREBASE_SERVICE_ACCOUNT
+          export GOOGLE_APPLICATION_CREDENTIALS="$credentials"
+          firebase deploy --only hosting --project naturkoll-c693f --non-interactive
