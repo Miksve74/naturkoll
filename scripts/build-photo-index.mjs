@@ -3,6 +3,16 @@ import fs from 'node:fs/promises';
 const html=await fs.readFile('index.html','utf8');
 const names=JSON.parse(html.match(/const names = (\{[^\n]*\});/)[1]);
 const aliases=JSON.parse(html.match(/const aliases=(\{[^\n]*\});/)[1]);
+// Supplement the existing editorial catalogue with licensed national species records.
+try{
+  const catalog=JSON.parse(await fs.readFile('bird-catalog.json','utf8'));
+  if(catalog.schema===1&&catalog.doi==='https://doi.org/10.5878/ffrv-6x57'){
+    for(const [k,v] of Object.entries(catalog.species||{})){
+      const canonical=names[k]?k:Object.keys(aliases).find(n=>aliases[n].includes(k))||k;
+      if(/^[A-Z][a-z]+ [a-z][a-z-]+$/.test(canonical)&&v?.name&&!names[canonical])names[canonical]=v.name;
+    }
+  }
+}catch(e){console.warn('National catalogue not yet available; indexing editorial catalogue only.')}
 const keys=Object.keys(names);
 let old={photos:{}};try{old=JSON.parse(await fs.readFile('photo-index.json','utf8'))}catch{}
 const refresh=process.argv.includes('--refresh');
