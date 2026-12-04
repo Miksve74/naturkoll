@@ -22,7 +22,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,9 +33,10 @@ jobs:
       - name: Build or reuse photo index
         env:
           REFRESH_IMAGES: ${{ inputs.refresh_images }}
+          COMPLETE_INDEX: ${{ github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Complete Naturkoll photo index') }}
         run: |
           set -euo pipefail
-          if [ ! -f photo-index.json ] || [ "$REFRESH_IMAGES" = "true" ]; then
+          if [ ! -f photo-index.json ] || [ "$REFRESH_IMAGES" = "true" ] || [ "$COMPLETE_INDEX" = "true" ]; then
             if node scripts/build-photo-index.mjs; then
               git config user.name "github-actions[bot]"
               git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
