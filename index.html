@@ -123,6 +123,7 @@
     }
 
     .guideItem small{display:block}.guideItem .thumb{font-size:21px;color:var(--green)}.birdphoto{padding:0;overflow:hidden}.birdphoto img{width:100%;height:100%;object-fit:contain;display:block}.gallery button img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.gallery button[aria-pressed=true]{outline:3px solid var(--green);outline-offset:1px}.credit a{overflow-wrap:anywhere}.guideSection{margin-top:14px}.guideSection h3{margin-bottom:5px}.calendar{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:12px 0}.calendar div{display:grid;gap:4px;text-align:center;font-size:10px;color:var(--muted)}.calendar i{display:block;background:var(--green);height:22px;border-radius:4px}.calendar div[aria-label]{cursor:default}.dialoghead{position:sticky;top:0;background:#fff;z-index:2}.dialogbody{overflow-wrap:anywhere}dialog{max-height:92dvh;overflow:auto}.hotspot:hover{border-color:var(--green-2)}.guideActions .fav{color:#8b6500}.sourceNote{font-size:12px;color:var(--muted);margin-top:8px}.pill{white-space:normal}.rarecards .rarecard h4{overflow-wrap:anywhere}
+    .historyControls{display:flex;align-items:end;gap:8px;flex-wrap:wrap}.historyControls label{min-width:110px}.longchart{max-height:420px;overflow:auto;padding-right:8px}.distGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.distMap{height:250px;background:#e4ede3;border-radius:12px;overflow:hidden;z-index:0}.guideItem .thumb{padding:0}.thumb img{width:100%;height:100%;object-fit:cover;display:block}.coveragebar{height:8px;border-radius:5px;background:#e6efe6;overflow:hidden;margin:8px 0}.coveragebar i{display:block;height:100%;background:#76a984}.covernum{font-size:20px;font-weight:700}.catalogTools button{font-size:12px}.guideItem small{overflow-wrap:anywhere}@media(max-width:600px){.distGrid{grid-template-columns:1fr}.distMap{height:220px}}
   </style>
 </head>
 <body>
@@ -140,7 +141,7 @@
       <p>Upptäck naturen omkring dig</p>
     </div>
   </div>
-  <span class="version">v0.5</span>
+  <span class="version">v0.6</span>
 </header>
 
 <main>
@@ -211,22 +212,23 @@
             <h3>Historik &amp; säsong</h3>
             <p class="muted" id="historyScope">Jämför rapporterade fynd över tid.</p>
           </div>
-          <button id="historyLoad" type="button" class="secondary" disabled>Visa 10 års historik</button>
+          <div class="historyControls"><label>Historikperiod<select id="historyYears"><option value="5">5 år</option><option value="10" selected>10 år</option><option value="25">25 år</option><option value="50">50 år</option><option value="all">Alla år med årtal</option></select></label><button id="historyLoad" type="button" class="secondary" disabled>Visa historik</button></div>
         </div>
         <div class="historygrid">
           <div>
             <h3>Fynd per år</h3>
-            <div id="yearChart" class="chart"><p class="muted">Välj område eller art och tryck på knappen.</p></div>
+            <div id="yearChart" class="chart longchart"><p class="muted">Välj område eller art och tryck på knappen.</p></div>
           </div>
           <div>
             <h3>Fynd per månad</h3>
-            <div id="monthChart" class="chart"><p class="muted">Sammanlagt under samma tio kalenderår.</p></div>
+            <div id="monthChart" class="chart"><p class="muted">Sammanlagt under den valda historikperioden.</p></div>
           </div>
         </div>
-        <div class="seasonCompare" id="seasonCompare" hidden></div>
+        <div class="seasonCompare" id="seasonCompare" hidden></div><div class="panelbody" id="historyCoverage" hidden></div>
         <p class="subnote" id="historyNote">Rapporteringsaktivitet och datatäckning varierar över tid. Graferna visar inte populationsstorlek.</p>
       </section>
 
+      <section class="panel details"><div class="panelhead"><div><h3>Historisk utbredning</h3><p class="muted">Jämför rapporterade fynd från två årtionden i valt område och för vald art.</p></div><button id="distributionLoad" class="secondary" type="button" disabled>Jämför kartor</button></div><div class="panelbody"><div class="historyControls"><label>Äldre period<select id="decadeA"></select></label><label>Nyare period<select id="decadeB"></select></label></div><div id="distributionStatus" class="muted">Välj art eller område och två årtionden.</div><div class="distGrid"><div><h3 id="distTitleA">Äldre period</h3><div id="distMapA" class="distMap"></div></div><div><h3 id="distTitleB">Nyare period</h3><div id="distMapB" class="distMap"></div></div></div><p class="muted">Högst 300 fynd per period. Kartorna visar ett urval av rapporterade fynd i grova rutor, inte artens fullständiga utbredning.</p></div></section>
       <section class="panel details">
         <div class="panelhead">
           <div>
@@ -275,12 +277,12 @@
         <div class="panelhead">
           <div>
             <h3>Artkatalog</h3>
-            <p class="muted">226 arter med individuella kännetecken, miljö och säsong. Bilder hämtas först när du öppnar artkortet.</p>
+            <p class="muted">226 arter med individuella kännetecken, miljö och säsong. Indexerade foton visas i katalogen, övriga bildkällor söks när du öppnar artkortet.</p>
           </div>
         </div>
-        <div class="catalogTools">
+        <div class="panelbody" id="photoCoverage"><p class="muted">Kontrollerar bildindex…</p></div><div class="catalogTools">
           <input id="guideFilter" placeholder="Sök i artkatalogen, t.ex. havsörn">
-          <button id="guideOnlyFav" type="button" class="secondary">Visa favoriter</button>
+          <button id="guideOnlyFav" type="button" class="secondary">Visa favoriter</button><button id="guideMissingPhotos" type="button" class="secondary" disabled>Visa arter utan indexbild</button>
         </div>
         <div class="guideList" id="guideList"><p class="empty">Laddar artkatalog…</p></div>
       </section>
@@ -332,7 +334,7 @@ const guideProfiles = {"Talgoxe":{"id":"Svart huvud, vita kinder och gul buk med
 const aliases={"Corvus cornix":["Corvus corone cornix"],"Dendrocopos minor":["Dryobates minor"],"Accipiter gentilis":["Astur gentilis"],"Corvus monedula":["Coloeus monedula"],"Sylvia borin":[],"Curruca communis":["Sylvia communis"],"Curruca curruca":["Sylvia curruca"],"Lyrurus tetrix":["Tetrao tetrix"],"Calidris pugnax":["Philomachus pugnax"],"Tetrastes bonasia":["Bonasa bonasia"],"Hydroprogne caspia":["Sterna caspia"],"Thalasseus sandvicensis":["Sterna sandvicensis"],"Sternula albifrons":["Sterna albifrons"],"Mareca penelope":["Anas penelope"],"Mareca strepera":["Anas strepera"],"Spatula clypeata":["Anas clypeata"],"Spatula querquedula":["Anas querquedula"],"Linaria cannabina":["Carduelis cannabina"],"Linaria flavirostris":["Carduelis flavirostris"],"Acanthis flammea":["Carduelis flammea"],"Cyanistes caeruleus":["Parus caeruleus"],"Poecile cinctus":["Parus cinctus"],"Mergellus albellus":["Mergus albellus"]};
 function catalogKey(s){return names[s]?s:Object.keys(aliases).find(k=>aliases[k].includes(s))||s}
 const allowedPhotoLicenses=new Set(['cc0','cc-by','cc-by-sa']);
-const galleryCache=new Map();
+const galleryCache=new Map();let photoIndex=null,onlyMissing=false,distController=null,distMaps=null;
 function speciesLabel(r){
   return names[catalogKey(r.species)] || names[catalogKey(r.canonicalName)] || r.vernacularName || r.species || r.scientificName || 'Obestämd art';
 }
@@ -380,14 +382,14 @@ function clearOutputs(){
 }
 
 function invalidateOptionalPanels(){
-  currentQuery=null;recentController?.abort();recentController=null;$('recentLoad').disabled=true;$('recentList').replaceChildren(node('p','Hämtas vid behov. GBIF kan ligga efter Artportalen.','muted'));
+  currentQuery=null;distController?.abort();distController=null;$('distributionLoad').disabled=true;$('distributionStatus').textContent='Välj art eller område och två årtionden.';if(distMaps)distMaps.forEach(x=>x.layer.clearLayers());$('historyCoverage').hidden=true;recentController?.abort();recentController=null;$('recentLoad').disabled=true;$('recentList').replaceChildren(node('p','Hämtas vid behov. GBIF kan ligga efter Artportalen.','muted'));
   historyController?.abort(); historyController = null;
   rareController?.abort(); rareController = null;
   $('historyLoad').disabled = true;
   $('rareLoad').disabled = true;
   $('historyScope').textContent = 'Jämför rapporterade fynd över tid.';
-  $('yearChart').replaceChildren(node('p', 'Tryck på Visa 10 års historik efter en sökning.', 'muted'));
-  $('monthChart').replaceChildren(node('p', 'Sammanlagt under samma tio kalenderår.', 'muted'));
+  $('yearChart').replaceChildren(node('p', 'Tryck på Visa historik efter en sökning.', 'muted'));
+  $('monthChart').replaceChildren(node('p', 'Sammanlagt under den valda perioden.', 'muted'));
   $('seasonCompare').hidden = true; $('seasonCompare').replaceChildren();
   $('historyNote').textContent = 'Rapporteringsaktivitet och datatäckning varierar över tid. Graferna visar inte populationsstorlek.';
   $('rareList').replaceChildren(node('p', 'Hämtas först när du vill se dem.', 'muted'));
@@ -427,9 +429,9 @@ function favouriteButton(scientific,withText=false){
 }
 function renderGuideList(){
   const filter=$('guideFilter').value.trim().toLocaleLowerCase('sv'),list=$('guideList');list.replaceChildren();let all=Object.entries(names).map(([scientific,sv])=>({scientific,sv}));
-  if(guideOnlyFav)all=all.filter(x=>favorites.has(x.scientific));if(filter)all=all.filter(x=>(x.sv+' '+x.scientific).toLocaleLowerCase('sv').includes(filter));all.sort((a,b)=>a.sv.localeCompare(b.sv,'sv'));
+  if(guideOnlyFav)all=all.filter(x=>favorites.has(x.scientific));if(onlyMissing&&photoIndex)all=all.filter(x=>!indexedPhotos(x.scientific).length);if(filter)all=all.filter(x=>(x.sv+' '+x.scientific).toLocaleLowerCase('sv').includes(filter));all.sort((a,b)=>a.sv.localeCompare(b.sv,'sv'));
   if(!all.length){list.append(node('p','Inga arter matchar filtreringen.','empty'));return}
-  for(const item of all){const row=node('div',null,'guideItem'),thumb=node('div','↗','thumb'),btn=node('button',item.sv,'guideItemBtn'),meta=node('div',null,'itemMain');thumb.setAttribute('aria-hidden','true');btn.type='button';btn.onclick=()=>openBird({scientific:item.scientific,label:item.sv});meta.append(btn,node('small',item.scientific,'muted'));row.append(thumb,meta,favouriteButton(item.scientific));list.append(row)}
+  for(const item of all){const row=node('div',null,'guideItem'),thumb=node('div','↗','thumb'),btn=node('button',item.sv,'guideItemBtn'),meta=node('div',null,'itemMain');thumb.setAttribute('aria-hidden','true');const p=indexedPhotos(item.scientific)[0];if(p){const img=node('img');img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.src=p.url;img.title=p.author+' · '+p.license;img.onerror=()=>thumb.replaceChildren(node('span','–'));thumb.replaceChildren(img)}btn.type='button';btn.onclick=()=>openBird({scientific:item.scientific,label:item.sv});meta.append(btn,node('small',item.scientific,'muted'));row.append(thumb,meta,favouriteButton(item.scientific));list.append(row)}
 }
 function safeUrl(s,hosts){try{const u=new URL(s);return u.protocol==='https:'&&hosts.includes(u.hostname)}catch{return false}}
 function externalLink(label,url){const a=node('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
@@ -459,7 +461,7 @@ async function commonsGallery(scientific,signal){
   return (m.query?.pages||[]).flatMap(page=>{const i=page.imageinfo?.[0],meta=i?.extmetadata||{},lic=plain(meta.LicenseShortName?.value),author=plain(meta.Artist?.value||meta.Credit?.value);if(!i||!/^image\/(jpeg|png|webp)$/.test(i.mime||'')||!(/^(CC BY(?:-SA)? [0-9.]+|CC0(?: 1\.0)?|Public domain)$/i.test(lic))||!author||!safeUrl(i.thumburl||i.url,['upload.wikimedia.org'])||!safeUrl(i.descriptionurl,['commons.wikimedia.org']))return[];return[{url:i.thumburl||i.url,author,license:lic,source:i.descriptionurl,licenseUrl:safeUrl(meta.LicenseUrl?.value,['creativecommons.org','www.creativecommons.org'])?meta.LicenseUrl.value:null,provider:'Wikimedia Commons'}]})
 }
 async function getGallery(scientific,signal){
-  if(galleryCache.has(scientific))return galleryCache.get(scientific);let pictures=[];try{pictures=await iNatGallery(scientific,signal)}catch(e){if(signal.aborted)throw e}
+  if(galleryCache.has(scientific))return galleryCache.get(scientific);let pictures=[...indexedPhotos(scientific)];try{if(pictures.length<3)pictures.push(...await iNatGallery(scientific,signal))}catch(e){if(signal.aborted)throw e}
   if(pictures.length<3){try{pictures.push(...await commonsGallery(scientific,signal))}catch(e){if(signal.aborted)throw e}}
   const dedup=[...new Map(pictures.map(p=>[p.source,p])).values()].slice(0,6);if(dedup.length){if(galleryCache.size>=80)galleryCache.delete(galleryCache.keys().next().value);galleryCache.set(scientific,dedup)}return dedup
 }
@@ -656,8 +658,8 @@ async function load(){
     renderRanking(data, rows, run, signal);
 
     currentQuery = {params: params.toString()};
-    $('historyScope').textContent = `${$('region').selectedOptions[0].textContent} · ${typed || 'Alla fåglar'} · tio avslutade kalenderår`;
-    $('historyLoad').disabled = false;
+    $('historyScope').textContent = `${$('region').selectedOptions[0].textContent} · ${typed || 'Alla fåglar'} · valbar historik`;
+    $('historyLoad').disabled = false;$('distributionLoad').disabled=false;
     $('rareLoad').disabled = false;$('recentLoad').disabled=false;
     setStatus(`${dateStr(start)} – ${dateStr(end)} · ${fmt(data.count)} matchande fynd. ${data.count > rows.length ? 'Kartan visar ett begränsat urval; topplistan använder GBIF:s statistik.' : 'Alla returnerade fynd i detta urval visas.'} GBIF kan ligga efter Artportalen.`);
   } catch(e){
@@ -680,25 +682,27 @@ async function loadHistory(){
   const signal = historyController.signal;
   const run = seq;
   const hc=historyController;const timeout = setTimeout(() => hc.abort(), 25000);
-  $('historyLoad').disabled = true;
+  $('historyLoad').disabled = true;$('seasonCompare').hidden=true;$('historyCoverage').hidden=true;
   $('yearChart').replaceChildren(node('p', 'Hämtar statistik från GBIF…', 'muted'));
   $('monthChart').replaceChildren();
   try {
     const p = new URLSearchParams(currentQuery.params);
-    p.delete('eventDate'); p.delete('facet'); p.set('limit','0'); p.set('facetLimit','20');
+    p.delete('eventDate'); p.delete('facet'); p.set('limit','0'); p.set('facetLimit','1000');
     p.append('facet','year'); p.append('facet','month');
-    const last = Number(dateStr(new Date()).slice(0,4)) - 1; const first = last - 9;
-    p.set('year', `${first},${last}`);
+    const last=Number(dateStr(new Date()).slice(0,4))-1,choice=$('historyYears').value;let first=choice==='all'?null:last-Number(choice)+1;
+    p.set('year', (first??'*')+','+last);
     const data = await json(base + 'occurrence/search?' + p, signal);
-    if(run !== seq) return;
+    if(run !== seq||hc!==historyController) return;
     const y = facets(data, 'year'), m = facets(data, 'month');if(!y||!m)throw Error('Missing facets');
     const ym = new Map((y || []).map(x => [Number(x.name), x.count]));
     const mm = new Map((m || []).map(x => [Number(x.name), x.count]));
-    drawChart('yearChart', Array.from({length:10}, (_,i) => [String(first + i), ym.get(first + i) || 0]));
+    const reportedYears=[...ym.keys()].filter(y=>Number.isInteger(y)&&y>0&&y<=last).sort((a,b)=>a-b);if(choice==='all'){if(!reportedYears.length){$('yearChart').replaceChildren(node('p','Inga daterade fynd i urvalet.','muted'));$('monthChart').replaceChildren();return}if(y.length>=1000)throw Error('Year facet truncated');first=reportedYears[0]}
+    const length=last-first+1;if(length>500){const buckets=new Map();for(const [year,count] of ym){if(year>=first&&year<=last){const decade=Math.floor(year/10)*10;buckets.set(decade,(buckets.get(decade)||0)+count)}}drawChart('yearChart',[...buckets].sort((a,b)=>a[0]-b[0]).map(([decade,count])=>[String(decade)+'s',count]))}else drawChart('yearChart',Array.from({length},(_,i)=>[String(first+i),ym.get(first+i)||0]));
+    $('historyCoverage').hidden=false;$('historyCoverage').textContent=reportedYears.length?'Tidigaste år med rapporter i detta urval: '+reportedYears[0]+' · Senaste: '+reportedYears.at(-1)+' · '+reportedYears.length+' år med rapporter.':'Inga årsbestämda rapporter i urvalet.';
     drawChart('monthChart', ['Jan','Feb','Mar','Apr','Maj','Jun','Jul','Aug','Sep','Okt','Nov','Dec'].map((s,i) => [s, mm.get(i + 1) || 0]));
     $('historyNote').textContent = `${first}–${last} · ${fmt(data.count)} matchande fynd. Graferna visar rapporterade fynd, inte populationsstorlek.`;
     const q = new URLSearchParams(currentQuery.params);
-    if(q.get('taxonKey') && q.get('taxonKey') !== '212') await compareSeason(q, mm, last + 1, signal, run);
+    if(q.get('taxonKey') && q.get('taxonKey') !== '212'&&choice!=='all') await compareSeason(q, mm, last + 1, signal, run,last-first+1);
   } catch {
     if(run === seq){
       $('yearChart').replaceChildren(node('p', 'Historiken kunde inte hämtas. Försök igen.', 'muted'));
@@ -710,7 +714,7 @@ async function loadHistory(){
   }
 }
 
-async function compareSeason(params, baselineMap, currentYear, signal, run){
+async function compareSeason(params, baselineMap, currentYear, signal, run,years){
   const el = $('seasonCompare');
   const now = new Date();
   const lastMonth = Number(dateStr(now).slice(5,7))-1;
@@ -726,8 +730,8 @@ async function compareSeason(params, baselineMap, currentYear, signal, run){
     let baseSum = 0, currentSum = 0;
     for(let i=1;i<=lastMonth;i++){ baseSum += baselineMap.get(i) || 0; currentSum += current.get(i) || 0; }
     el.hidden = false;
-    const average=baseSum/10;const diff = average ? Math.round((currentSum - average) / average * 100) : null;
-    el.textContent = diff == null ? 'För få data för säsongsjämförelse.' : `Säsong hittills: ${fmt(currentSum)} fynd i år jämfört med ${fmt(Math.round(average))} som snitt över de föregående tio åren för samma månader (${diff >= 0 ? '+' : ''}${diff}%).`;
+    const average=baseSum/years;const diff = average ? Math.round((currentSum - average) / average * 100) : null;
+    el.textContent = diff == null ? 'För få data för säsongsjämförelse.' : `Säsong hittills: ${fmt(currentSum)} fynd i år jämfört med ${fmt(Math.round(average))} som snitt över de föregående ${years} åren för samma månader (${diff >= 0 ? '+' : ''}${diff}%).`;
   } catch {}
 }
 
@@ -784,6 +788,15 @@ async function loadRecent(){
  for(const item of picks){const card=node('div',null,'rarecard'),name=node('h4','Art '+item.name),btn=node('button','Öppna artkort','secondary');btn.type='button';let scientific='',label='Art '+item.name;btn.onclick=()=>openBird({key:Number(item.name),scientific,label});card.append(name,node('p',fmt(item.count)+' rapporter · '+dateStr(start)+'–'+dateStr(end),'muted'),btn);el.append(card);try{const t=await lookupSpeciesMeta(item.name,rc.signal);if(run!==seq||rc!==recentController)return;scientific=t.canonicalName||t.scientificName||'';label=names[catalogKey(scientific)]||t.vernacularName||scientific||label;name.textContent=label}catch{if(rc.signal.aborted)throw new DOMException('Avbruten','AbortError')}}
  }catch(e){if(run===seq&&rc===recentController)el.replaceChildren(node('p','Fyndtips kunde inte hämtas. Prova igen eller välj ett mindre område.','muted'))}finally{clearTimeout(timer);if(run===seq&&rc===recentController)button.disabled=false}
 }
+function indexedPhotos(scientific){return (photoIndex?.photos?.[catalogKey(scientific)]||[]).filter(p=>p&&p.author&&p.license&&safeUrl(p.url,['upload.wikimedia.org','inaturalist-open-data.s3.amazonaws.com','static.inaturalist.org','inaturalist-open-data.s3.us-east-1.amazonaws.com'])&&safeUrl(p.source,['commons.wikimedia.org','www.inaturalist.org']))}
+async function loadPhotoIndex(){const host=$('photoCoverage');try{const r=await fetch('./photo-index.json',{cache:'no-cache'});if(!r.ok)throw Error('Index saknas');const d=await r.json();if(d.schema!==1||!d.photos||typeof d.photos!=='object')throw Error('Invalid index');photoIndex=d;const total=Object.keys(names).length,n=Object.keys(names).filter(k=>indexedPhotos(k).length).length;const bar=node('div',null,'coveragebar'),i=node('i');i.style.width=(100*n/total)+'%';bar.append(i);host.replaceChildren(node('div',n+' av '+total+' arter','covernum'),bar,node('p','Med en förvald licenskontrollerad bildkälla. '+(total-n)+' arter saknar indexbild. En indexerad bild är inte en garanti för att filen alltid går att ladda.','muted'));$('guideMissingPhotos').disabled=false;renderGuideList()}catch{host.replaceChildren(node('p','Det permanenta bildindexet är inte tillgängligt ännu. Artkorten söker bilder när du öppnar dem.','muted'))}}
+$('guideMissingPhotos').onclick=()=>{onlyMissing=!onlyMissing;$('guideMissingPhotos').textContent=onlyMissing?'Visa alla bilder och arter':'Visa arter utan indexbild';renderGuideList()};
+const lastComplete=Number(dateStr(new Date()).slice(0,4))-1;
+for(const id of ['decadeA','decadeB']){for(let y=Math.floor(lastComplete/10)*10;y>=1800;y-=10){const o=node('option',y+'–'+Math.min(y+9,lastComplete));o.value=String(y);$(id).append(o)}}
+$('decadeA').value='1990';$('decadeB').value='2010';
+function initDistMaps(){if(!window.L)return false;if(distMaps)return true;distMaps=['distMapA','distMapB'].map(id=>{const m=L.map(id,{scrollWheelZoom:false,zoomControl:true}).setView(DEFAULT_CENTER,4);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:12,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(m);return{map:m,layer:L.layerGroup().addTo(m)}});return true}
+async function loadDistribution(){if(!currentQuery)return;if(!window.L){$('distributionStatus').textContent='Kartbiblioteket saknas.';return}const years=[$('decadeA').value,$('decadeB').value].map(Number);if(years[0]===years[1]){$('distributionStatus').textContent='Välj två olika årtionden.';return}distController?.abort();const dc=new AbortController();distController=dc;const run=seq,button=$('distributionLoad'),timer=setTimeout(()=>dc.abort(),25000);button.disabled=true;$('distributionStatus').textContent='Hämtar två karturval…';try{const results=await Promise.all(years.map(year=>{const p=new URLSearchParams(currentQuery.params);p.delete('eventDate');p.delete('facet');p.delete('facetLimit');p.set('year',year+','+Math.min(year+9,lastComplete));p.set('limit','300');return json(base+'occurrence/search?'+p,dc.signal)}));if(run!==seq||dc!==distController)return;if(!initDistMaps())return;for(const [i,d] of results.entries()){if(!Array.isArray(d.results)||!Number.isFinite(d.count))throw Error('Invalid results');const m=distMaps[i];m.layer.clearLayers();const cells=new Map();for(const r of d.results){if(!Number.isFinite(r.decimalLatitude)||!Number.isFinite(r.decimalLongitude))continue;const lat=Math.round(r.decimalLatitude*2)/2,lon=Math.round(r.decimalLongitude),k=lat+','+lon,c=cells.get(k)||{lat,lon,count:0};c.count++;cells.set(k,c)}for(const c of cells.values())L.circleMarker([c.lat,c.lon],{radius:Math.min(14,3+Math.sqrt(c.count)*2),fillColor:'#246449',fillOpacity:.75,color:'#d4e5d7',weight:1}).bindPopup(node('span',fmt(c.count)+' rapporter i karturvalet')).addTo(m.layer);const b=$('region').value==='viewport'?viewportBounds:regions[$('region').value];if(b)m.map.fitBounds([[b[1],b[0]],[b[3],b[2]]]);else m.map.setView(DEFAULT_CENTER,4);m.map.invalidateSize();$(i?'distTitleB':'distTitleA').textContent=years[i]+'–'+Math.min(years[i]+9,lastComplete)+' · '+fmt(d.count)+' rapporter';}$('distributionStatus').textContent='Samma geografiska filter och art i båda kartorna. Kartorna visar högst 300 fynd vardera.'}catch{if(run===seq&&dc===distController)$('distributionStatus').textContent='Historiska kartor kunde inte hämtas. Försök igen.'}finally{clearTimeout(timer);if(run===seq&&dc===distController)button.disabled=false}}
+$('distributionLoad').onclick=loadDistribution;
 $('recentLoad').onclick=loadRecent;
 $('historyLoad').onclick = loadHistory;
 $('rareLoad').onclick = loadRare;
@@ -809,6 +822,7 @@ initMap();
 $('mapSearch').disabled=!map;
 $('favCount').textContent = String(favorites.size);
 renderGuideList();
+loadPhotoIndex();
 load();
 </script>
 </body>
