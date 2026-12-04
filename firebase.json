@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "naturkoll-c693f",
+    "site": "naturkoll",
     "public": "dist",
     "ignore": [
       "firebase.json",
