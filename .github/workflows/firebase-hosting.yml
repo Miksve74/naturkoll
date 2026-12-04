@@ -7,9 +7,15 @@ on:
       - 'firebase.json'
       - 'scripts/build-photo-index.mjs'
       - 'photo-index.json'
+      - 'bird-catalog.json'
+      - 'scripts/import-bird-catalog.py'
       - '.github/workflows/firebase-hosting.yml'
   workflow_dispatch:
     inputs:
+      refresh_catalog:
+        description: 'Refresh national bird catalogue from SLU (one-time)'
+        type: boolean
+        default: false
       refresh_images:
         description: 'Fill missing photo index entries (bounded batch)'
         type: boolean
@@ -22,7 +28,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 16
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,30 +36,42 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Import national catalogue (CC0)
+        env:
+          REFRESH_CATALOG: ${{ inputs.refresh_catalog }}
+        run: |
+          set -euo pipefail
+          if [ ! -f bird-catalog.json ] || [ "$REFRESH_CATALOG" = "true" ]; then
+            if ! python3 scripts/import-bird-catalog.py; then
+              echo "::warning::SLU catalogue import unsuccessful; preserve the existing catalogue and display missing status honestly."
+            fi
+          fi
       - name: Build or reuse photo index
         env:
           REFRESH_IMAGES: ${{ inputs.refresh_images }}
-          COMPLETE_INDEX: ${{ github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Complete Naturkoll photo index') }}
+          COMPLETE_INDEX: ${{ github.event_name == 'push' && (startsWith(github.event.head_commit.message, 'Complete Naturkoll photo index') || startsWith(github.event.head_commit.message, 'Naturkoll v0.7')) }}
         run: |
           set -euo pipefail
           if [ ! -f photo-index.json ] || [ "$REFRESH_IMAGES" = "true" ] || [ "$COMPLETE_INDEX" = "true" ]; then
-            if node scripts/build-photo-index.mjs; then
-              git config user.name "github-actions[bot]"
-              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-              git add photo-index.json
-              if ! git diff --cached --quiet; then
-                git commit -m "Update Naturkoll photo metadata index"
-                git push origin HEAD:main
-              fi
-            else
+            if ! node scripts/build-photo-index.mjs; then
               echo "::warning::Image index could not be refreshed; deploy app with existing index if available."
             fi
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f bird-catalog.json ]; then git add bird-catalog.json; fi
+          if [ -f photo-index.json ]; then git add photo-index.json; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Naturkoll catalogue and image metadata"
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi
       - name: Prepare static site
         run: |
           mkdir -p dist
           cp index.html dist/index.html
           if [ -f photo-index.json ]; then cp photo-index.json dist/photo-index.json; fi
+          if [ -f bird-catalog.json ]; then cp bird-catalog.json dist/bird-catalog.json; fi
       - name: Install Firebase CLI
         run: npm install --global firebase-tools@14
       - name: Deploy hosting only
