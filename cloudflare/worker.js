@@ -13,32 +13,46 @@ const headers={"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Method
 function reply(data,status=200,ttl=0){return Response.json(data,{status,headers:{...headers,"Cache-Control":ttl?"public, max-age="+ttl:"no-store"}})}
 function dates(days){const today=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Stockholm"});const start=new Date(today+"T12:00:00Z");start.setUTCDate(start.getUTCDate()-days+1);return{startDate:start.toISOString().slice(0,10),endDate:today}}
 function safeString(v,max=160){return typeof v==="string"?v.slice(0,max):undefined}
-function cleanRecord(r,requested,startDate,endDate){
+function cleanRecord(r,requested,startDate,endDate,detailed,bounds){
  const id=r.taxon?.id,category=r.taxon?.attributes?.sensitivityCategory;
  const sensitivity=typeof category==="object"?category?.id:category;
- if(r.sensitive===true||Number(sensitivity)>1||Number(r.occurrence?.sensitivityCategory?.id??r.occurrence?.sensitivityCategory)>1)return null;
+ const occLevel=r.occurrence?.sensitivityCategory?.id??r.occurrence?.sensitivityCategory;
+ if(r.sensitive===true||Number(sensitivity)>1||Number(occLevel)>1)return null;
+ const withheld=[r.informationWithheld,r.dataGeneralizations,r.location?.georeferenceRemarks].some(v=>v!=null&&v!==false&&String(v).trim()!=="");
+ const publicPosition=r.sensitive===false&&Number(sensitivity)===1&&Number(occLevel)===1&&!withheld;
+
  if(!Number.isInteger(id)||!allowedBirds.has(id)||(requested&&id!==requested))return null;
  const scientificName=safeString(r.taxon?.scientificName),date=safeString(r.event?.startDate,10);
  if(!scientificName||!/^\d{4}-\d{2}-\d{2}$/.test(date||"")||date<startDate||date>endDate)return null;
  const lat=r.location?.decimalLatitude,lon=r.location?.decimalLongitude;
  const mapped=Number.isFinite(lat)&&Number.isFinite(lon)&&lat>=54&&lat<=70&&lon>=10&&lon<=25;
+ if(bounds&&(!mapped||lon<bounds[0]||lon>bounds[2]||lat<bounds[1]||lat>bounds[3]))return null;
+ const precise=detailed&&mapped&&publicPosition;
+ const uncertainty=r.location?.coordinateUncertaintyInMeters;
+ const time=safeString(r.event?.plainStartTime,5);
+ const count=String(r.occurrence?.individualCount??"");
+
  return{taxonId:id,scientificName,name:safeString(r.taxon?.vernacularName)||scientificName,date,
- latitude:mapped?Math.round(lat*2)/2:null,longitude:mapped?Math.round(lon):null,
+ latitude:precise?lat:(!detailed&&mapped&&!withheld?Math.round(lat*2)/2:null),longitude:precise?lon:(!detailed&&mapped&&!withheld?Math.round(lon):null),
+ precise,uncertainty:precise&&Number.isFinite(uncertainty)&&uncertainty>0?uncertainty:null,
+ locality:precise?safeString(r.location?.locality):undefined,
+ time:precise&&/^\d{2}:\d{2}$/.test(time||"")?time:undefined,
+ individualCount:/^\d{1,8}$/.test(count)?Number(count):null,
  county:safeString(r.location?.county?.name),license:safeString(r.license)};
 }
-async function search(env,days,region,taxonId,startDate,endDate){
+async function search(env,days,region,taxonId,startDate,endDate,bounds,version,detailed){
  const filter={taxon:{ids:[taxonId||4000104],includeUnderlyingTaxa:true},dataProvider:{ids:[1]},occurrenceStatus:"present",
  date:{startDate,endDate,dateFilterType:"OnlyStartDate"},
- output:{fields:["taxon.id","taxon.scientificName","taxon.vernacularName","taxon.attributes.sensitivityCategory","event.startDate","location.decimalLatitude","location.decimalLongitude","location.county","sensitive","license"]}};
- if(regions[region]){const[w,s,e,n]=regions[region];filter.geographics={geometries:[{type:"polygon",coordinates:[[[w,s],[e,s],[e,n],[w,n],[w,s]]]}],considerObservationAccuracy:false}}
+ output:{fields:["taxon.id","taxon.scientificName","taxon.vernacularName","taxon.attributes.sensitivityCategory","event.startDate","location.decimalLatitude","location.decimalLongitude","location.county","sensitive","occurrence.sensitivityCategory","dataGeneralizations","informationWithheld","location.georeferenceRemarks","license",...(detailed?["location.coordinateUncertaintyInMeters","location.locality","event.plainStartTime","occurrence.individualCount"]:[])]}};
+ if(bounds){const[w,s,e,n]=bounds;filter.geographics={geometries:[{type:"polygon",coordinates:[[[w,s],[e,s],[e,n],[w,n],[w,s]]]}],considerObservationAccuracy:false}}
  const c=new AbortController(),timer=setTimeout(()=>c.abort(),18000);
  try{
  const response=await fetch(endpoint,{method:"POST",headers:{"Ocp-Apim-Subscription-Key":env.SLU_API_KEY,"Content-Type":"application/json","X-Requesting-System":"Naturkoll"},body:JSON.stringify(filter),signal:c.signal});
  if(!response.ok)return reply({connected:false,sluStatus:response.status,error:"SLU search failed"},502);
  const data=await response.json();
  if(!Array.isArray(data.records)||!Number.isInteger(data.totalCount)||data.totalCount<0)return reply({connected:false,error:"Unexpected source response"},502);
- const records=data.records.map(r=>cleanRecord(r,taxonId,startDate,endDate)).filter(Boolean);
- return reply({apiVersion:2,connected:true,source,updatedAt:new Date().toISOString(),startDate,endDate,days,region,taxonId,
+ const records=data.records.map(r=>cleanRecord(r,taxonId,startDate,endDate,detailed,region==="viewport"?bounds:null)).filter(Boolean);
+ return reply({apiVersion:version,detailed,connected:true,source,updatedAt:new Date().toISOString(),startDate,endDate,days,region,taxonId,
  totalCount:data.totalCount,returnedCount:records.length,rawReturnedCount:data.records.length,records},200,300);
  }catch{return reply({connected:false,error:"SLU unavailable"},502)}finally{clearTimeout(timer)}
 }
@@ -48,19 +62,29 @@ export default {async fetch(request,env,ctx){
  if(request.method==="OPTIONS")return new Response(null,{status:204,headers});
  if(request.method!=="GET")return reply({error:"Method not allowed"},405);
  if(!env.SLU_API_KEY)return reply({error:"API key missing"},500);
- if(url.pathname==="/"&&!url.search)return reply({service:"Naturkoll API",apiVersion:2,allowedBirds:allowedBirds.size,source});
- if(!["/","/v1/observations"].includes(url.pathname))return reply({error:"Not found"},404);
+ const enabled=String(env.SLU_DETAILED_MAP_APPROVED||"").toLowerCase()==="true";
+ if(url.pathname==="/"&&!url.search)return reply({service:"Naturkoll API",apiVersion:3,allowedBirds:allowedBirds.size,detailedMap:enabled,source});
+ if(!["/","/v1/observations","/v2/observations"].includes(url.pathname))return reply({error:"Not found"},404);
+ const version=url.pathname==="/v2/observations"?3:2,detailed=version===3&&enabled;
  const days=Number(url.searchParams.get("days")||1),region=url.searchParams.get("region")||"se";
  const raw=url.searchParams.get("taxonId")|| (url.searchParams.get("species")==="talgoxe"?"103026":"0");
  const taxonId=Number(raw);
- if(![1,7,30].includes(days)||!Object.hasOwn(regions,region)||!/^\d{1,10}$/.test(raw)||!Number.isInteger(taxonId)||(taxonId!==0&&!allowedBirds.has(taxonId)))return reply({error:"Invalid filter"},400);
+ if(![1,7,30].includes(days)||!(Object.hasOwn(regions,region)||(region==="viewport"&&version===3&&enabled))||!/^\d{1,10}$/.test(raw)||!Number.isInteger(taxonId)||(taxonId!==0&&!allowedBirds.has(taxonId)))return reply({error:"Invalid filter"},400);
+ let bounds=regions[region]||null;
+ if(region==="viewport"){
+   const rawBox=url.searchParams.get("bbox")||"";
+   if(!/^\d{2}(?:\.\d{1,2})?,\d{2}(?:\.\d{1,2})?,\d{2}(?:\.\d{1,2})?,\d{2}(?:\.\d{1,2})?$/.test(rawBox))return reply({error:"Invalid map bounds"},400);
+   const [w,s,e,n]=rawBox.split(",").map(Number);
+   if(w<10||e>25||s<54||n>70||e-w<.019||n-s<.019||e-w>6||n-s>4)return reply({error:"Zoom in before map search"},400);
+   bounds=[w,s,e,n];
+ }
  const {startDate,endDate}=dates(days);
- const cacheUrl=new URL("/cache-v2",url.origin);
- cacheUrl.search=new URLSearchParams({days:String(days),region,taxonId:String(taxonId),endDate}).toString();
+ const cacheUrl=new URL("/cache-v3-"+version+"-"+(detailed?"detailed":"coarse"),url.origin);
+ cacheUrl.search=new URLSearchParams({days:String(days),region,taxonId:String(taxonId),endDate,bbox:bounds?.join(",")||""}).toString();
  const key=new Request(cacheUrl.toString());
  try{const cached=await caches.default.match(key);if(cached)return cached}catch{}
  const k=key.url;if(inFlight.has(k))return (await inFlight.get(k)).clone();
- const job=search(env,days,region,taxonId,startDate,endDate);
+ const job=search(env,days,region,taxonId,startDate,endDate,bounds,version,detailed);
  inFlight.set(k,job);
  try{const result=await job;if(result.ok)ctx.waitUntil(caches.default.put(key,result.clone()).catch(()=>{}));return result.clone()}
  finally{inFlight.delete(k)}
