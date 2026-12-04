@@ -59,6 +59,8 @@ def run():
         # A missing category is not converted into LC or NE.
         if not code: continue
         record={"name":sv[:1].upper()+sv[1:],"status":code}
+        raw_id=(row.get(cols.get("taxonid","")) or "").strip()
+        if raw_id.isdigit() and int(raw_id)>0: record["taxonId"]=int(raw_id)
         for key,col in (("family",family),("order",order),("occurrence",occurrence)):
             if col and row.get(col): record[key]=row[col].strip()
         if name in data and data[name]["status"]!=code:
@@ -67,6 +69,8 @@ def run():
     if not 200<=len(data)<=900: raise ValueError("Unexpected number of bird species: "+str(len(data)))
     if not any(x["status"] in ("CR","EN","VU") for x in data.values()) or not any(x["status"]=="LC" for x in data.values()):
         raise ValueError("Expected assessed categories missing")
+    if data.get("Parus major",{}).get("taxonId")!=103026 or sum("taxonId" in v for v in data.values())<.95*len(data):
+        raise ValueError("Missing or unexpected Dyntaxa IDs")
     # Keep only species-level fields; never overwrite existing file on validation failure.
     output={"schema":1,"source":"SLU Artdatabanken – Rödlistearbete 2025, publicerat 24 mars 2026","doi":DOI,"license":"CC0 1.0","species":data}
     temp=OUT.with_suffix(".tmp")
