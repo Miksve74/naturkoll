@@ -1,42 +1,815 @@
-<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173e32"><title>Naturkoll – Fåglar i Sverige</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
-:root{--ink:#1a342b;--green:#246449;--muted:#60746b;--line:#dce7de;--paper:#f4f7f1;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif}header{background:#173e32;color:white;padding:22px max(20px,calc((100vw - 1200px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}header h1{font-size:30px;letter-spacing:-1.3px;margin:0}header p{margin:0;color:#d0e4d7;font-size:13px}.brand{display:flex;gap:12px;align-items:center}.logo{width:44px;height:44px;background:#d6edca;border-radius:14px;display:grid;place-items:center;color:#173e32}.version{font-size:12px;color:#c5dbc9;border:1px solid #6c907d;padding:4px 10px;border-radius:30px;white-space:nowrap}main{max-width:1240px;margin:auto;padding:24px 20px 36px}h2{font-size:24px;letter-spacing:-.7px;margin:0 0 3px}h3{margin:0;font-size:16px}p{margin:0}.muted{color:var(--muted);font-size:13px}.intro{margin-bottom:20px}.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;background:white;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:16px}label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-weight:650;flex:1;min-width:125px}select,input,button{font:inherit;min-height:43px;border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:#fff;color:var(--ink)}button{background:var(--green);color:white;border-color:var(--green);font-weight:700;cursor:pointer}button:disabled{opacity:.6;cursor:wait}button.secondary{color:var(--green);background:white;border-color:var(--line)}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #7bbb8d;outline-offset:2px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}.stat{padding:14px 16px}.stat b{display:block;font-size:27px;font-weight:730;letter-spacing:-1px}.stat span{font-size:12px;color:var(--muted)}.columns{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:14px}.panelhead{padding:15px 16px;border-bottom:1px solid var(--line)}#map{height:480px;background:#e4ede3;z-index:0}.mapnote{padding:12px 16px;font-size:12px;color:var(--muted)}.status{margin:0 0 15px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--muted)}.status.error{background:#fff4ea;color:#8a3c16;border-color:#efcfb8}.list{max-height:510px;overflow:auto;padding:0 14px}.item{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #edf1ec}.item:last-child{border:0}.item button{background:transparent;color:var(--ink);border:0;padding:0;text-align:left;min-height:0;font-weight:650;flex:1}.item button:hover{text-decoration:underline}.item small{display:block;font-weight:400;color:var(--muted);font-style:italic}.count{font-variant-numeric:tabular-nums;font-weight:650}.bar{height:5px;border-radius:5px;background:#e5eee4;overflow:hidden;margin-top:5px}.bar i{display:block;background:#7bad84;height:100%}.empty{padding:20px 0;color:var(--muted)}.details{margin-top:14px}.obs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px 0;border-bottom:1px solid #edf1ec;font-size:13px}.obs a{color:var(--green);font-weight:650}.foot{margin-top:22px;color:var(--muted);font-size:12px}.foot a{color:var(--green)}.legend{display:flex;align-items:center;gap:7px}.dot{background:#3a8057;width:11px;height:11px;border-radius:50%;display:inline-block}@media(max-width:750px){main{padding:17px 12px}.columns{grid-template-columns:1fr}#map{height:390px}.stats{gap:6px}.stat{padding:11px}.stat b{font-size:21px}.stat span{font-size:11px}header{padding:16px 13px}header h1{font-size:25px}.filters label{min-width:130px}.filters button{flex:1}.list{max-height:370px}.obs{grid-template-columns:1.2fr 1fr;font-size:12px}.obs span:nth-child(3){display:none}}
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173e32">
+  <title>Naturkoll – Fåglar i Sverige</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    :root{
+      --ink:#173429; --green:#246449; --green-2:#2f7b58; --green-3:#d9ecdf; --paper:#f4f7f1;
+      --line:#d8e3da; --muted:#62756b; --soft:#edf5ef; --warning:#fff4ea; --warning-border:#efcfb8;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    a{color:var(--green)}
+    header{background:#173e32;color:#fff;padding:22px max(16px,calc((100vw - 1300px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:14px;background:#d4ebc9;display:grid;place-items:center;color:#173e32;flex:0 0 auto}
+    header h1{margin:0;font-size:30px;letter-spacing:-1.2px}
+    header p{margin:0;color:#d1e5d7;font-size:13px}
+    .version{font-size:12px;border:1px solid #6c907d;border-radius:999px;padding:5px 10px;color:#d0e5d5;white-space:nowrap}
+    main{max-width:1300px;margin:auto;padding:24px 16px 42px}
+    h2{margin:0 0 4px;font-size:25px;letter-spacing:-.7px}
+    h3{margin:0;font-size:16px}
+    p{margin:0}
+    .muted{color:var(--muted);font-size:13px}
+    .intro{margin-bottom:18px}
+    .status{margin:0 0 15px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--muted)}
+    .status.error{background:var(--warning);border-color:var(--warning-border);color:#8a3c16}
+    .filters,.panel,.stat{background:#fff;border:1px solid var(--line);border-radius:16px}
+    .filters{padding:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:16px}
+    label{display:flex;flex-direction:column;gap:4px;min-width:125px;flex:1;font-size:12px;color:var(--muted);font-weight:700}
+    select,input,button{font:inherit;min-height:43px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+    button{background:var(--green);border-color:var(--green);color:#fff;font-weight:700;cursor:pointer}
+    button.secondary{background:#fff;color:var(--green);border-color:var(--line)}
+    button.subtle{background:transparent;color:var(--green);border-color:transparent}
+    button:hover{filter:brightness(.98)}
+    button:disabled{opacity:.65;cursor:wait}
+    button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #82be96;outline-offset:2px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+    .stat{padding:14px 16px}
+    .stat b{display:block;font-size:28px;letter-spacing:-1px}
+    .stat span{font-size:12px;color:var(--muted)}
+    .layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);gap:14px;align-items:start}
+    .stack{display:grid;gap:14px}
+    .panelhead{padding:15px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .panelbody{padding:14px 16px}
+    #map{height:480px;background:#e4ede3;z-index:0}
+    .maptools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 16px;border-top:1px solid var(--line)}
+    .mapnote,.subnote{padding:0 16px 14px;font-size:12px;color:var(--muted)}
+    .legend{display:flex;gap:7px;align-items:center}
+    .dot{width:11px;height:11px;border-radius:50%;display:inline-block;background:#3a8057}
+    .list{max-height:500px;overflow:auto;padding:0 14px}
+    .item{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #edf1ec}
+    .item:last-child{border-bottom:0}
+    .itemMain{flex:1;min-width:0}
+    .itemTitle{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .item button.nameBtn,.obs .recordBtn,.hotspotBtn,.guideItemBtn{background:transparent;border:0;color:var(--ink);padding:0;min-height:0;font-weight:700;text-align:left;cursor:pointer}
+    .item button.nameBtn:hover,.obs .recordBtn:hover,.hotspotBtn:hover,.guideItemBtn:hover{text-decoration:underline}
+    .pill{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;background:var(--soft);color:var(--green);font-size:11px;font-weight:700}
+    .count{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+    .bar{height:5px;border-radius:5px;background:#e6efe6;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:#7dad89}
+    .empty{padding:18px 0;color:var(--muted)}
+    .obs{display:grid;grid-template-columns:minmax(0,1.3fr) 92px 90px auto;gap:8px;padding:10px 0;border-bottom:1px solid #edf1ec;font-size:13px;align-items:center}
+    .obs:last-child{border-bottom:0}
+    .factgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .factgrid>div{background:var(--soft);border-radius:12px;padding:10px 11px}
+    .factgrid small{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}
+    .factgrid strong{display:block;font-size:14px}
+    .chart{display:grid;gap:6px}
+    .chartrow{display:grid;grid-template-columns:50px minmax(0,1fr) 78px;gap:8px;align-items:center;font-size:12px}
+    .charttrack{height:13px;border-radius:4px;background:#edf2eb;overflow:hidden}.charttrack i{display:block;height:100%;background:#76a984;border-radius:4px}
+    .chartrow span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+    .historygrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:16px}
+    .catalogTools{display:flex;gap:8px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line)}
+    .catalogTools input{flex:1;min-width:180px}
+    .guideList{max-height:520px;overflow:auto;padding:0 14px}
+    .guideItem{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #edf1ec}
+    .guideItem:last-child{border-bottom:0}
+    .thumb{width:52px;height:52px;border-radius:12px;background:#edf4ee center/cover no-repeat;display:grid;place-items:center;color:var(--muted);font-size:11px;text-align:center;overflow:hidden;flex:0 0 auto;border:1px solid var(--line)}
+    .fav{background:transparent;border:1px solid var(--line);color:#a97d00;min-height:32px;padding:4px 8px;border-radius:8px}
+    .fav.active{background:#fff6d6;border-color:#ead38c}
+    .hotspots{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;padding:14px 16px}
+    .hotspot{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px}
+    .hotspot small{display:block;color:var(--muted);margin-top:4px}
+    .rarecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;padding:14px 16px}
+    .rarecard{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px}
+    .rarecard h4{margin:0 0 4px;font-size:15px}
+    .seasonCompare{padding:0 16px 12px;color:var(--muted);font-size:13px}
+    .foot{margin-top:22px;color:var(--muted);font-size:12px}
+    dialog{border:0;border-radius:18px;padding:0;max-width:min(940px,96vw);width:940px;box-shadow:0 22px 80px rgba(0,0,0,.25)}
+    dialog::backdrop{background:rgba(13,25,20,.45)}
+    .dialoghead{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:start;justify-content:space-between;gap:12px}
+    .dialogbody{padding:18px}
+    .birdhero{display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:start}
+    .birdphoto{width:100%;aspect-ratio:4/3;border-radius:16px;background:#edf4ee center/cover no-repeat;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);text-align:center;padding:10px}
+    .credit{margin-top:8px;font-size:12px;color:var(--muted)}
+    .guideActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .section{margin-top:16px}
+    .taxonomy{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+    .taxonomy div{background:var(--soft);border-radius:12px;padding:8px 10px}
+    .taxonomy small{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+    .gallery button{padding:0;min-height:auto;border:1px solid var(--line);background:#fff;border-radius:12px;overflow:hidden}.gallery span{display:block;aspect-ratio:1;background:#eff4ef center/cover no-repeat}
+    .inlineMsg{padding:10px 12px;border-radius:10px;background:var(--soft);color:var(--muted);font-size:13px}
+    @media (max-width:980px){
+      .layout{grid-template-columns:1fr}
+      .birdhero{grid-template-columns:1fr}
+      .taxonomy{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media (max-width:750px){
+      main{padding:18px 12px 32px}
+      header{padding:16px 12px}
+      header h1{font-size:25px}
+      .stats{grid-template-columns:repeat(2,1fr);gap:8px}
+      .stat{padding:12px}.stat b{font-size:22px}
+      #map{height:390px}
+      .historygrid{grid-template-columns:1fr;gap:18px}
+      .obs{grid-template-columns:minmax(0,1fr) 78px 82px}.obs span:last-child{display:none}
+      .factgrid{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+    }
 
-.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;border-top:1px solid var(--line)}.tools button{min-height:36px;font-size:13px}.historygrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:16px}.chart{display:grid;gap:6px;margin-top:12px}.chartrow{display:grid;grid-template-columns:45px minmax(0,1fr) 80px;gap:8px;align-items:center;font-size:12px}.charttrack{height:13px;border-radius:4px;background:#edf2eb;overflow:hidden}.charttrack i{display:block;height:100%;background:#76a984;border-radius:4px}.chartrow span:last-child{text-align:right;font-variant-numeric:tabular-nums}.subnote{padding:0 16px 14px;font-size:12px;color:var(--muted)}.historyhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.historyhead button{font-size:13px}.item button[aria-current=true]{color:var(--green)}@media(max-width:750px){.historygrid{grid-template-columns:1fr;gap:22px}.chartrow{grid-template-columns:42px minmax(0,1fr) 70px}}
+    .guideItem small{display:block}.guideItem .thumb{font-size:21px;color:var(--green)}.birdphoto{padding:0;overflow:hidden}.birdphoto img{width:100%;height:100%;object-fit:contain;display:block}.gallery button img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.gallery button[aria-pressed=true]{outline:3px solid var(--green);outline-offset:1px}.credit a{overflow-wrap:anywhere}.guideSection{margin-top:14px}.guideSection h3{margin-bottom:5px}.calendar{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:12px 0}.calendar div{display:grid;gap:4px;text-align:center;font-size:10px;color:var(--muted)}.calendar i{display:block;background:var(--green);height:22px;border-radius:4px}.calendar div[aria-label]{cursor:default}.dialoghead{position:sticky;top:0;background:#fff;z-index:2}.dialogbody{overflow-wrap:anywhere}dialog{max-height:92dvh;overflow:auto}.hotspot:hover{border-color:var(--green-2)}.guideActions .fav{color:#8b6500}.sourceNote{font-size:12px;color:var(--muted);margin-top:8px}.pill{white-space:normal}.rarecards .rarecard h4{overflow-wrap:anywhere}
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg width="31" height="31" viewBox="0 0 40 40" fill="none">
+        <path d="M5 25C12 25 16 21 20 12C25 12 28 15 29 18L36 20L29 22C26 30 17 33 8 30L3 33L6 27Z" fill="currentColor"/>
+        <circle cx="25" cy="17" r="1.5" fill="#d6edca"/>
+        <path d="M11 25C17 24 20 21 21 18" stroke="#d6edca" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <h1>Naturkoll</h1>
+      <p>Upptäck naturen omkring dig</p>
+    </div>
+  </div>
+  <span class="version">v0.5</span>
+</header>
 
-.obs button,.item .infoBtn{background:transparent;color:var(--green);border:0;text-align:left;padding:0;min-height:32px;font-size:13px;font-weight:700}.item .infoBtn{flex:0 0 auto;padding:5px 8px;border:1px solid var(--line);border-radius:8px}.obs button:hover,.item .infoBtn:hover{background:#edf5eb}.guideActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.guideActions button{font-size:13px}.findgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;padding:14px 16px}.findcard{border:1px solid var(--line);background:#f8faf6;color:var(--ink);border-radius:12px;text-align:left;padding:12px;font-weight:650}.findcard small{display:block;color:var(--muted);font-weight:400}.findcard:hover{background:#e8f2e7}dialog{border:1px solid var(--line);padding:0;border-radius:20px;width:min(680px,calc(100% - 24px));max-height:90dvh;color:var(--ink);background:white;box-shadow:0 12px 70px #172f2740}dialog::backdrop{background:#122d23a0}.dialoghead{position:sticky;top:0;background:white;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:15px 20px;border-bottom:1px solid var(--line)}.dialoghead button{font-size:20px;line-height:1;min-width:40px}.dialogbody{padding:18px 20px 24px}.birdhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}.birdphoto{background:#eaf1e8;border-radius:14px;min-height:180px;overflow:hidden;display:grid;place-items:center;color:var(--muted)}.birdphoto img{width:100%;height:auto;max-height:300px;object-fit:contain;display:block}.credit{font-size:11px;color:var(--muted);overflow-wrap:anywhere;margin-top:5px}.credit a,.dialogbody a{color:var(--green)}.birdfacts{font-size:14px;line-height:1.6;white-space:pre-line}.factgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.factgrid div{background:#f4f7f1;border-radius:10px;padding:10px;overflow-wrap:anywhere}.factgrid small{display:block;color:var(--muted);font-size:11px}.factgrid strong{font-size:13px}.dialogbody h3{margin:18px 0 6px}.dialogbody details{margin-top:16px;border-top:1px solid var(--line);padding-top:12px;font-size:12px;color:var(--muted)}.dialogbody summary{cursor:pointer;font-weight:650}.seasonCompare{padding:0 16px 16px}.seasonCompare .chartrow{grid-template-columns:42px minmax(0,1fr) 110px}.duotrack{display:grid;gap:2px}.duotrack .charttrack{height:7px}.duotrack .charttrack:nth-child(2) i{background:#c59b54}.seasonlabels{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:8px 0}.seasonlabels i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:#76a984}.seasonlabels span+span i{background:#c59b54}@media(max-width:600px){.birdhero{grid-template-columns:1fr;gap:12px}.dialogbody{padding:14px}.birdphoto{min-height:140px}.birdphoto img{max-height:230px}.findgrid{grid-template-columns:1fr 1fr;gap:7px;padding:12px}.findcard{padding:10px;font-size:13px}}
-</style></head><body><header><div class="brand"><div class="logo"><svg width="31" height="31" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M5 25C12 25 16 21 20 12C25 12 28 15 29 18L36 20L29 22C26 30 17 33 8 30L3 33L6 27Z" fill="currentColor"/><circle cx="25" cy="17" r="1.5" fill="#d6edca"/><path d="M11 25C17 24 20 21 21 18" stroke="#d6edca" stroke-width="1.4" stroke-linecap="round"/></svg></div><div><h1>Naturkoll</h1><p>Upptäck naturen omkring dig</p></div></div><span class="version">v0.3</span></header><main><div class="intro"><h2>Fåglar i Sverige</h2><p class="muted">Utforska rapporterade fynd från GBIF. Observationer är inte samma sak som antal fåglar.</p></div><form class="filters" id="filters"><label>Område<select id="region"><option value="se">Hela Sverige</option><option value="gotland">Gotland (kartutsnitt)</option><option value="stockholm">Stockholm (kartutsnitt)</option><option value="skane">Skåne (kartutsnitt)</option><option value="halland">Halland (kartutsnitt)</option><option value="north">Norra Sverige (kartutsnitt)</option><option value="viewport">Eget kartutsnitt</option></select></label><label>Observationsperiod<select id="days"><option value="1">Idag</option><option value="7">Senaste 7 dagarna</option><option value="30" selected>Senaste 30 dagarna</option><option value="90">Senaste 90 dagarna</option><option value="365">Senaste året</option></select></label><label>Art (valfritt)<input id="species" list="specieslist" placeholder="T.ex. talgoxe" autocomplete="off"><datalist id="specieslist"></datalist></label><button id="load" type="submit">Visa fynd</button><button type="button" class="secondary" id="guideSearch">Artguide</button><button type="button" class="secondary" id="reset">Återställ</button></form><div class="status" id="status" role="status" aria-live="polite">Ansluter till GBIF…</div><div class="stats"><div class="stat"><b id="total">–</b><span>Matchande fynd i GBIF</span></div><div class="stat"><b id="shown">–</b><span>Fynd i karturvalet</span></div><div class="stat"><b id="speciesCount">–</b><span>Arter bland kartfynden</span></div></div><div class="columns"><section class="panel"><div class="panelhead"><h3>Observationskarta</h3><div class="muted legend"><span class="dot"></span> Fynd grupperade i grova geografiska rutor</div></div><div id="map" aria-label="Karta över fågelobservationer"></div><div class="tools"><button id="mapSearch" class="secondary" type="button">Sök i synligt kartområde</button><span class="muted">Zooma och flytta kartan först.</span></div><p class="mapnote">Visar högst 300 matchande fynd, inte alla fynd i perioden. Punkter är avrundade för att inte visa exakta positioner.</p></section><section class="panel"><div class="panelhead"><h3>Topp 10 · rapporterade arter</h3><p class="muted">Räknat över alla matchande GBIF-fynd, när statistik finns. Tryck på namnet för att filtrera eller på Info för bild och artfakta.</p></div><div class="list" id="ranking"><p class="empty">Inväntar data.</p></div></section></div><section class="panel details"><div class="panelhead historyhead"><div><h3>Historik &amp; säsong</h3><p class="muted" id="historyScope">Jämför rapporterade fynd över tid.</p></div><button id="historyLoad" type="button" class="secondary" disabled>Visa 10 års historik</button></div><div class="historygrid"><div><h3>Fynd per år</h3><div id="yearChart" class="chart"><p class="muted">Välj område eller art och tryck på knappen.</p></div></div><div><h3>Fynd per månad</h3><div id="monthChart" class="chart"><p class="muted">Sammanlagt under samma tio kalenderår.</p></div></div></div><div class="seasonCompare" id="seasonCompare" hidden></div><p class="subnote" id="historyNote">Antalet rapporterade fynd påverkas av rapporteringsaktivitet, datatäckning och publiceringsfördröjningar. Det visar inte populationsutveckling.</p></section><section class="panel details"><div class="panelhead historyhead"><div><h3>Mindre ofta rapporterade arter</h3><p class="muted">Hitta arter med få rapporter i valt område och period – inte en officiell raritetslista.</p></div><button id="rareLoad" type="button" class="secondary" disabled>Visa fyndtips</button></div><div class="findgrid" id="rareList"><p class="muted">Hämtas först när du vill se dem.</p></div><p class="subnote">Visar arter med 1–5 matchande rapporter om hela artfördelningen ryms i svaret. Rapportfrekvens är inte samma sak som sällsynthet.</p></section><section class="panel details"><div class="panelhead"><h3>Fynd i urvalet</h3><p class="muted">Sorterat på observationsdatum inom urvalet. Tryck på ett fynd för bild, artfakta och observationsinformation här i Naturkoll.</p></div><div class="list" id="records"><p class="empty">Inväntar data.</p></div></section><p class="foot">Data: <a href="https://www.gbif.org/" target="_blank" rel="noopener noreferrer">GBIF</a> och dess datapublicerare. Data kan vara fördröjda. Piloten söker CC0/CC BY-licensierade publika observationer och visar källuppgifter i appen. Artfakta och bilder hämtas vid behov från Wikipedia och Wikimedia Commons med käll- och licensangivelse. Kartdata © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>. Ingen egen observationsdatabas eller bakgrundsuppdatering. Statistik hämtas från GBIF vid behov; GitHub Actions används endast för publicering.</p></main><dialog id="birdDialog" aria-labelledby="birdTitle"><div class="dialoghead"><div><h2 id="birdTitle">Artguide</h2><p class="muted" id="birdLatin"></p></div><button class="secondary" id="birdClose" type="button" aria-label="Stäng">×</button></div><div class="dialogbody" id="birdBody"></div></dialog><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
+<main>
+  <div class="intro">
+    <h2>Fåglar i Sverige</h2>
+    <p class="muted">Utforska Sveriges fågelliv med artguide, rapporterade fynd och säsongskalender. Rapporterade fynd är inte samma sak som antal fåglar.</p>
+  </div>
+
+  <form class="filters" id="filters">
+    <label>Område
+      <select id="region">
+        <option value="se">Hela Sverige</option>
+        <option value="gotland">Gotland</option>
+        <option value="stockholm">Stockholm</option>
+        <option value="skane">Skåne</option>
+        <option value="halland">Halland</option>
+        <option value="north">Norra Sverige</option>
+        <option value="viewport">Eget kartutsnitt</option>
+      </select>
+    </label>
+    <label>Observationsperiod
+      <select id="days">
+        <option value="1">Idag</option>
+        <option value="7">Senaste 7 dagarna</option>
+        <option value="30" selected>Senaste 30 dagarna</option>
+        <option value="90">Senaste 90 dagarna</option>
+        <option value="365">Senaste året</option>
+      </select>
+    </label>
+    <label>Art (valfritt)
+      <input id="species" list="specieslist" placeholder="T.ex. talgoxe" autocomplete="off">
+      <datalist id="specieslist"></datalist>
+    </label>
+    <button id="load" type="submit">Visa fynd</button>
+    <button id="guideSearch" type="button" class="secondary">Artguide</button>
+    <button type="button" class="secondary" id="reset">Återställ</button>
+  </form>
+
+  <div class="status" id="status" role="status" aria-live="polite">Ansluter till GBIF…</div>
+
+  <div class="stats">
+    <div class="stat"><b id="total">–</b><span>Matchande fynd i GBIF</span></div>
+    <div class="stat"><b id="shown">–</b><span>Fynd i karturvalet</span></div>
+    <div class="stat"><b id="speciesCount">–</b><span>Arter bland kartfynden</span></div>
+    <div class="stat"><b id="favCount">0</b><span>Favoriter</span></div>
+  </div>
+
+  <div class="layout">
+    <div class="stack">
+      <section class="panel">
+        <div class="panelhead">
+          <div>
+            <h3>Observationskarta</h3>
+            <div class="muted legend"><span class="dot"></span> Fynd grupperade i grova geografiska rutor</div>
+          </div>
+        </div>
+        <div id="map" aria-label="Karta över fågelobservationer"></div>
+        <div class="maptools">
+          <button id="mapSearch" class="secondary" type="button">Sök i synligt kartområde</button>
+          <span class="muted">Zooma och flytta kartan först.</span>
+        </div>
+        <p class="mapnote">Visar högst 300 matchande fynd. Punkter avrundas för att inte visa exakta positioner.</p>
+      </section>
+
+      <section class="panel details">
+        <div class="panelhead">
+          <div>
+            <h3>Historik &amp; säsong</h3>
+            <p class="muted" id="historyScope">Jämför rapporterade fynd över tid.</p>
+          </div>
+          <button id="historyLoad" type="button" class="secondary" disabled>Visa 10 års historik</button>
+        </div>
+        <div class="historygrid">
+          <div>
+            <h3>Fynd per år</h3>
+            <div id="yearChart" class="chart"><p class="muted">Välj område eller art och tryck på knappen.</p></div>
+          </div>
+          <div>
+            <h3>Fynd per månad</h3>
+            <div id="monthChart" class="chart"><p class="muted">Sammanlagt under samma tio kalenderår.</p></div>
+          </div>
+        </div>
+        <div class="seasonCompare" id="seasonCompare" hidden></div>
+        <p class="subnote" id="historyNote">Rapporteringsaktivitet och datatäckning varierar över tid. Graferna visar inte populationsstorlek.</p>
+      </section>
+
+      <section class="panel details">
+        <div class="panelhead">
+          <div>
+            <h3>Lokala fyndkoncentrationer</h3>
+            <p class="muted">Platser med flest fynd i kartans begränsade urval – inte en heltäckande ranking.</p>
+          </div>
+        </div>
+        <div class="hotspots" id="hotspots"><p class="muted">Inväntar data.</p></div>
+      </section>
+
+      <section class="panel details"><div class="panelhead"><div><h3>Aktuella fyndtips</h3><p class="muted">Arter med 1–5 rapporterade fynd i valt område under de senaste sju dagarna. Inte en officiell raritetslista.</p></div><button id="recentLoad" type="button" class="secondary" disabled>Hämta aktuella tips</button></div><div class="rarecards" id="recentList"><p class="muted">Hämtas vid behov. GBIF kan ligga efter Artportalen.</p></div></section>
+      <section class="panel details">
+        <div class="panelhead">
+          <div>
+            <h3>Mindre ofta rapporterade arter</h3>
+            <p class="muted">Inte en officiell raritetslista, men användbar för att hitta ovanligare fynd i ditt urval.</p>
+          </div>
+          <button id="rareLoad" type="button" class="secondary" disabled>Visa fyndtips</button>
+        </div>
+        <div class="rarecards" id="rareList"><p class="muted">Hämtas först när du vill se dem.</p></div>
+      </section>
+
+      <section class="panel details">
+        <div class="panelhead">
+          <div>
+            <h3>Fynd i urvalet</h3>
+            <p class="muted">Tryck på ett fynd för artguide, bild och observationsinfo direkt i Naturkoll.</p>
+          </div>
+        </div>
+        <div class="list" id="records"><p class="empty">Inväntar data.</p></div>
+      </section>
+    </div>
+
+    <div class="stack">
+      <section class="panel">
+        <div class="panelhead">
+          <div>
+            <h3>Topp 10 · rapporterade arter</h3>
+            <p class="muted">Tryck på namnet för att filtrera eller på Info för artguide.</p>
+          </div>
+        </div>
+        <div class="list" id="ranking"><p class="empty">Inväntar data.</p></div>
+      </section>
+
+      <section class="panel">
+        <div class="panelhead">
+          <div>
+            <h3>Artkatalog</h3>
+            <p class="muted">226 arter med individuella kännetecken, miljö och säsong. Bilder hämtas först när du öppnar artkortet.</p>
+          </div>
+        </div>
+        <div class="catalogTools">
+          <input id="guideFilter" placeholder="Sök i artkatalogen, t.ex. havsörn">
+          <button id="guideOnlyFav" type="button" class="secondary">Visa favoriter</button>
+        </div>
+        <div class="guideList" id="guideList"><p class="empty">Laddar artkatalog…</p></div>
+      </section>
+    </div>
+  </div>
+
+  <p class="foot">Fynddata: <a href="https://www.gbif.org/" target="_blank" rel="noopener noreferrer">GBIF</a> och dess datapublicerare. Sökningen använder CC0/CC BY-licensierade fynd. Artkort: Naturkolls egna redaktionella fälttexter, ännu inte expertgranskade. För vidare läsning: <a href="https://www.slu.se/artdatabanken/arter-och-natur/artfakta/" target="_blank" rel="noopener noreferrer">SLU Artdatabanken – Artfakta</a>. Artbilder: iNaturalist och Wikimedia Commons, med fotograf och licens i artkortet. Kartdata © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>. Ingen egen observationsdatabas eller bakgrundsuppdatering.</p>
+</main>
+
+<dialog id="birdDialog" aria-labelledby="birdTitle">
+  <div class="dialoghead">
+    <div>
+      <h2 id="birdTitle">Artguide</h2>
+      <p class="muted" id="birdLatin"></p>
+    </div>
+    <button class="secondary" id="birdClose" type="button" aria-label="Stäng">×</button>
+  </div>
+  <div class="dialogbody" id="birdBody"></div>
+</dialog>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
 'use strict';
-const $=id=>document.getElementById(id), names={"Parus major":"Talgoxe","Cyanistes caeruleus":"Blåmes","Turdus merula":"Koltrast","Pica pica":"Skata","Corvus cornix":"Gråkråka","Corvus corax":"Korp","Garrulus glandarius":"Nötskrika","Fringilla coelebs":"Bofink","Fringilla montifringilla":"Bergfink","Erithacus rubecula":"Rödhake","Passer domesticus":"Gråsparv","Passer montanus":"Pilfink","Carduelis carduelis":"Steglits","Chloris chloris":"Grönfink","Spinus spinus":"Grönsiska","Pyrrhula pyrrhula":"Domherre","Bombycilla garrulus":"Sidensvans","Dendrocopos major":"Större hackspett","Dryocopus martius":"Spillkråka","Picus viridis":"Gröngöling","Sitta europaea":"Nötväcka","Certhia familiaris":"Trädkrypare","Regulus regulus":"Kungsfågel","Troglodytes troglodytes":"Gärdsmyg","Poecile montanus":"Talltita","Poecile palustris":"Entita","Periparus ater":"Svartmes","Lophophanes cristatus":"Tofsmes","Aegithalos caudatus":"Stjärtmes","Anas platyrhynchos":"Gräsand","Bucephala clangula":"Knipa","Cygnus olor":"Knölsvan","Cygnus cygnus":"Sångsvan","Anser anser":"Grågås","Branta canadensis":"Kanadagås","Branta leucopsis":"Vitkindad gås","Fulica atra":"Sothöna","Ardea cinerea":"Gråhäger","Grus grus":"Trana","Haliaeetus albicilla":"Havsörn","Aquila chrysaetos":"Kungsörn","Buteo buteo":"Ormvråk","Accipiter nisus":"Sparvhök","Falco tinnunculus":"Tornfalk","Strix aluco":"Kattuggla","Bubo bubo":"Berguv","Larus argentatus":"Gråtrut","Larus canus":"Fiskmås","Chroicocephalus ridibundus":"Skrattmås","Columba palumbus":"Ringduva","Sturnus vulgaris":"Stare","Turdus pilaris":"Björktrast","Turdus iliacus":"Rödvingetrast","Turdus philomelos":"Taltrast","Motacilla alba":"Sädesärla","Hirundo rustica":"Ladusvala","Apus apus":"Tornseglare","Phylloscopus trochilus":"Lövsångare","Phylloscopus collybita":"Gransångare","Sylvia atricapilla":"Svarthätta","Cuculus canorus":"Gök","Phoenicurus phoenicurus":"Rödstjärt","Ficedula hypoleuca":"Svartvit flugsnappare","Emberiza citrinella":"Gulsparv","Emberiza schoeniclus":"Sävsparv","Vanellus vanellus":"Tofsvipa","Haematopus ostralegus":"Strandskata","Numenius arquata":"Storspov","Tringa totanus":"Rödbena","Gavia arctica":"Storlom","Podiceps cristatus":"Skäggdopping","Phalacrocorax carbo":"Storskarv"};
-Object.assign(names,{"Alcedo atthis":"Kungsfiskare","Cinclus cinclus":"Strömstare","Pernis apivorus":"Bivråk","Milvus milvus":"Röd glada","Circus aeruginosus":"Brun kärrhök","Pandion haliaetus":"Fiskgjuse","Falco peregrinus":"Pilgrimsfalk","Accipiter gentilis":"Duvhök","Asio otus":"Hornuggla","Glaucidium passerinum":"Sparvuggla","Aegolius funereus":"Pärluggla","Strix uralensis":"Slaguggla","Tetrao urogallus":"Tjäder","Lyrurus tetrix":"Orre","Lagopus lagopus":"Dalripa","Lagopus muta":"Fjällripa","Somateria mollissima":"Ejder","Mergus merganser":"Storskrake","Mergellus albellus":"Salskrake","Mergus serrator":"Småskrake","Clangula hyemalis":"Alfågel","Mareca penelope":"Bläsand","Anas crecca":"Kricka","Aythya fuligula":"Vigg","Aythya ferina":"Brunand","Tadorna tadorna":"Gravand","Branta bernicla":"Prutgås","Anser albifrons":"Bläsgås","Anser fabalis":"Sädgås","Pluvialis apricaria":"Ljungpipare","Charadrius hiaticula":"Större strandpipare","Actitis hypoleucos":"Drillsnäppa","Tringa nebularia":"Gluttsnäppa","Gallinago gallinago":"Enkelbeckasin","Scolopax rusticola":"Morkulla","Larus marinus":"Havstrut","Larus fuscus":"Silltrut","Sterna hirundo":"Fisktärna","Sterna paradisaea":"Silvertärna","Alca torda":"Tordmule","Uria aalge":"Sillgrissla","Fratercula arctica":"Lunnefågel","Delichon urbicum":"Hussvala","Riparia riparia":"Backsvala","Oenanthe oenanthe":"Stenskvätta","Saxicola rubetra":"Buskskvätta","Luscinia luscinia":"Näktergal","Luscinia svecica":"Blåhake","Prunella modularis":"Järnsparv","Anthus pratensis":"Ängspiplärka","Alauda arvensis":"Sånglärka","Lanius collurio":"Törnskata","Lanius excubitor":"Varfågel","Oriolus oriolus":"Sommargylling","Coccothraustes coccothraustes":"Stenknäck","Loxia curvirostra":"Mindre korsnäbb","Loxia pytyopsittacus":"Större korsnäbb","Linaria cannabina":"Hämpling","Acanthis flammea":"Gråsiska","Calcarius lapponicus":"Lappsparv","Plectrophenax nivalis":"Snösparv","Corvus monedula":"Kaja","Corvus frugilegus":"Råka","Nucifraga caryocatactes":"Nötkråka","Perisoreus infaustus":"Lavskrika","Poecile cinctus":"Lappmes","Gavia stellata":"Smålom","Tachybaptus ruficollis":"Smådopping","Podiceps auritus":"Svarthakedopping","Botaurus stellaris":"Rördrom","Ciconia ciconia":"Vit stork"});
-const regions={se:null,gotland:[18.05,56.85,19.5,58.05],stockholm:[17.2,58.75,19.3,60.25],skane:[12.35,55.25,14.65,56.55],halland:[11.7,56.25,13.55,57.65],north:[12,63,25,69.2]};let map,layer,controller,seq=0,viewportBounds=null,currentQuery=null,historyController=null;const apiCache=new Map();let rareController=null,birdController=null,birdSeq=0;const localNames=new Map(Object.entries(names).map(([a,b])=>[b.toLocaleLowerCase('sv'),a]));let selectedKey=null;const speciesLabel=r=>names[r.species]||names[r.canonicalName]||r.vernacularName||r.species||r.scientificName||'Obestämd art';const fmt=n=>n.toLocaleString('sv-SE');const dateStr=d=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Stockholm',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);function node(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n}for(const [s,n] of Object.entries(names).sort((a,b)=>a[1].localeCompare(b[1],'sv'))){const o=node('option');o.value=n;o.label=s;$('specieslist').append(o)}
-if(window.L){map=L.map('map',{scrollWheelZoom:false}).setView([62.4,16.3],4);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);layer=L.layerGroup().addTo(map)}else{$('map').textContent='Kartbiblioteket kunde inte laddas. Artlistan fungerar fortfarande om GBIF är tillgängligt.'}
-const base='https://api.gbif.org/v1/';async function json(url,signal){if(signal?.aborted)throw new DOMException('Avbruten','AbortError');const cached=apiCache.get(url);if(cached&&Date.now()-cached.at<300000)return cached.data;const res=await fetch(url,{signal,headers:{Accept:'application/json'}});if(!res.ok)throw Error('GBIF svarade med HTTP '+res.status);const data=await res.json();if(apiCache.size>=32)apiCache.delete(apiCache.keys().next().value);apiCache.set(url,{at:Date.now(),data});return data}
-function facets(data,field){return (data.facets||[]).find(f=>String(f.field).replace(/_/g,'').toLowerCase()===field.toLowerCase())?.counts||null}
-function invalidateHistory(){rareController?.abort();rareController=null;$('rareLoad').disabled=true;$('rareList').replaceChildren(node('p','Hämtas först när du vill se dem.','muted'));$('seasonCompare').hidden=true;$('seasonCompare').replaceChildren();historyController?.abort();historyController=null;currentQuery=null;$('historyLoad').disabled=true;$('historyScope').textContent='Jämför rapporterade fynd över tid.';$('yearChart').replaceChildren(node('p','Tryck på Visa 10 års historik efter en sökning.','muted'));$('monthChart').replaceChildren(node('p','Sammanlagt under samma tio kalenderår.','muted'));$('historyNote').textContent='Rapporterade fynd är inte populationsstorlek. Rapporteringsaktivitet och datatäckning varierar över tid.'}
-function drawChart(id,values){const el=$(id);el.replaceChildren();const max=Math.max(1,...values.map(x=>x[1]||0));for(const [label,count] of values){const row=node('div',null,'chartrow'),track=node('div',null,'charttrack'),fill=node('i');if(count!==null)fill.style.width=(100*count/max)+'%';track.append(fill);row.append(node('span',label),track,node('span',count===null?'–':fmt(count)));el.append(row)}}
-async function loadHistory(){if(!currentQuery)return;historyController?.abort();const hc=new AbortController();historyController=hc;const run=seq;const timeout=setTimeout(()=>hc.abort(),25000);$('historyLoad').disabled=true;$('yearChart').replaceChildren(node('p','Hämtar statistik från GBIF…','muted'));$('monthChart').replaceChildren();try{const p=new URLSearchParams(currentQuery.params);p.delete('eventDate');p.delete('facet');p.set('limit','0');p.set('facetLimit','20');p.append('facet','year');p.append('facet','month');const last=Number(dateStr(new Date()).slice(0,4))-1,first=last-9;p.set('year',first+','+last);const data=await json(base+'occurrence/search?'+p,hc.signal);if(run!==seq||historyController!==hc)return;const y=facets(data,'year'),m=facets(data,'month');if(!y||!m)throw Error('GBIF returnerade inte begärd statistik.');const ym=new Map(y.map(x=>[Number(x.name),x.count])),mm=new Map(m.map(x=>[Number(x.name),x.count]));drawChart('yearChart',Array.from({length:10},(_,i)=>[String(first+i),ym.get(first+i)||0]));drawChart('monthChart',['Jan','Feb','Mar','Apr','Maj','Jun','Jul','Aug','Sep','Okt','Nov','Dec'].map((s,i)=>[s,mm.get(i+1)||0]));$('historyNote').textContent=first+'–'+last+' · '+fmt(data.count)+' matchande fynd. Rapporteringsaktivitet och datatäckning varierar; graferna visar inte populationsstorlek.';if(currentQuery&&new URLSearchParams(currentQuery.params).get('taxonKey')!=='212')await compareSeason(p,mm,last+1,hc,run)}catch(e){if(run===seq&&historyController===hc){$('yearChart').replaceChildren(node('p','Historiken kunde inte hämtas. Försök igen.','muted'));$('monthChart').replaceChildren()}}finally{clearTimeout(timeout);if(run===seq&&historyController===hc)$('historyLoad').disabled=false}}
 
-function clear(){if(layer)layer.clearLayers();for(const id of ['total','shown','speciesCount'])$(id).textContent='–';for(const id of ['ranking','records'])$(id).replaceChildren(node('p','Inväntar data.','empty'))}
-function status(s,bad=false){$('status').textContent=s;$('status').className='status'+(bad?' error':'')}
-async function load(){controller?.abort();controller=new AbortController();const activeController=controller,signal=activeController.signal;const run=++seq;invalidateHistory();$('load').disabled=true;clear();status('Hämtar offentliga fynd från GBIF…');const timeout=setTimeout(()=>activeController.abort(),25000);try{const end=new Date(),start=new Date(end.getTime()-(Number($('days').value)-1)*86400000);const p=new URLSearchParams({country:'SE',taxonKey:'212',hasCoordinate:'true',hasGeospatialIssue:'false',occurrenceStatus:'PRESENT',basisOfRecord:'HUMAN_OBSERVATION',eventDate:dateStr(start)+','+dateStr(end),limit:'300'});p.append('license','CC0_1_0');p.append('license','CC_BY_4_0');const region=$('region').value;const b=region==='viewport'?viewportBounds:regions[region];if(b){const [w,s,e,n]=b;p.set('geometry',`POLYGON((${w} ${s},${e} ${s},${e} ${n},${w} ${n},${w} ${s}))`)}const typed=$('species').value.trim();if(typed){let key=selectedKey;if(!key){const scientific=localNames.get(typed.toLocaleLowerCase('sv'))||typed;const m=await json(base+'species/match?'+new URLSearchParams({name:scientific,class:'Aves',strict:'true'}),signal);if(!m.usageKey||m.matchType!=='EXACT'||m.rank!=='SPECIES'||m.class!=='Aves')throw Error('Arten hittades inte. Välj ett svenskt namn i listan eller skriv artens vetenskapliga namn.');key=m.usageKey}p.set('taxonKey',String(key))}p.set('facet','speciesKey');p.set('facetLimit','10');const data=await json(base+'occurrence/search?'+p,signal);if(run!==seq)return;if(!Array.isArray(data.results)||!Number.isFinite(data.count))throw Error('Oväntat svar från GBIF.');const rows=data.results.filter(r=>Number.isFinite(r.decimalLatitude)&&Number.isFinite(r.decimalLongitude));render(rows,data.count,b);renderRanking(data,rows,run,signal);currentQuery={params:p.toString()};$('historyScope').textContent=$('region').selectedOptions[0].textContent+' · '+(typed||'Alla fåglar')+' · tio avslutade kalenderår';$('historyLoad').disabled=false;$('rareLoad').disabled=false;status(`${dateStr(start)} – ${dateStr(end)} · ${fmt(data.count)} matchande fynd. ${data.count>rows.length?'Kartan visar ett begränsat urval; topplistan använder GBIF:s statistik.':'Alla returnerade fynd i detta urval visas.'} GBIF kan ligga efter Artportalen.`)}catch(e){if(run===seq){status(e.name==='AbortError'?'Förfrågan avbröts eller tog för lång tid. Försök igen.':'Kunde inte hämta fynd: '+e.message,true);for(const id of ['ranking','records'])$(id).replaceChildren(node('p','Inga data att visa.','empty'))}}finally{clearTimeout(timeout);if(run===seq)$('load').disabled=false}}
-async function renderRanking(data,rows,run,signal){const counts=facets(data,'speciesKey');if(!counts||(!counts.length&&rows.length)){const el=$('ranking');el.prepend(node('p','Full statistik saknas. Visar bara karturvalet.','muted'));return}const labels=new Map(rows.filter(r=>r.speciesKey).map(r=>[String(r.speciesKey),{label:speciesLabel(r),scientific:r.species||r.scientificName||''}]));const list=$('ranking');list.replaceChildren();const top=counts.slice(0,10);if(!top.length){list.append(node('p','Inga matchande arter. Prova en längre period.','empty'));return}for(const g of top){const key=String(g.name),known=labels.get(key),item=node('div',null,'item'),button=node('button',known?.label||'Art '+key),small=node('small',known?.scientific||'Hämtar artnamn…'),bar=node('div',null,'bar'),fill=node('i');button.type='button';button.append(small);fill.style.width=(100*g.count/Math.max(1,top[0].count))+'%';bar.append(fill);button.append(bar);button.onclick=()=>{$('species').value=button.firstChild.textContent;selectedKey=Number(key);load()};item.append(button,node('span',fmt(g.count),'count'),infoButton(()=>openBird({key:Number(key),scientific:small.textContent,label:button.firstChild.textContent})));list.append(item);if(!known)json(base+'species/'+encodeURIComponent(key)+'?language=sv',signal).then(t=>{if(run!==seq)return;const scientific=t.canonicalName||t.scientificName||'';button.firstChild.textContent=names[scientific]||t.vernacularName||scientific||'Art '+key;small.textContent=scientific}).catch(()=>{if(run===seq)small.textContent='GBIF art-ID '+key})}}
-function render(rows,total,b){$('total').textContent=fmt(total);$('shown').textContent=fmt(rows.length);const groups=new Map(),cells=new Map();for(const r of rows){const key=r.speciesKey||r.species||r.scientificName;if(key){const g=groups.get(key)||{label:speciesLabel(r),scientific:r.species||r.scientificName||'',key:r.speciesKey,count:0};g.count++;groups.set(key,g)}const lat=Math.round(r.decimalLatitude*10)/10,lon=Math.round(r.decimalLongitude*5)/5,k=lat+','+lon;const c=cells.get(k)||{lat,lon,count:0,records:[]};c.count++;c.records.push(r);cells.set(k,c)}$('speciesCount').textContent=fmt(groups.size);const ranked=[...groups.values()].sort((a,b)=>b.count-a.count);$('ranking').replaceChildren();for(const g of ranked){const item=node('div',null,'item'),button=node('button',g.label),small=node('small',g.scientific),bar=node('div',null,'bar'),fill=node('i');button.type='button';button.append(small);fill.style.width=(g.count/ranked[0].count*100)+'%';bar.append(fill);button.append(bar);button.onclick=()=>{$('species').value=g.label;selectedKey=g.key||null;load()};item.append(button,node('span',fmt(g.count),'count'),infoButton(()=>openBird({key:g.key,scientific:g.scientific,label:g.label})));$('ranking').append(item)}if(!ranked.length)$('ranking').append(node('p','Inga matchande arter. Prova en längre period.','empty'));if(map){for(const c of cells.values()){const circle=L.circleMarker([c.lat,c.lon],{radius:Math.min(16,4+Math.sqrt(c.count)*2),color:'#e4f2dc',weight:1.2,fillColor:'#246449',fillOpacity:.78});const popup=node('div');popup.append(node('strong',fmt(c.count)+' fynd i karturvalet'));for(const r of c.records.slice(0,5)){const line=node('p'),btn=node('button',speciesLabel(r),'secondary');btn.type='button';btn.style.cssText='font-size:12px;min-height:28px;padding:3px 6px;margin:3px 0';btn.onclick=()=>openBird({key:r.speciesKey,scientific:r.species||r.scientificName,label:speciesLabel(r),record:r});line.append(btn);popup.append(line)}if(c.count>5)popup.append(node('small','Visar fem av rutans fynd.'));circle.bindPopup(popup);circle.addTo(layer)}if($('region').value!=='viewport'){if(b){map.fitBounds([[b[1],b[0]],[b[3],b[2]]])}else{map.setView([62.4,16.3],4)}}}$('records').replaceChildren();const sorted=[...rows].sort((a,b)=>(b.eventDate||'').localeCompare(a.eventDate||''));for(const r of sorted.slice(0,40)){const item=node('div',null,'obs'),a=node('button',speciesLabel(r));a.type='button';a.onclick=()=>openBird({key:r.speciesKey,scientific:r.species||r.scientificName,label:speciesLabel(r),record:r});item.append(a,node('span',(r.eventDate||'Okänt datum').slice(0,10)),node('span',r.stateProvince||'Sverige'));$('records').append(item)}if(!rows.length)$('records').append(node('p','Inga matchande fynd.','empty'))}
+const $ = id => document.getElementById(id);
+const STORAGE_KEY = 'naturkoll-favourites';
+const DEFAULT_CENTER = [62.4, 16.3];
+const base = 'https://api.gbif.org/v1/';
+const apiCache = new Map();
+let map, layer, controller, historyController, rareController, birdController;
+let seq = 0, viewportBounds = null, currentQuery = null, selectedKey = null, birdSeq = 0;
+let guideOnlyFav = false,recentController=null;
 
-function infoButton(fn){const b=node('button','Info','infoBtn');b.type='button';b.onclick=fn;return b}
-function link(text,url){const a=node('a',text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
-function httpsHost(url,hosts){try{const u=new URL(url);return u.protocol==='https:'&&hosts.includes(u.hostname)}catch{return false}}
-function plain(s){return String(s||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim()}
-function fact(grid,label,value){if(value===null||value===undefined||value==='')return;const d=node('div');d.append(node('small',label),node('strong',String(value)));grid.append(d)}
-function setBirdPlaceholder(photo,s){photo.replaceChildren(node('span',s,'muted'))}
-async function wikiPage(scientific,label,signal){for(const lang of ['sv','en']){const title=scientific||label;if(!title)break;const u='https://'+lang+'.wikipedia.org/w/api.php?'+new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',redirects:'1',prop:'extracts|pageimages|pageprops|info',inprop:'url',exintro:'1',explaintext:'1',exsentences:'5',piprop:'name',pilicense:'free',titles:title});try{const data=await json(u,signal),page=data.query?.pages?.[0];if(!page||page.missing||page.pageprops?.disambiguation!==undefined)continue;const extract=page.extract||'';const matched=scientific&&extract.toLowerCase().includes(scientific.toLowerCase())||scientific&&page.title.toLowerCase()===scientific.toLowerCase()||scientific&&names[scientific]&&page.title.toLocaleLowerCase('sv')===names[scientific].toLocaleLowerCase('sv');if(matched&&extract)return {page,lang}}catch(e){if(signal.aborted)throw e}}return null}
-async function addPhoto(file,photo,credit,label,signal){if(!file){setBirdPlaceholder(photo,'Ingen verifierad artbild');return}try{const data=await json('https://commons.wikimedia.org/w/api.php?'+new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',prop:'imageinfo',iiprop:'url|extmetadata|mime',iiurlwidth:'640',titles:'File:'+file}),signal);const i=data.query?.pages?.[0]?.imageinfo?.[0],meta=i?.extmetadata||{},lic=meta.LicenseShortName?.value||'',author=plain(meta.Artist?.value||meta.Credit?.value);if(!i||!/^image\/(jpeg|png|webp)$/.test(i.mime||'')||!(/^(CC BY(?:-SA)? [0-9.]+|CC0|Public domain)$/i.test(lic))||!author||!httpsHost(i.thumburl||i.url,['upload.wikimedia.org']))throw Error('Bildlicens saknas');if(signal.aborted)return;const img=node('img');img.alt='Artbild: '+label;img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>setBirdPlaceholder(photo,'Bilden kunde inte laddas');img.src=i.thumburl||i.url;photo.replaceChildren(img);credit.append(node('span',author+' · '+lic+' · '));if(httpsHost(i.descriptionurl,['commons.wikimedia.org']))credit.append(link('Bildkälla',i.descriptionurl));else credit.append(node('span','Wikimedia Commons'));if(httpsHost(meta.LicenseUrl?.value,['creativecommons.org','www.creativecommons.org']))credit.append(node('span',' · '),link('Licens',meta.LicenseUrl.value))}catch(e){if(!signal.aborted)setBirdPlaceholder(photo,'Ingen licensverifierad bild tillgänglig')}}
-async function openBird(input){birdController?.abort();const bc=new AbortController();birdController=bc;const signal=bc.signal;const run=++birdSeq;const dialog=$('birdDialog'),body=$('birdBody');let key=input.key,scientific=input.scientific||'',label=input.label||scientific||'Art';$('birdTitle').textContent=label;$('birdLatin').textContent=scientific;body.replaceChildren();if(!dialog.open)dialog.showModal();const hero=node('div',null,'birdhero'),left=node('div'),photo=node('div',null,'birdphoto'),credit=node('div',null,'credit'),right=node('div'),facts=node('p','Hämtar artinformation…','birdfacts'),taxonomy=node('div',null,'factgrid'),actions=node('div',null,'guideActions');setBirdPlaceholder(photo,'Hämtar artbild…');left.append(photo,credit);right.append(facts,taxonomy,actions);hero.append(left,right);body.append(hero);const show=node('button','Visa fynd av arten');show.type='button';show.disabled=true;actions.append(show);show.onclick=()=>{$('species').value=label;selectedKey=Number(key)||null;dialog.close();load()};
-const r=input.record;if(r){body.append(node('h3','Om observationen'));const grid=node('div',null,'factgrid');fact(grid,'Datum',(r.eventDate||'').slice(0,10));fact(grid,'Region',r.stateProvince||'Sverige');fact(grid,'Rapporterat antal',r.individualCount);fact(grid,'Datatyp',r.basisOfRecord==='HUMAN_OBSERVATION'?'Observation':r.basisOfRecord);fact(grid,'Koordinatprecision','Visas inte exakt');body.append(grid);const details=node('details'),summary=node('summary','Källa och licens'),source=node('p','GBIF · Fynd-ID '+r.key+' · '+(r.license||'Licens ej angiven'));details.append(summary,source);const provider=node('p','');details.append(provider);if(r.datasetKey)json(base+'dataset/'+encodeURIComponent(r.datasetKey),signal).then(d=>{if(run===birdSeq)provider.textContent='Dataset: '+(d.title||r.datasetKey)+(d.publishingOrganizationTitle?' · '+d.publishingOrganizationTitle:'')}).catch(()=>{if(run===birdSeq)provider.textContent='Dataset-ID: '+r.datasetKey});if(r.recordedBy)details.append(node('p','Rapportör enligt källan: '+r.recordedBy));details.append(node('p','Originalposten kan ha ytterligare information. Platsdetaljer utelämnas här av hänsyn till fågellivet.'));body.append(details)}
-const timer=setTimeout(()=>bc.abort(),18000);try{let tax=null;if(key)tax=await json(base+'species/'+encodeURIComponent(key),signal);else if(scientific||label){const name=localNames.get(label.toLocaleLowerCase('sv'))||scientific||label;const m=await json(base+'species/match?'+new URLSearchParams({name,class:'Aves',strict:'true'}),signal);if(m.matchType==='EXACT'&&m.rank==='SPECIES'&&m.class==='Aves'){key=m.usageKey;tax=m}}if(run!==birdSeq)return;if(tax&&tax.rank==='SPECIES'&&tax.class==='Aves'){scientific=tax.canonicalName||tax.species||scientific;label=names[scientific]||((input.label&&!/^Art \d+$/.test(input.label))?input.label:scientific);$('birdTitle').textContent=label;$('birdLatin').textContent=scientific;fact(taxonomy,'Familj',tax.family);fact(taxonomy,'Ordning',tax.order);fact(taxonomy,'Vetenskapligt namn',scientific);show.disabled=!key}else{facts.textContent='Ingen säker artmatchning hittades.';setBirdPlaceholder(photo,'Artbild saknas');return}
-const wiki=await wikiPage(scientific,label,signal);if(run!==birdSeq)return;if(wiki){facts.textContent=wiki.page.extract;const c=node('p',null,'credit');c.append(node('span',(wiki.lang==='sv'?'Text: svenska Wikipedia':'Text: engelska Wikipedia')+' · CC BY-SA 4.0 · '));if(httpsHost(wiki.page.fullurl,[wiki.lang+'.wikipedia.org']))c.append(link('Källa och artikelhistorik',wiki.page.fullurl),node('span',' · '),link('Licens','https://creativecommons.org/licenses/by-sa/4.0/'));right.insertBefore(c,taxonomy);await addPhoto(wiki.page.pageimage,photo,credit,label,signal)}else{facts.textContent='Ingen säker artikelmatchning. Vetenskaplig klassificering visas ovan.';setBirdPlaceholder(photo,'Ingen verifierad artbild')}}catch(e){if(run===birdSeq){if(facts.textContent==='Hämtar artinformation…')facts.textContent='Artinformationen kunde inte hämtas just nu.';if(!photo.querySelector('img'))setBirdPlaceholder(photo,'Bild saknas just nu')}}finally{clearTimeout(timer)}}
-async function loadRare(){if(!currentQuery)return;rareController?.abort();const rc=new AbortController();rareController=rc;const run=seq;const el=$('rareList');$('rareLoad').disabled=true;el.replaceChildren(node('p','Hämtar artfördelning…','muted'));const timer=setTimeout(()=>rc.abort(),25000);try{const p=new URLSearchParams(currentQuery.params);p.set('taxonKey','212');p.set('limit','0');p.set('facet','speciesKey');p.set('facetLimit','600');const d=await json(base+'occurrence/search?'+p,rc.signal);if(run!==seq||rareController!==rc)return;const a=facets(d,'speciesKey');if(!a||a.length>=600){el.replaceChildren(node('p','Urvalet är för brett för att bedöma få rapporter. Välj ett mindre område eller kortare period.','muted'));return}const picks=a.filter(x=>x.count>=1&&x.count<=5).sort((a,b)=>a.count-b.count).slice(0,8);el.replaceChildren();if(!picks.length){el.append(node('p','Inga arter med 1–5 rapporter i urvalet.','muted'));return}for(const g of picks){const key=Number(g.name),b=node('button','Art '+key,'findcard'),sub=node('small',fmt(g.count)+' rapporterade fynd');b.type='button';b.append(sub);el.append(b);let sci='',name='Art '+key;b.onclick=()=>openBird({key,scientific:sci,label:name});try{const t=await json(base+'species/'+key,rc.signal);if(run!==seq||rareController!==rc)return;sci=t.canonicalName||t.scientificName||'';name=names[sci]||t.vernacularName||sci||name;b.firstChild.textContent=name}catch{if(rc.signal.aborted)throw new DOMException('Avbruten','AbortError')}}}catch(e){if(run===seq&&rareController===rc)el.replaceChildren(node('p','Fyndtips kunde inte hämtas. Försök igen.','muted'))}finally{clearTimeout(timer);if(run===seq&&rareController===rc)$('rareLoad').disabled=false}}
-async function compareSeason(p,baseline,year,hc,run){const el=$('seasonCompare');const now=dateStr(new Date()),lastMonth=Number(now.slice(5,7))-1;if(lastMonth<1)return;const q=new URLSearchParams(p);q.delete('year');q.delete('facet');q.append('facet','month');q.set('eventDate',year+'-01-01,'+year+'-'+String(lastMonth).padStart(2,'0')+'-'+String(new Date(Date.UTC(year,lastMonth,0)).getUTCDate()).padStart(2,'0'));try{const data=await json(base+'occurrence/search?'+q,hc.signal);if(run!==seq||historyController!==hc)return;const a=facets(data,'month');if(!a)return;const current=new Map(a.map(x=>[Number(x.name),x.count])),months=Array.from({length:lastMonth},(_,i)=>i+1),sumA=months.reduce((s,m)=>s+(current.get(m)||0),0),sumB=months.reduce((s,m)=>s+(baseline.get(m)||0),0);el.hidden=false;el.replaceChildren(node('h3','Säsongen '+year+' jämfört med historiken'));el.append(node('p','Andel av rapporter januari–'+['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'][lastMonth-1]+'. Samma avslutade månader i båda perioderna.','muted'));if(!sumA||!sumB){el.append(node('p','För få rapporter för jämförelsen.','muted'));return}const labels=node('div',null,'seasonlabels');for(const s of ['Historisk säsongsprofil',String(year)]){const l=node('span');l.append(node('i'),node('span',s));labels.append(l)}el.append(labels);const chart=node('div',null,'chart');for(const m of months){const a=(baseline.get(m)||0)/sumB*100,b=(current.get(m)||0)/sumA*100,row=node('div',null,'chartrow'),tracks=node('div',null,'duotrack');for(const v of [a,b]){const tr=node('div',null,'charttrack'),i=node('i');i.style.width=v+'%';tr.append(i);tracks.append(tr)}row.append(node('span',['Jan','Feb','Mar','Apr','Maj','Jun','Jul','Aug','Sep','Okt','Nov','Dec'][m-1]),tracks,node('span',a.toFixed(1)+' / '+b.toFixed(1)+' %'));chart.append(row)}el.append(chart,node('p','Indikation på rapporteringssäsong, inte exakt flyttdatum eller antal individer.','muted'))}catch{}}
-$('rareLoad').onclick=loadRare;$('birdClose').onclick=()=>$('birdDialog').close();$('birdDialog').addEventListener('close',()=>{birdController?.abort();birdSeq++});$('guideSearch').onclick=()=>{const label=$('species').value.trim();if(!label){status('Skriv en fågelart i artfältet och tryck på Artguide.',true);$('species').focus();return}openBird({key:selectedKey,scientific:localNames.get(label.toLocaleLowerCase('sv'))||'',label})};
+const names = {"Parus major":"Talgoxe","Cyanistes caeruleus":"Blåmes","Turdus merula":"Koltrast","Pica pica":"Skata","Corvus cornix":"Gråkråka","Corvus corax":"Korp","Garrulus glandarius":"Nötskrika","Fringilla coelebs":"Bofink","Fringilla montifringilla":"Bergfink","Erithacus rubecula":"Rödhake","Passer domesticus":"Gråsparv","Passer montanus":"Pilfink","Carduelis carduelis":"Steglits","Chloris chloris":"Grönfink","Spinus spinus":"Grönsiska","Pyrrhula pyrrhula":"Domherre","Bombycilla garrulus":"Sidensvans","Dendrocopos major":"Större hackspett","Dryocopus martius":"Spillkråka","Picus viridis":"Gröngöling","Sitta europaea":"Nötväcka","Certhia familiaris":"Trädkrypare","Regulus regulus":"Kungsfågel","Troglodytes troglodytes":"Gärdsmyg","Poecile montanus":"Talltita","Poecile palustris":"Entita","Periparus ater":"Svartmes","Lophophanes cristatus":"Tofsmes","Aegithalos caudatus":"Stjärtmes","Anas platyrhynchos":"Gräsand","Bucephala clangula":"Knipa","Cygnus olor":"Knölsvan","Cygnus cygnus":"Sångsvan","Anser anser":"Grågås","Branta canadensis":"Kanadagås","Branta leucopsis":"Vitkindad gås","Fulica atra":"Sothöna","Ardea cinerea":"Gråhäger","Grus grus":"Trana","Haliaeetus albicilla":"Havsörn","Aquila chrysaetos":"Kungsörn","Buteo buteo":"Ormvråk","Accipiter nisus":"Sparvhök","Falco tinnunculus":"Tornfalk","Strix aluco":"Kattuggla","Bubo bubo":"Berguv","Larus argentatus":"Gråtrut","Larus canus":"Fiskmås","Chroicocephalus ridibundus":"Skrattmås","Columba palumbus":"Ringduva","Sturnus vulgaris":"Stare","Turdus pilaris":"Björktrast","Turdus iliacus":"Rödvingetrast","Turdus philomelos":"Taltrast","Motacilla alba":"Sädesärla","Hirundo rustica":"Ladusvala","Apus apus":"Tornseglare","Phylloscopus trochilus":"Lövsångare","Phylloscopus collybita":"Gransångare","Sylvia atricapilla":"Svarthätta","Cuculus canorus":"Gök","Phoenicurus phoenicurus":"Rödstjärt","Ficedula hypoleuca":"Svartvit flugsnappare","Emberiza citrinella":"Gulsparv","Emberiza schoeniclus":"Sävsparv","Vanellus vanellus":"Tofsvipa","Haematopus ostralegus":"Strandskata","Numenius arquata":"Storspov","Tringa totanus":"Rödbena","Gavia arctica":"Storlom","Podiceps cristatus":"Skäggdopping","Phalacrocorax carbo":"Storskarv","Alcedo atthis":"Kungsfiskare","Cinclus cinclus":"Strömstare","Pernis apivorus":"Bivråk","Milvus milvus":"Röd glada","Circus aeruginosus":"Brun kärrhök","Pandion haliaetus":"Fiskgjuse","Falco peregrinus":"Pilgrimsfalk","Accipiter gentilis":"Duvhök","Asio otus":"Hornuggla","Glaucidium passerinum":"Sparvuggla","Aegolius funereus":"Pärluggla","Strix uralensis":"Slaguggla","Tetrao urogallus":"Tjäder","Lyrurus tetrix":"Orre","Lagopus lagopus":"Dalripa","Lagopus muta":"Fjällripa","Somateria mollissima":"Ejder","Mergus merganser":"Storskrake","Mergellus albellus":"Salskrake","Mergus serrator":"Småskrake","Clangula hyemalis":"Alfågel","Mareca penelope":"Bläsand","Anas crecca":"Kricka","Aythya fuligula":"Vigg","Aythya ferina":"Brunand","Tadorna tadorna":"Gravand","Branta bernicla":"Prutgås","Anser albifrons":"Bläsgås","Anser fabalis":"Sädgås","Pluvialis apricaria":"Ljungpipare","Charadrius hiaticula":"Större strandpipare","Actitis hypoleucos":"Drillsnäppa","Tringa nebularia":"Gluttsnäppa","Gallinago gallinago":"Enkelbeckasin","Scolopax rusticola":"Morkulla","Larus marinus":"Havstrut","Larus fuscus":"Silltrut","Sterna hirundo":"Fisktärna","Sterna paradisaea":"Silvertärna","Alca torda":"Tordmule","Uria aalge":"Sillgrissla","Fratercula arctica":"Lunnefågel","Delichon urbicum":"Hussvala","Riparia riparia":"Backsvala","Oenanthe oenanthe":"Stenskvätta","Saxicola rubetra":"Buskskvätta","Luscinia luscinia":"Näktergal","Luscinia svecica":"Blåhake","Prunella modularis":"Järnsparv","Anthus pratensis":"Ängspiplärka","Alauda arvensis":"Sånglärka","Lanius collurio":"Törnskata","Lanius excubitor":"Varfågel","Oriolus oriolus":"Sommargylling","Coccothraustes coccothraustes":"Stenknäck","Loxia curvirostra":"Mindre korsnäbb","Loxia pytyopsittacus":"Större korsnäbb","Linaria cannabina":"Hämpling","Acanthis flammea":"Gråsiska","Calcarius lapponicus":"Lappsparv","Plectrophenax nivalis":"Snösparv","Corvus monedula":"Kaja","Corvus frugilegus":"Råka","Nucifraga caryocatactes":"Nötkråka","Perisoreus infaustus":"Lavskrika","Poecile cinctus":"Lappmes","Gavia stellata":"Smålom","Tachybaptus ruficollis":"Smådopping","Podiceps auritus":"Svarthakedopping","Botaurus stellaris":"Rördrom","Ciconia ciconia":"Vit stork","Muscicapa striata":"Grå flugsnappare","Ficedula albicollis":"Halsbandsflugsnappare","Sylvia borin":"Trädgårdssångare","Curruca communis":"Törnsångare","Curruca curruca":"Ärtsångare","Acrocephalus scirpaceus":"Rörsångare","Acrocephalus schoenobaenus":"Sävsångare","Hippolais icterina":"Härmsångare","Phylloscopus sibilatrix":"Grönsångare","Locustella naevia":"Gräshoppsångare","Motacilla flava":"Gulärla","Motacilla cinerea":"Forsärla","Anthus trivialis":"Trädpiplärka","Anthus spinoletta":"Vattenpiplärka","Anthus petrosus":"Skärpiplärka","Turdus viscivorus":"Dubbeltrast","Saxicola rubicola":"Svarthakad buskskvätta","Serinus serinus":"Gulhämpling","Carpodacus erythrinus":"Rosenfink","Linaria flavirostris":"Vinterhämpling","Emberiza hortulana":"Ortolansparv","Emberiza calandra":"Kornsparv","Emberiza rustica":"Videsparv","Dendrocopos minor":"Mindre hackspett","Picoides tridactylus":"Tretåig hackspett","Jynx torquilla":"Göktyta","Columba oenas":"Skogsduva","Streptopelia decaocto":"Turkduva","Rallus aquaticus":"Vattenrall","Gallinula chloropus":"Rörhöna","Porzana porzana":"Småfläckig sumphöna","Crex crex":"Kornknarr","Pluvialis squatarola":"Kustpipare","Charadrius dubius":"Mindre strandpipare","Calidris alpina":"Kärrsnäppa","Calidris canutus":"Kustsnäppa","Calidris alba":"Sandlöpare","Calidris ferruginea":"Spovsnäppa","Calidris minuta":"Småsnäppa","Calidris temminckii":"Mosnäppa","Calidris pugnax":"Brushane","Tringa glareola":"Grönbena","Tringa ochropus":"Skogssnäppa","Tringa erythropus":"Svartsnäppa","Limosa limosa":"Rödspov","Limosa lapponica":"Myrspov","Numenius phaeopus":"Småspov","Arenaria interpres":"Roskarl","Lymnocryptes minimus":"Dvärgbeckasin","Gallinago media":"Dubbelbeckasin","Hydrocoloeus minutus":"Dvärgmås","Hydroprogne caspia":"Skräntärna","Chlidonias niger":"Svarttärna","Thalasseus sandvicensis":"Kentsk tärna","Sternula albifrons":"Småtärna","Cepphus grylle":"Tobisgrissla","Podiceps grisegena":"Gråhakedopping","Podiceps nigricollis":"Svarthalsad dopping","Anas acuta":"Stjärtand","Spatula clypeata":"Skedand","Spatula querquedula":"Årta","Mareca strepera":"Snatterand","Netta rufina":"Rödhuvad dykand","Aythya marila":"Bergand","Melanitta nigra":"Sjöorre","Melanitta fusca":"Svärta","Anser brachyrhynchus":"Spetsbergsgås","Anser erythropus":"Fjällgås","Branta ruficollis":"Rödhalsad gås","Gavia immer":"Svartnäbbad islom","Ciconia nigra":"Svart stork","Ardea alba":"Ägretthäger","Circus cyaneus":"Blå kärrhök","Circus pygargus":"Ängshök","Buteo lagopus":"Fjällvråk","Falco subbuteo":"Lärkfalk","Falco columbarius":"Stenfalk","Asio flammeus":"Jorduggla","Surnia ulula":"Hökuggla","Tyto alba":"Tornuggla","Tetrastes bonasia":"Järpe","Caprimulgus europaeus":"Nattskärra","Upupa epops":"Härfågel"};
 
-$('historyLoad').onclick=loadHistory;$('mapSearch').disabled=!map;$('mapSearch').onclick=()=>{if(!map)return;const b=map.getBounds();viewportBounds=[Math.max(10,b.getWest()),Math.max(54,b.getSouth()),Math.min(25,b.getEast()),Math.min(70,b.getNorth())];if(viewportBounds[0]>=viewportBounds[2]||viewportBounds[1]>=viewportBounds[3]){status('Flytta kartan till Sverige först.',true);return}$('region').value='viewport';load()};$('region').addEventListener('change',()=>{if($('region').value==='viewport'&&!viewportBounds&&map){const b=map.getBounds();viewportBounds=[Math.max(10,b.getWest()),Math.max(54,b.getSouth()),Math.min(25,b.getEast()),Math.min(70,b.getNorth())];if(viewportBounds[0]>=viewportBounds[2]||viewportBounds[1]>=viewportBounds[3]){$('region').value='se';viewportBounds=null}}});$('filters').addEventListener('submit',e=>{e.preventDefault();load()});$('species').addEventListener('input',()=>{selectedKey=null});$('reset').onclick=()=>{$('region').value='se';$('days').value='30';$('species').value='';selectedKey=null;load()};load();
-</script></body></html>
+const regions = {
+  se:null,
+  gotland:[18.05,56.85,19.5,58.05],
+  stockholm:[17.2,58.75,19.3,60.25],
+  skane:[12.35,55.25,14.65,56.55],
+  halland:[11.7,56.25,13.55,57.65],
+  north:[12,63,25,69.2]
+};
+
+const localNames = new Map(Object.entries(names).map(([scientific, sv]) => [sv.toLocaleLowerCase('sv'), scientific]));
+const favorites = loadFavorites();
+
+const guideProfiles = {"Talgoxe":{"id":"Svart huvud, vita kinder och gul buk med mörkt längsband.","habitat":"Skog, parker och trädgårdar.","season":"Året runt"},"Blåmes":{"id":"Blå hjässa, vita kinder och gul buk; söker föda även längst ut på kvistar.","habitat":"Lövskog och trädgårdar.","season":"Året runt"},"Koltrast":{"id":"Hanen svart med gul näbb, honan brun; melodisk sång.","habitat":"Buskrika skogar, parker och trädgårdar.","season":"Året runt, delar flyttar"},"Skata":{"id":"Svartvit fågel med lång stjärt och metallglänsande fjädrar.","habitat":"Bebyggelse och öppet landskap.","season":"Året runt"},"Gråkråka":{"id":"Grå kropp med svart huvud, vingar och stjärt.","habitat":"Jordbrukslandskap, kust och städer.","season":"Året runt"},"Korp":{"id":"Stor svart kråkfågel, kilformad stjärt och djupa läten.","habitat":"Skog, fjäll och kust.","season":"Året runt"},"Nötskrika":{"id":"Rosa-brun dräkt och blåsvart tvärband på vingen.","habitat":"Bland- och lövskog.","season":"Året runt"},"Bofink":{"id":"Hanen har blågrå hjässa, rödbrunt bröst och vita vingband.","habitat":"Skog, parker och trädgårdar.","season":"Främst vår–höst"},"Bergfink":{"id":"Orange bröst, vit övergump och mörkt huvud hos hanen i sommardräkt.","habitat":"Björk- och barrskog; även öppna marker vintertid.","season":"Häckar i norr, flyttar genom landet"},"Rödhake":{"id":"Orange ansikte och bröst, brun ovansida; ofta nära marken.","habitat":"Buskage, skog och trädgårdar.","season":"Främst vår–höst, övervintrar lokalt"},"Gråsparv":{"id":"Hanen har grå hjässa och svart haklapp; honan är gråbrun.","habitat":"Bebyggelse och gårdar.","season":"Året runt"},"Pilfink":{"id":"Brun hjässa och svart fläck på vit kind hos båda könen.","habitat":"Trädgårdar, gårdar och samhällen.","season":"Året runt"},"Steglits":{"id":"Rött ansikte hos adulta fåglar och tydligt gult vingband.","habitat":"Frörika öppna marker och parker.","season":"Året runt, rörlig vintertid"},"Grönfink":{"id":"Kraftig näbb, gröngul dräkt och gula vingkanter.","habitat":"Trädgårdar, buskmark och skogsbryn.","season":"Året runt"},"Grönsiska":{"id":"Liten gulgrön streckad fink, ofta i livliga flockar.","habitat":"Barrskog och albestånd.","season":"Året runt, rörlig"},"Domherre":{"id":"Svart hjässa, kraftig näbb och vit övergump; hanens bröst rött.","habitat":"Barr- och blandskog, trädgårdar vintertid.","season":"Året runt"},"Sidensvans":{"id":"Tydlig huvudtofs, svart mask och gul stjärtspets; äter bär.","habitat":"Nordliga skogar och bärträd i tätorter.","season":"Ofta höst–vinter i söder"},"Större hackspett":{"id":"Svartvit med röd undergump och stora vita skulderfläckar.","habitat":"Skog och parker.","season":"Året runt"},"Spillkråka":{"id":"Stor svart hackspett med röd hjässa och ljusa ögon.","habitat":"Skog med större träd.","season":"Året runt"},"Gröngöling":{"id":"Grön hackspett med röd hjässa, söker gärna myror på marken.","habitat":"Öppna lövskogar, hagar och gräsmarker.","season":"Året runt"},"Nötväcka":{"id":"Blågrå ovansida, svart ögonstreck; klättrar även nedåt med huvudet först.","habitat":"Lövskog och parker.","season":"Året runt"},"Trädkrypare":{"id":"Brunspräcklig rygg, vit buk och böjd smal näbb; klättrar på stammar.","habitat":"Äldre skog och parker.","season":"Året runt"},"Kungsfågel":{"id":"Mycket liten olivgrön fågel med gul eller orange hjässrand.","habitat":"Barrskog, särskilt gran.","season":"Året runt, viss flyttning"},"Gärdsmyg":{"id":"Liten brun fågel med kort upprätt stjärt och stark sång.","habitat":"Tät undervegetation och ris.","season":"Året runt lokalt"},"Talltita":{"id":"Svart hjässa, ljus vingpanel och ofta dovt nasalt läte; lik entita.","habitat":"Barr- och blandskog.","season":"Året runt"},"Entita":{"id":"Svart hjässa, ljusa kinder; läte viktigt för att skilja från talltita.","habitat":"Lövskog, hagar och parker.","season":"Året runt"},"Svartmes":{"id":"Svart huvud med vit nackfläck och två ljusa vingband.","habitat":"Barrskog.","season":"Året runt"},"Tofsmes":{"id":"Spetsig svartvit huvudtofs och svart ansiktsmönster.","habitat":"Barrskog.","season":"Året runt"},"Stjärtmes":{"id":"Mycket lång stjärt, liten rund kropp; nordliga fåglar har vitt huvud.","habitat":"Buskig löv- och blandskog.","season":"Året runt"},"Gräsand":{"id":"Hanen har grönt huvud i praktdräkt, honan brun; blå vingspegel.","habitat":"Sjöar, dammar och kust.","season":"Året runt lokalt"},"Knipa":{"id":"Hanen har rund vit kindfläck och svartvitt mönster; dyker ofta.","habitat":"Sjöar och kustvatten.","season":"Året runt där vatten är öppet"},"Knölsvan":{"id":"Orange näbb med svart knöl; håller ofta halsen i båge.","habitat":"Sjöar och skyddade kustvatten.","season":"Året runt lokalt"},"Sångsvan":{"id":"Gulsvart näbb, rakare hals och ljudliga trumpetläten.","habitat":"Sjöar, våtmarker och fält.","season":"Året runt, regionalt flyttande"},"Grågås":{"id":"Stor grå gås med kraftig orange till rosa näbb.","habitat":"Våtmarker och åkermark.","season":"Främst vår–höst, även vinter"},"Kanadagås":{"id":"Svart hals och huvud med vit hakrem.","habitat":"Sjöar, kust och gräsmarker.","season":"Året runt lokalt"},"Vitkindad gås":{"id":"Vitt ansikte, svart hals och gråbandad rygg.","habitat":"Kustängar, fält och våtmarker.","season":"Främst vår–höst"},"Sothöna":{"id":"Mörk vattenfågel med vit näbb och pannsköld.","habitat":"Sjöar och vassrika vatten.","season":"Året runt där vatten är öppet"},"Gråhäger":{"id":"Stor grå fågel med lång hals och dolkformad näbb.","habitat":"Grunda vatten och våtmarker.","season":"Året runt lokalt"},"Trana":{"id":"Hög grå fågel med svartvit huvudteckning och röd hjässfläck.","habitat":"Myrar, våtmarker och fält.","season":"Vår–höst"},"Havsörn":{"id":"Mycket breda vingar; vuxna fåglar har vit stjärt och gul näbb.","habitat":"Kust, skärgård och större sjöar.","season":"Året runt"},"Kungsörn":{"id":"Stor mörk örn med gyllene nacke; unga ofta med vita ving- och stjärtpartier.","habitat":"Fjäll, skog och öppna vidder.","season":"Året runt"},"Ormvråk":{"id":"Breda vingar och rund stjärt, mycket varierande brun dräkt.","habitat":"Jordbruksmark och skogsbryn.","season":"Året runt i delar av landet"},"Sparvhök":{"id":"Liten snabb hök med korta rundade vingar och lång stjärt.","habitat":"Skog, parker och trädgårdar.","season":"Året runt, viss flyttning"},"Tornfalk":{"id":"Spetsiga vingar, lång stjärt; ryttlar ofta över marken.","habitat":"Öppet jordbrukslandskap.","season":"Främst vår–höst"},"Kattuggla":{"id":"Rundhuvad uggla med mörka ögon och brun eller grå dräkt.","habitat":"Lövskog och äldre parker.","season":"Året runt"},"Berguv":{"id":"Mycket stor uggla med örontofsar och orange ögon.","habitat":"Berg, skog och varierat landskap.","season":"Året runt"},"Gråtrut":{"id":"Stor trut med ljusgrå mantel och rosa ben hos adulta fåglar.","habitat":"Kust, sjöar och tätorter.","season":"Året runt lokalt"},"Fiskmås":{"id":"Mindre mås med grå mantel, gulgrön näbb och ben som adult.","habitat":"Kust, sjöar och öppet landskap.","season":"Främst vår–höst"},"Skrattmås":{"id":"Mörkbrun huvudhuva på sommaren, vit framkant på yttre vingen.","habitat":"Våtmarker, sjöar och kust.","season":"Främst vår–höst"},"Ringduva":{"id":"Stor duva med vit halsfläck och breda vita vingband som adult.","habitat":"Skog, parker och fält.","season":"Året runt lokalt"},"Stare":{"id":"Kort stjärt och metallglänsande mörk dräkt; ofta i flock.","habitat":"Betesmarker och bebyggelse.","season":"Främst vår–höst"},"Björktrast":{"id":"Grått huvud, brun rygg och spräckligt bröst.","habitat":"Skog, parker och gräsmarker.","season":"Året runt, flockar på vintern"},"Rödvingetrast":{"id":"Ljust ögonbryn och roströda flanker.","habitat":"Skog och buskmarker.","season":"Främst vår–höst, passage och vinter lokalt"},"Taltrast":{"id":"Bruna ovansidor och pilspetsformade bröstfläckar; upprepar sångfraser.","habitat":"Skog och parker.","season":"Vår–höst"},"Sädesärla":{"id":"Svartvit och grå med lång vippande stjärt.","habitat":"Öppna marker och stränder nära bebyggelse.","season":"Vår–höst"},"Ladusvala":{"id":"Lång kluven stjärt och rödbrun strupe.","habitat":"Gårdar, åkrar och vatten.","season":"Vår–höst"},"Tornseglare":{"id":"Mörk fågel med långa skärformade vingar; tillbringar mycket tid i luften.","habitat":"Tätorter och öppna luftrum.","season":"Sen vår–sommar"},"Lövsångare":{"id":"Liten olivgrön sångare med ljust ögonbryn och fallande sång.","habitat":"Löv- och blandskog, även fjällbjörkskog.","season":"Vår–höst"},"Gransångare":{"id":"Liten sångare, ofta mörka ben och upprepat tjipp-tjapp-läte.","habitat":"Skog och buskrika miljöer.","season":"Vår–höst"},"Svarthätta":{"id":"Hanen har svart hätta, honan rödbrun; fyllig sång.","habitat":"Buskrik lövskog och parker.","season":"Vår–höst"},"Gök":{"id":"Lång stjärt och spetsiga vingar; hanens välkända tvåtoniga rop.","habitat":"Skog, myrar och öppet landskap.","season":"Vår–sommar"},"Rödstjärt":{"id":"Rödorange stjärt, hanen har svart ansikte och vit panna.","habitat":"Gles skog, parker och trädgårdar.","season":"Vår–höst"},"Svartvit flugsnappare":{"id":"Hanen ofta svartvit med vit vingfläck, honan brungrå.","habitat":"Löv- och blandskog med bohåligheter.","season":"Vår–sommar"},"Gulsparv":{"id":"Hanen gul på huvud och undersida, brunstrimmig rygg.","habitat":"Jordbrukslandskap och skogsbryn.","season":"Året runt"},"Sävsparv":{"id":"Hanen svart på huvud och strupe med vitt halsband i sommardräkt.","habitat":"Vassar och våtmarkskanter.","season":"Främst vår–höst"},"Tofsvipa":{"id":"Lång huvudtofs, svartvit teckning och rundade breda vingar.","habitat":"Fuktiga fält och strandängar.","season":"Vår–höst"},"Strandskata":{"id":"Svartvit vadare med lång orange-röd näbb.","habitat":"Stränder, kustängar och hamnar.","season":"Vår–höst"},"Storspov":{"id":"Stor vadare med mycket lång nedåtböjd näbb och flöjtande läte.","habitat":"Våtmarker, ängar och åkrar.","season":"Vår–höst"},"Rödbena":{"id":"Röda ben, vit bakkant på vingen i flykt.","habitat":"Strandängar och våtmarker.","season":"Vår–höst"},"Storlom":{"id":"Sommardräkt med svart strupe, grått huvud och rutad rygg.","habitat":"Större klara sjöar; kust vid flytt.","season":"Vår–höst, vinter till havs"},"Skäggdopping":{"id":"Lång hals och karakteristiska huvudtofsar i häckningsdräkt.","habitat":"Vassrika sjöar och kust.","season":"Främst vår–höst"},"Storskarv":{"id":"Stor mörk dykfågel med krokig näbb; sitter ofta med utbredda vingar.","habitat":"Kust och insjöar.","season":"Året runt lokalt"},"Kungsfiskare":{"id":"Blågrön ovansida och orange buk; snabb flykt lågt över vatten.","habitat":"Åar, kanaler och sjöstränder.","season":"Året runt lokalt"},"Strömstare":{"id":"Mörk fågel med vitt bröst; dyker och går under vatten.","habitat":"Strömmande vattendrag.","season":"Året runt, ses även vintertid"},"Bivråk":{"id":"Litet huvud och lång stjärt; specialiserad på bland annat getinglarver.","habitat":"Skog och mosaiklandskap.","season":"Sen vår–sommar"},"Röd glada":{"id":"Lång djupt kluven stjärt, rödbrun kropp och ljusa vingfält.","habitat":"Öppna landskap med träd.","season":"Året runt främst i söder"},"Brun kärrhök":{"id":"Långvingad rovfågel som flyger lågt över vass; honan ofta brun med ljust huvud.","habitat":"Våtmarker och jordbruksmark.","season":"Vår–höst"},"Fiskgjuse":{"id":"Långa vinklade vingar och vit undersida med mörka partier; fiskar genom dyk.","habitat":"Sjöar och kust.","season":"Vår–höst"},"Pilgrimsfalk":{"id":"Spetsiga vingar och mörk mustasch; mycket snabb i jaktflykt.","habitat":"Klippor, kuster och ibland höga byggnader.","season":"Året runt lokalt"},"Duvhök":{"id":"Kraftig hök med lång stjärt och tvärbandad undersida hos adult.","habitat":"Skog och skogsbryn.","season":"Året runt"},"Hornuggla":{"id":"Smala örontofsar, orange ögon och långsmal gestalt.","habitat":"Skogsdungar vid öppna marker.","season":"Året runt lokalt"},"Sparvuggla":{"id":"Mycket liten uggla med gula ögon och kort svans; aktiv även i dagsljus.","habitat":"Barr- och blandskog.","season":"Året runt"},"Pärluggla":{"id":"Liten rundhuvad uggla, vita fläckar på mörk rygg.","habitat":"Barrskog med hålträd.","season":"Året runt, rörlig"},"Slaguggla":{"id":"Stor långstjärtad uggla med ljust ansikte och mörka ögon.","habitat":"Skogslandskap framför allt i mellersta och norra Sverige.","season":"Året runt"},"Tjäder":{"id":"Mycket stor skogshöna; hanen mörk med röd ögonbrynsvårta.","habitat":"Barrskog.","season":"Året runt"},"Orre":{"id":"Hanen blåsvart med lyrformad stjärt och vita vingband.","habitat":"Myrar, ungskog och öppna skogsmarker.","season":"Året runt"},"Dalripa":{"id":"Vit vinterdräkt, brunröd sommardräkt; kraftigare näbb än fjällripa.","habitat":"Fjällbjörkskog, vide och myr.","season":"Året runt"},"Fjällripa":{"id":"Vit vinterdräkt och gråspräcklig sommar; hanen har mörkt ögonstreck vintertid.","habitat":"Högfjäll och steniga fjällhedar.","season":"Året runt"},"Ejder":{"id":"Stor dykand; hanen svartvit med grön nacke och kilformad näbb.","habitat":"Marina kustvatten och skärgårdar.","season":"Vår–höst, övervintrar till havs"},"Storskrake":{"id":"Lång kropp och smal tandad näbb; hanen vit med mörkgrönt huvud.","habitat":"Sjöar, älvar och kust.","season":"Året runt lokalt"},"Salskrake":{"id":"Hanen nästan vit med svarta ansikts- och ryggteckningar.","habitat":"Sjöar och grunda kustvatten.","season":"Häckar i norr, ses vintertid i söder"},"Småskrake":{"id":"Smal röd näbb och rufsig huvudtofs; ofta vid kust.","habitat":"Kust och större sjöar.","season":"Främst vår–höst"},"Alfågel":{"id":"Hanen har lång spetsig stjärt; växlande svartvit och brun dräkt.","habitat":"Fjällsjöar och hav.","season":"Främst vinter vid södra kuster"},"Bläsand":{"id":"Hanen har rödbrunt huvud och ljus panna samt karakteristiskt visslande läte.","habitat":"Våtmarker, sjöar och grunda kuster.","season":"Vår–höst, även vinter lokalt"},"Kricka":{"id":"Liten and med grön vingspegel; hanen har grön mask på kastanjebrunt huvud.","habitat":"Grunda sötvatten och våtmarker.","season":"Främst vår–höst"},"Vigg":{"id":"Hanen svartvit med huvudtofs och gula ögon.","habitat":"Sjöar och kustvatten.","season":"Året runt där vatten är öppet"},"Brunand":{"id":"Hanen rödbrunt huvud, grå kropp och svart bröst.","habitat":"Näringsrika sjöar och våtmarker.","season":"Främst vår–höst"},"Gravand":{"id":"Stor vit and med mörkt grönt huvud, rostbrunt bröstband och röd näbb.","habitat":"Grunda kuster och strandängar.","season":"Vår–höst"},"Prutgås":{"id":"Liten mörk gås med vit halsfläck hos adulta fåglar.","habitat":"Kust och grunda havsvikar.","season":"Främst vår- och höstpassage"},"Bläsgås":{"id":"Vuxna har vit pannbläs och mörka bukfläckar.","habitat":"Fält och våtmarker.","season":"Främst flyttning vår–höst"},"Sädgås":{"id":"Brungrå gås med orange ben och svart-orange näbb.","habitat":"Myrar i norr, fält under flytt.","season":"Vår–höst, även vinter lokalt"},"Ljungpipare":{"id":"Guldfläckig rygg; svart undersida i häckningsdräkt.","habitat":"Fjällhedar, myrar och öppna fält.","season":"Vår–höst"},"Större strandpipare":{"id":"Kort orange näbb med svart spets och tydligt svart bröstband som adult.","habitat":"Kuststränder och grusbankar.","season":"Vår–höst"},"Drillsnäppa":{"id":"Liten vadare med vitt jack upp framför vingknogen; vippar med stjärten.","habitat":"Sjö- och åstränder.","season":"Vår–höst"},"Gluttsnäppa":{"id":"Stor ljus vadare med grönaktiga ben och något uppåtböjd näbb.","habitat":"Våtmarker och strandkanter.","season":"Vår–höst"},"Enkelbeckasin":{"id":"Lång rak näbb och kamouflagestrimmor; vibrerande spelflykt.","habitat":"Fuktiga ängar och myrar.","season":"Vår–höst"},"Morkulla":{"id":"Kraftig skogsvadare med lång näbb och tvärbandad hjässa.","habitat":"Fuktig skog och gläntor.","season":"Främst vår–höst"},"Havstrut":{"id":"Mycket stor trut med svart mantel och kraftig näbb.","habitat":"Kust, skärgård och hamnar.","season":"Året runt"},"Silltrut":{"id":"Mörk mantel och gula ben hos adult; slankare än havstrut.","habitat":"Kust, sjöar och tätorter.","season":"Vår–höst"},"Fisktärna":{"id":"Svart hätta, röd näbb ofta med svart spets, kluven stjärt.","habitat":"Kust och sötvatten.","season":"Vår–sommar"},"Silvertärna":{"id":"Kort blodröd näbb och långa stjärtspetsar i sommardräkt.","habitat":"Kust, fjällsjöar och våtmarker.","season":"Vår–sommar"},"Tordmule":{"id":"Svartvit alkfågel med djup sidoplattad näbb.","habitat":"Hav och fågelberg.","season":"Året runt i havsområden"},"Sillgrissla":{"id":"Lång spetsig näbb och svartbrun ovansida; dyker efter fisk.","habitat":"Hav och klippkolonier.","season":"Året runt i havsområden"},"Lunnefågel":{"id":"Stor färgrik näbb under häckningstid, svartvit kropp.","habitat":"Öppet hav och klippkuster.","season":"Oregelbunden gäst i Sverige"},"Hussvala":{"id":"Vit övergump och kort kluven stjärt.","habitat":"Bebyggelse och öppet landskap.","season":"Vår–höst"},"Backsvala":{"id":"Brun ovansida, vitt bröst med brunt tvärband.","habitat":"Sandbranter och vattennära öppna marker.","season":"Vår–höst"},"Stenskvätta":{"id":"Vit övergump och svart T-mönster på stjärten i flykt.","habitat":"Steniga betesmarker, fjäll och kust.","season":"Vår–höst"},"Buskskvätta":{"id":"Ljust ögonbryn, orangebrunt bröst och ljusa vingfläckar.","habitat":"Ängar och buskiga öppna marker.","season":"Vår–höst"},"Näktergal":{"id":"Brun diskret fågel med kraftig, varierad sång ofta nattetid.","habitat":"Täta buskage i fuktiga miljöer.","season":"Sen vår–sommar, främst i söder"},"Blåhake":{"id":"Hanen har blå strupe med röd eller vit centralfläck beroende på form.","habitat":"Fjällbjörkskog och videbuskage.","season":"Vår–höst"},"Järnsparv":{"id":"Grått huvud, brunstrimmig rygg och tunn näbb.","habitat":"Täta buskar, skogsbryn och trädgårdar.","season":"Främst vår–höst"},"Ängspiplärka":{"id":"Liten brunstrimmig fågel, ofta på marken; tunn näbb.","habitat":"Fuktiga ängar, hedar och fjäll.","season":"Vår–höst"},"Sånglärka":{"id":"Brunstrimmig fågel med liten tofs, sjunger ofta högt i luften.","habitat":"Åkrar, ängar och gräsmarker.","season":"Vår–höst"},"Törnskata":{"id":"Hanen har grått huvud, svart mask och rödbrun rygg.","habitat":"Soliga buskrika betesmarker.","season":"Sen vår–sommar"},"Varfågel":{"id":"Gråvit fågel med svart ögonmask och svartvita vingar.","habitat":"Öppna marker med träd och buskar.","season":"Häckar främst i norr, vinter även söderut"},"Sommargylling":{"id":"Hanen lysande gul med svarta vingar; honan grönaktig.","habitat":"Hög lövskog.","season":"Sen vår–sommar, lokalt i söder"},"Stenknäck":{"id":"Mycket kraftig näbb, stort huvud och breda ljusa vingfält.","habitat":"Lövskog, parker och trädgårdar.","season":"Året runt lokalt"},"Mindre korsnäbb":{"id":"Korsade näbbspetsar; hanar ofta röda, honor grönaktiga.","habitat":"Barrskog, främst gran.","season":"Året runt, nomadisk"},"Större korsnäbb":{"id":"Kraftig djup korsad näbb; nära knuten till tallkottar.","habitat":"Tallskog.","season":"Året runt, nomadisk"},"Hämpling":{"id":"Brun rygg, hanen med rött bröst och panna i vårdräkt.","habitat":"Öppna buskmarker och frörika fält.","season":"Främst vår–höst"},"Gråsiska":{"id":"Liten streckad fink med röd panna och svart hakfläck.","habitat":"Björkskog, buskmarker och alar.","season":"Året runt, rörlig"},"Lappsparv":{"id":"Hanen svart huvud och bröst med rödbrun nacke i sommardräkt.","habitat":"Fjällhedar och tundralik miljö.","season":"Vår–höst"},"Snösparv":{"id":"Ljus fågel med stora vita vingfält; hanen svartvit i sommardräkt.","habitat":"Karga fjäll, kust och öppna vinterfält.","season":"Häckar i fjäll, ses söderut vid flytt"},"Kaja":{"id":"Liten svart kråkfågel med grå nacke och ljusa ögon.","habitat":"Tätorter, gårdar och odlingsmark.","season":"Året runt"},"Råka":{"id":"Adult svart kråkfågel med ljus bar näbbrot.","habitat":"Jordbruksmark och parker i södra Sverige.","season":"Året runt lokalt"},"Nötkråka":{"id":"Brun med vita droppfläckar och kraftig näbb; gömmer frön.","habitat":"Barrskog och hasselrika marker.","season":"Året runt"},"Lavskrika":{"id":"Gråbrun kråkfågel med rostfärgade ving- och stjärtpartier.","habitat":"Äldre boreal barrskog.","season":"Året runt"},"Lappmes":{"id":"Brun hjässa, ljusa kinder och rostfärgade flanker.","habitat":"Nordlig barr- och fjällbjörkskog.","season":"Året runt"},"Smålom":{"id":"Smal lätt uppåtriktad näbb; rödbrun strupfläck i sommardräkt.","habitat":"Små skogstjärnar och fjällvatten.","season":"Vår–höst, vinter till havs"},"Smådopping":{"id":"Liten rund dopping med kort näbb och kastanjefärgad hals på sommaren.","habitat":"Små vegetationsrika vatten.","season":"Året runt lokalt"},"Svarthakedopping":{"id":"Svart huvud med gyllene örontofsar och rödbrun hals i häckningsdräkt.","habitat":"Små sjöar och dammar.","season":"Vår–höst"},"Rördrom":{"id":"Brunspräcklig häger med strimmig hals; hanens dovt tutande läte.","habitat":"Stora vassbälten.","season":"Främst vår–höst, vinter lokalt"},"Vit stork":{"id":"Stor vit fågel med svarta vingpennor, röd näbb och röda ben.","habitat":"Öppna våtmarker och jordbruksmark.","season":"Främst vår–höst i söder"},"Grå flugsnappare":{"id":"Gråbrun, finstreckad panna och bröst; gör korta insektsjakter från sittplats.","habitat":"Gles skog, parker och trädgårdar.","season":"Vår–sommar"},"Halsbandsflugsnappare":{"id":"Hanen svartvit med vitt halsband och stor vit vingfläck.","habitat":"Lövskog och lövängar, särskilt på Öland och Gotland.","season":"Vår–sommar"},"Trädgårdssångare":{"id":"Enhetligt brungrå, utan tydliga vingband; fyllig porlande sång.","habitat":"Buskrik lövskog och parker.","season":"Vår–sommar"},"Törnsångare":{"id":"Grått huvud hos hanen, vit strupe och rostbruna vingkanter.","habitat":"Öppen buskmark och bryn.","season":"Vår–höst"},"Ärtsångare":{"id":"Grått huvud, mörkare örontäckare och vit strupe; skallrande sång.","habitat":"Häckar, buskar och snår.","season":"Vår–höst"},"Rörsångare":{"id":"Enhetligt brun ovansida och ljus undersida; rytmisk raspig sång.","habitat":"Vassbälten.","season":"Vår–sommar"},"Sävsångare":{"id":"Ljust kraftigt ögonbryn och streckad rygg.","habitat":"Vass och buskrika våtmarker.","season":"Vår–sommar"},"Härmsångare":{"id":"Gulaktig undersida, olivgrå rygg och varierad härmande sång.","habitat":"Lövskog och frodiga buskage.","season":"Sen vår–sommar"},"Grönsångare":{"id":"Lysande gul strupe och vitt bröst, dallrande sång.","habitat":"Hög löv- och blandskog.","season":"Vår–sommar"},"Gräshoppsångare":{"id":"Brunstrimmig sångare med långvarigt surrande sång.","habitat":"Fuktiga gräs- och buskmarker.","season":"Sen vår–sommar"},"Gulärla":{"id":"Gul undersida och lång vippande stjärt; huvudfärg varierar.","habitat":"Fuktiga fält och strandängar.","season":"Vår–höst"},"Forsärla":{"id":"Mycket lång stjärt, grå rygg och gul undergump.","habitat":"Strömmande vatten.","season":"Året runt lokalt, främst vår–höst"},"Trädpiplärka":{"id":"Brunstrimmig piplärka som ofta sjunger i fallande flykt från träd.","habitat":"Gles skog och hyggen.","season":"Vår–höst"},"Vattenpiplärka":{"id":"Gråbrun piplärka med ljust ögonbryn; sommarfåglar ofta rosaaktiga undertill.","habitat":"Vattennära öppna marker under vistelse i Sverige.","season":"Främst fåtalig höst- och vintergäst"},"Skärpiplärka":{"id":"Mörkgråbrun, diffus streckning och ofta mörka ben.","habitat":"Steniga kuster och skär.","season":"Året runt lokalt"},"Dubbeltrast":{"id":"Stor trast med runda mörka bukfläckar och ljus vingundersida.","habitat":"Gles skog och öppna gräsmarker.","season":"Främst vår–höst"},"Svarthakad buskskvätta":{"id":"Hanen med svart huvud, vit halsfläck och orange bröst.","habitat":"Öppna buskmarker och hedar.","season":"Främst vår–höst, lokalt i söder"},"Gulhämpling":{"id":"Liten gulgrön streckad fink med kort näbb och snabb gnisslande sång.","habitat":"Parker och öppna trädrika marker.","season":"Fåtalig främst i söder under vår–sommar"},"Rosenfink":{"id":"Hanen ofta rosenröd på huvud och bröst; honor diskret bruna.","habitat":"Buskrika öppna marker.","season":"Sen vår–sommar"},"Vinterhämpling":{"id":"Liten brunstrimmig fink med ljusgul näbb vintertid.","habitat":"Öppna frörika kustmarker och fält.","season":"Främst vinter och flyttning"},"Ortolansparv":{"id":"Hanen grågrönt huvud, gulaktig strupe och rostbrun buk.","habitat":"Öppna odlingsmarker och glesa trädmiljöer.","season":"Vår–sommar"},"Kornsparv":{"id":"Kraftig brunstrimmig sparv med ljus buk och klirrande sång.","habitat":"Öppet jordbrukslandskap.","season":"Året runt lokalt i söder"},"Videsparv":{"id":"Hanen svart huvud med vitt ögonbryn och kastanjebruna teckningar.","habitat":"Fuktig nordlig skog och myrkanter.","season":"Vår–sommar, fåtalig"},"Mindre hackspett":{"id":"Liten svartvit hackspett med tvärbandad rygg; hanen röd hjässa.","habitat":"Lövskog med död ved.","season":"Året runt"},"Tretåig hackspett":{"id":"Svartvit hackspett med vit rygg; hanen gul hjässa.","habitat":"Äldre barrskog med döda träd.","season":"Året runt"},"Göktyta":{"id":"Kamouflagemönstrad fågel som ofta hörs genom upprepade nasala rop.","habitat":"Öppna lövskogar, hagar och trädgårdar.","season":"Vår–sommar"},"Skogsduva":{"id":"Blågrå duva utan ringduvans stora vita ving- och halsfläckar.","habitat":"Äldre lövskog och jordbrukslandskap.","season":"Främst vår–höst"},"Turkduva":{"id":"Ljust beigegrå duva med svart nackkrage.","habitat":"Samhällen och jordbruksbygd.","season":"Året runt lokalt"},"Vattenrall":{"id":"Lång röd näbb, blågrå bröst och tvärbandade flanker.","habitat":"Täta vassar och kärr.","season":"Året runt lokalt, ofta dold"},"Rörhöna":{"id":"Mörk fågel med röd näbb och pannsköld, gul näbbspets.","habitat":"Små näringsrika vatten.","season":"Främst vår–höst"},"Småfläckig sumphöna":{"id":"Liten rall med vita prickar och kort gulaktig näbb.","habitat":"Grunda vegetationsrika kärr.","season":"Vår–sommar"},"Kornknarr":{"id":"Brungrå fågel som oftare hörs än ses; upprepat raspande läte.","habitat":"Högvuxna ängar och fuktig gräsmark.","season":"Sen vår–sommar"},"Kustpipare":{"id":"Kraftig pipare med svart buk i sommardräkt och svarta armhålor i flykt.","habitat":"Kuststränder och tidvattenmarker.","season":"Främst vår- och höstpassage"},"Mindre strandpipare":{"id":"Liten pipare med gul ögonring och mörk näbb.","habitat":"Grusstränder, grustag och torrlagda ytor.","season":"Vår–höst"},"Kärrsnäppa":{"id":"Något nedåtböjd näbb och svart bukfläck i sommardräkt.","habitat":"Strandängar, fjäll och grunda kuster.","season":"Vår–höst"},"Kustsnäppa":{"id":"Kraftig vadare, rostfärgad undersida i sommardräkt och kort rak näbb.","habitat":"Kustens grunda stränder.","season":"Främst vår- och höstpassage"},"Sandlöpare":{"id":"Ljus vadare som ofta springer längs vågornas kant.","habitat":"Sandstränder vid havet.","season":"Främst passage vår–höst"},"Spovsnäppa":{"id":"Lång böjd näbb och roströd undersida i sommardräkt.","habitat":"Grunda kuststränder och våtmarker.","season":"Främst passage, särskilt sensommar"},"Småsnäppa":{"id":"Mycket liten vadare med svarta ben och kort näbb.","habitat":"Grunda strand- och lerbankar.","season":"Främst passage vår–höst"},"Mosnäppa":{"id":"Liten diskret brungrå vadare med ljusa ben och vita yttre stjärtpennor.","habitat":"Fjällnära våtmarker och stränder.","season":"Vår–höst"},"Brushane":{"id":"Hanar i häckningsdräkt har varierande kragar och huvudtofsar.","habitat":"Våtmarker och strandängar.","season":"Vår–höst"},"Grönbena":{"id":"Ljusfläckig ovansida och ljust ögonbryn; slank vadare.","habitat":"Myrar och grunda våtmarker.","season":"Vår–höst"},"Skogssnäppa":{"id":"Mörk rygg, vit övergump och mörk vingundersida i flykt.","habitat":"Skogskärr, bäckar och småvatten.","season":"Vår–höst"},"Svartsnäppa":{"id":"Lång näbb och långa röda ben; nästan svart i häckningsdräkt.","habitat":"Våtmarker och grunda vatten.","season":"Vår–höst"},"Rödspov":{"id":"Stor vadare med lång rak näbb, vita vingband och svart stjärtband.","habitat":"Fuktiga strandängar och betesmarker.","season":"Vår–höst"},"Myrspov":{"id":"Lång något uppåtböjd näbb och vit kil upp på ryggen i flykt.","habitat":"Kuststränder under flyttning.","season":"Främst vår- och höstpassage"},"Småspov":{"id":"Nedåtböjd näbb, tydliga hjässränder och kortare näbb än storspov.","habitat":"Myrar och fjällhedar.","season":"Vår–höst"},"Roskarl":{"id":"Kompakt vadare med kort kraftig näbb och orange ben.","habitat":"Steniga kuster och strandängar.","season":"Vår–höst"},"Dvärgbeckasin":{"id":"Liten beckasin med kortare näbb än enkelbeckasin; ligger ofta hårt.","habitat":"Fuktiga kärr och myrar.","season":"Vår–höst, vinter lokalt"},"Dubbelbeckasin":{"id":"Kraftig beckasin med mörkare fläckad buk och vita yttre stjärtpennor.","habitat":"Fuktiga fjällängar och våtmarker.","season":"Vår–sommar"},"Dvärgmås":{"id":"Mycket liten mås, vuxna har mörk vingundersida och svart huvud sommartid.","habitat":"Våtmarker och sjöar, även hav vid flytt.","season":"Vår–höst"},"Skräntärna":{"id":"Mycket stor tärna med kraftig röd näbb och svart hätta.","habitat":"Kust, skärgård och större sjöar.","season":"Vår–sommar"},"Svarttärna":{"id":"Mörk kropp och grå vingar i häckningsdräkt; lätt och ryckig flykt.","habitat":"Grunda vegetationsrika sjöar.","season":"Vår–sommar"},"Kentsk tärna":{"id":"Svart näbb med gul spets och rufsig svart nacktofs.","habitat":"Kust och sandiga öar.","season":"Vår–sommar"},"Småtärna":{"id":"Mycket liten tärna med gul näbb, vit panna och snabba vingtag.","habitat":"Sandiga och grusiga stränder.","season":"Vår–sommar"},"Tobisgrissla":{"id":"Svart sommarfågel med stora vita vingfält och röda ben.","habitat":"Steniga kuster och skärgård.","season":"Året runt i havsområden"},"Gråhakedopping":{"id":"Grå kind, svart hjässa och rödbrun hals i häckningsdräkt.","habitat":"Grunda sjöar och kustvatten.","season":"Främst vår–höst"},"Svarthalsad dopping":{"id":"Svart hals, rött öga och gyllene öronfjädrar i häckningsdräkt.","habitat":"Grunda näringsrika vatten.","season":"Fåtalig, främst vår–sommar"},"Stjärtand":{"id":"Slank and, hanen har lång spetsig stjärt och brun hals med vit strimma.","habitat":"Grunda sjöar och strandängar.","season":"Vår–höst"},"Skedand":{"id":"Mycket bred skedformad näbb; hanen med grönt huvud och rostbruna flanker.","habitat":"Grunda näringsrika vatten.","season":"Vår–höst"},"Årta":{"id":"Liten and, hanen har brett vitt ögonbryn och gråbrun dräkt.","habitat":"Grunda våtmarker.","season":"Vår–höst"},"Snatterand":{"id":"Hanen grå med svart undergump, båda könen har vit vingspegel.","habitat":"Näringsrika sjöar och våtmarker.","season":"Främst vår–höst"},"Rödhuvad dykand":{"id":"Hanen har stort orangebrunt huvud och röd näbb.","habitat":"Vegetationsrika sjöar.","season":"Oregelbunden eller fåtalig i Sverige"},"Bergand":{"id":"Hanen svartvit med finvattrad grå rygg, utan viggens tofs.","habitat":"Fjällsjöar och kustvatten vintertid.","season":"Häckar i norr, vinter längs kuster"},"Sjöorre":{"id":"Mörk dykand; hanen svart med gulorange näbbparti.","habitat":"Fjällsjöar och hav.","season":"Vinter till havs, häckar i norr"},"Svärta":{"id":"Mörk dykand med tydlig vit vingfläck; hanen har vit fläck under ögat.","habitat":"Kust, hav och nordliga sjöar.","season":"Året runt i olika regioner"},"Spetsbergsgås":{"id":"Rosa ben och rosa band på mörk kort näbb.","habitat":"Fält och våtmarker under flytt.","season":"Främst vår- och höstpassage"},"Fjällgås":{"id":"Liten grå gås med gul ögonring och vit bläs som når högt på pannan.","habitat":"Fjällnära våtmarker och rastmarker.","season":"Vår–höst, mycket fåtalig"},"Rödhalsad gås":{"id":"Liten gås med rödbrun hals och svartvit teckning.","habitat":"Fält och våtmarker vid flytt.","season":"Oregelbunden gäst"},"Svartnäbbad islom":{"id":"Stor lom med kraftig rak näbb; rutad rygg i sommardräkt.","habitat":"Stora vatten och hav.","season":"Främst fåtalig gäst vid kust"},"Svart stork":{"id":"Svart huvud, hals och rygg med vit buk och röda ben som adult.","habitat":"Skogiga våtmarker och vattendrag.","season":"Sällsynt gäst i Sverige"},"Ägretthäger":{"id":"Stor helt vit häger med lång hals och mörka ben.","habitat":"Grunda vatten, våtmarker och fält.","season":"Året runt lokalt, främst vår–höst"},"Blå kärrhök":{"id":"Hanen blågrå med svarta vingspetsar; honor och unga bruna med vit övergump.","habitat":"Myrar, hedar och öppna fält.","season":"Vår–höst, även vinter lokalt"},"Ängshök":{"id":"Slank kärrhök med långa smala vingar; hanen har mörkt vingband.","habitat":"Öppet gräs- och jordbrukslandskap.","season":"Vår–sommar"},"Fjällvråk":{"id":"Bredvingad vråk med ljus stjärt och mörkt ändband; ofta mörka bukpartier.","habitat":"Fjäll och öppna marker.","season":"Häckar i norr, flytt och vinter i söder"},"Lärkfalk":{"id":"Slank spetsvingad falk med mörk mustasch och röda byxor som adult.","habitat":"Öppna skogslandskap och vattennära miljöer.","season":"Vår–höst"},"Stenfalk":{"id":"Liten kompakt falk med korta spetsiga vingar; jagar småfåglar.","habitat":"Fjäll, myrar och öppet landskap.","season":"Främst vår–höst"},"Jorduggla":{"id":"Långvingad ljusbrun uggla med små örontofsar; jagar ofta i dagsljus.","habitat":"Öppna gräsmarker, myrar och fjäll.","season":"Främst vår–höst, rörlig"},"Hökuggla":{"id":"Lång stjärt, svartvit huvudteckning och tvärbandad undersida; dagaktiv.","habitat":"Nordlig barrskog.","season":"Året runt, rörlig"},"Tornuggla":{"id":"Ljust hjärtformat ansikte, långa vingar och ljus undersida.","habitat":"Öppna jordbruksmarker och byggnader.","season":"Mycket fåtalig i söder"},"Järpe":{"id":"Liten spräcklig skogshöna med kort tofs och grå stjärt.","habitat":"Tät barr- och blandskog.","season":"Året runt"},"Nattskärra":{"id":"Kamouflagemönstrad långvingad fågel med långvarigt surrande läte i skymning.","habitat":"Gles tallskog och hedar.","season":"Sen vår–sommar"},"Härfågel":{"id":"Orangebrun huvudtofs och svartvit vingteckning, lång böjd näbb.","habitat":"Öppna varma marker.","season":"Oregelbunden gäst, främst vår–höst"}};
+const aliases={"Corvus cornix":["Corvus corone cornix"],"Dendrocopos minor":["Dryobates minor"],"Accipiter gentilis":["Astur gentilis"],"Corvus monedula":["Coloeus monedula"],"Sylvia borin":[],"Curruca communis":["Sylvia communis"],"Curruca curruca":["Sylvia curruca"],"Lyrurus tetrix":["Tetrao tetrix"],"Calidris pugnax":["Philomachus pugnax"],"Tetrastes bonasia":["Bonasa bonasia"],"Hydroprogne caspia":["Sterna caspia"],"Thalasseus sandvicensis":["Sterna sandvicensis"],"Sternula albifrons":["Sterna albifrons"],"Mareca penelope":["Anas penelope"],"Mareca strepera":["Anas strepera"],"Spatula clypeata":["Anas clypeata"],"Spatula querquedula":["Anas querquedula"],"Linaria cannabina":["Carduelis cannabina"],"Linaria flavirostris":["Carduelis flavirostris"],"Acanthis flammea":["Carduelis flammea"],"Cyanistes caeruleus":["Parus caeruleus"],"Poecile cinctus":["Parus cinctus"],"Mergellus albellus":["Mergus albellus"]};
+function catalogKey(s){return names[s]?s:Object.keys(aliases).find(k=>aliases[k].includes(s))||s}
+const allowedPhotoLicenses=new Set(['cc0','cc-by','cc-by-sa']);
+const galleryCache=new Map();
+function speciesLabel(r){
+  return names[catalogKey(r.species)] || names[catalogKey(r.canonicalName)] || r.vernacularName || r.species || r.scientificName || 'Obestämd art';
+}
+function fmt(n){ return Number(n || 0).toLocaleString('sv-SE'); }
+function dateStr(d){ return new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Stockholm',year:'numeric',month:'2-digit',day:'2-digit'}).format(d); }
+function node(tag, text, cls){ const n = document.createElement(tag); if(text != null) n.textContent = text; if(cls) n.className = cls; return n; }
+function plain(s){ return String(s || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(); }
+function facets(data, field){ return (data.facets || []).find(f => String(f.field).replace(/_/g,'').toLowerCase() === field.toLowerCase())?.counts || null; }
+function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
+
+function loadFavorites(){
+  try {
+    const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    return new Set(Array.isArray(arr) ? arr : []);
+  } catch { return new Set(); }
+}
+function saveFavorites(){
+  try{localStorage.setItem(STORAGE_KEY, JSON.stringify([...favorites]));}catch{}
+  $('favCount').textContent = String(favorites.size);
+}
+
+async function json(url, signal){
+  if(signal?.aborted) throw new DOMException('Avbruten', 'AbortError');
+  const cached = apiCache.get(url);
+  if(cached && Date.now() - cached.at < 5 * 60 * 1000) return cached.data;
+  const res = await fetch(url, {signal, headers:{Accept:'application/json'}});
+  if(!res.ok) throw new Error('Svar '+res.status+' från källan');
+  const data = await res.json();
+  if(apiCache.size >= 64) apiCache.delete(apiCache.keys().next().value);
+  apiCache.set(url, {at:Date.now(), data});
+  return data;
+}
+
+function setStatus(text, bad=false){
+  $('status').textContent = text;
+  $('status').className = 'status' + (bad ? ' error' : '');
+}
+
+function clearOutputs(){
+  if(layer) layer.clearLayers();
+  ['total','shown','speciesCount'].forEach(id => $(id).textContent = '–');
+  $('ranking').replaceChildren(node('p', 'Inväntar data.', 'empty'));
+  $('records').replaceChildren(node('p', 'Inväntar data.', 'empty'));
+  $('hotspots').replaceChildren(node('p', 'Inväntar data.', 'muted'));
+}
+
+function invalidateOptionalPanels(){
+  currentQuery=null;recentController?.abort();recentController=null;$('recentLoad').disabled=true;$('recentList').replaceChildren(node('p','Hämtas vid behov. GBIF kan ligga efter Artportalen.','muted'));
+  historyController?.abort(); historyController = null;
+  rareController?.abort(); rareController = null;
+  $('historyLoad').disabled = true;
+  $('rareLoad').disabled = true;
+  $('historyScope').textContent = 'Jämför rapporterade fynd över tid.';
+  $('yearChart').replaceChildren(node('p', 'Tryck på Visa 10 års historik efter en sökning.', 'muted'));
+  $('monthChart').replaceChildren(node('p', 'Sammanlagt under samma tio kalenderår.', 'muted'));
+  $('seasonCompare').hidden = true; $('seasonCompare').replaceChildren();
+  $('historyNote').textContent = 'Rapporteringsaktivitet och datatäckning varierar över tid. Graferna visar inte populationsstorlek.';
+  $('rareList').replaceChildren(node('p', 'Hämtas först när du vill se dem.', 'muted'));
+}
+
+function drawChart(id, values){
+  const el = $(id);
+  el.replaceChildren();
+  const max = Math.max(1, ...values.map(v => v[1] || 0));
+  for(const [label, count] of values){
+    const row = node('div', null, 'chartrow');
+    const track = node('div', null, 'charttrack');
+    const fill = node('i');
+    if(count != null) fill.style.width = (100 * count / max) + '%';
+    track.append(fill);
+    row.append(node('span', label), track, node('span', count == null ? '–' : fmt(count)));
+    el.append(row);
+  }
+}
+
+function initMap(){
+  if(!window.L){
+    $('map').textContent = 'Kartbiblioteket kunde inte laddas.';
+    return;
+  }
+  map = L.map('map', {scrollWheelZoom:false}).setView(DEFAULT_CENTER, 4);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:17, attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+  layer = L.layerGroup().addTo(map);
+}
+
+function infoButton(fn){ const b = node('button', 'Info', 'secondary'); b.type = 'button'; b.style.minHeight='32px'; b.style.padding='4px 8px'; b.onclick = fn; return b; }
+
+function favouriteButton(scientific,withText=false){
+  const key=catalogKey(scientific);const b=node('button',null,'fav');b.type='button';
+  function update(){const active=favorites.has(key);b.textContent=(active?'★':'☆')+(withText?' Favorit':'');b.className='fav'+(active?' active':'');b.setAttribute('aria-pressed',String(active));b.setAttribute('aria-label',(active?'Ta bort favorit: ':'Lägg till favorit: ')+(names[key]||key))}
+  update();b.onclick=()=>{if(favorites.has(key))favorites.delete(key);else favorites.add(key);saveFavorites();update();renderGuideList()};return b
+}
+function renderGuideList(){
+  const filter=$('guideFilter').value.trim().toLocaleLowerCase('sv'),list=$('guideList');list.replaceChildren();let all=Object.entries(names).map(([scientific,sv])=>({scientific,sv}));
+  if(guideOnlyFav)all=all.filter(x=>favorites.has(x.scientific));if(filter)all=all.filter(x=>(x.sv+' '+x.scientific).toLocaleLowerCase('sv').includes(filter));all.sort((a,b)=>a.sv.localeCompare(b.sv,'sv'));
+  if(!all.length){list.append(node('p','Inga arter matchar filtreringen.','empty'));return}
+  for(const item of all){const row=node('div',null,'guideItem'),thumb=node('div','↗','thumb'),btn=node('button',item.sv,'guideItemBtn'),meta=node('div',null,'itemMain');thumb.setAttribute('aria-hidden','true');btn.type='button';btn.onclick=()=>openBird({scientific:item.scientific,label:item.sv});meta.append(btn,node('small',item.scientific,'muted'));row.append(thumb,meta,favouriteButton(item.scientific));list.append(row)}
+}
+function safeUrl(s,hosts){try{const u=new URL(s);return u.protocol==='https:'&&hosts.includes(u.hostname)}catch{return false}}
+function externalLink(label,url){const a=node('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
+function scientificVariants(s){const k=catalogKey(s);return [...new Set([s,k,...(aliases[k]||[])].filter(Boolean))]}
+async function lookupSpeciesKey(scientificOrSwedish,signal){
+  const scientific=localNames.get(String(scientificOrSwedish).toLocaleLowerCase('sv'))||scientificOrSwedish;
+  for(const name of scientificVariants(scientific)){const m=await json(base+'species/match?'+new URLSearchParams({name,class:'Aves',strict:'true'}),signal);if(m.usageKey&&m.class==='Aves'&&m.rank==='SPECIES'&&m.matchType==='EXACT')return m}
+  throw Error('Arten hittades inte. Välj art i katalogen eller ange vetenskapligt namn.')
+}
+async function iNatGallery(scientific,signal){
+  const variants=scientificVariants(scientific),wanted=new Set(variants.map(x=>x.toLowerCase()));
+  for(const name of variants.slice(0,2)){if(signal.aborted)throw new DOMException('Avbruten','AbortError');const q=await json('https://api.inaturalist.org/v1/taxa?'+new URLSearchParams({q:name,rank:'species',per_page:'10',is_active:'true'}),signal);const t=q.results?.find(x=>x.rank==='species'&&x.iconic_taxon_name==='Aves'&&wanted.has(String(x.name).toLowerCase()));if(!t)continue;
+    let detail=t;try{const d=await json('https://api.inaturalist.org/v1/taxa/'+t.id,signal);detail=d.results?.[0]||t}catch(e){if(signal.aborted)throw e}
+    const photos=[detail.default_photo,...(detail.taxon_photos||[]).map(x=>x.photo)].filter(Boolean),out=[],seen=new Set();
+    for(const p of photos){const code=String(p.license_code||'').toLowerCase();if(!allowedPhotoLicenses.has(code)||!p.attribution||!p.id||seen.has(p.id))continue;let url=p.medium_url||p.url;if(url&&/\/square\.(jpg|jpeg|png|webp)(\?.*)?$/i.test(url))url=url.replace(/\/square\./,'/medium.');if(!safeUrl(url,['inaturalist-open-data.s3.amazonaws.com','static.inaturalist.org','inaturalist-open-data.s3.us-east-1.amazonaws.com']))continue;seen.add(p.id);out.push({url,author:p.attribution,license:code.toUpperCase(),source:'https://www.inaturalist.org/photos/'+p.id,provider:'iNaturalist'});if(out.length>=5)break}
+    if(out.length)return out
+  }return []
+}
+async function commonsGallery(scientific,signal){
+  const variants=scientificVariants(scientific),wanted=new Set(variants.map(x=>x.toLowerCase())),q=await json('https://www.wikidata.org/w/api.php?'+new URLSearchParams({action:'wbsearchentities',format:'json',origin:'*',language:'en',search:scientific,limit:'7'}),signal);
+  const ids=(q.search||[]).map(x=>x.id).filter(x=>/^Q\d+$/.test(x));if(!ids.length)return[];
+  const d=await json('https://www.wikidata.org/w/api.php?'+new URLSearchParams({action:'wbgetentities',format:'json',origin:'*',ids:ids.join('|'),props:'claims'}),signal);
+  const val=(e,p)=>(e.claims?.[p]||[]).filter(x=>x.rank!=='deprecated').map(x=>x.mainsnak?.datavalue?.value).filter(x=>typeof x==='string');
+  const entity=Object.values(d.entities||{}).find(e=>val(e,'P225').some(x=>wanted.has(x.toLowerCase())));if(!entity)return[];
+  const files=[...new Set(val(entity,'P18'))].slice(0,6);if(!files.length)return[];
+  const m=await json('https://commons.wikimedia.org/w/api.php?'+new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',prop:'imageinfo',iiprop:'url|extmetadata|mime',iiurlwidth:'800',titles:files.map(x=>'File:'+x).join('|')}),signal);
+  return (m.query?.pages||[]).flatMap(page=>{const i=page.imageinfo?.[0],meta=i?.extmetadata||{},lic=plain(meta.LicenseShortName?.value),author=plain(meta.Artist?.value||meta.Credit?.value);if(!i||!/^image\/(jpeg|png|webp)$/.test(i.mime||'')||!(/^(CC BY(?:-SA)? [0-9.]+|CC0(?: 1\.0)?|Public domain)$/i.test(lic))||!author||!safeUrl(i.thumburl||i.url,['upload.wikimedia.org'])||!safeUrl(i.descriptionurl,['commons.wikimedia.org']))return[];return[{url:i.thumburl||i.url,author,license:lic,source:i.descriptionurl,licenseUrl:safeUrl(meta.LicenseUrl?.value,['creativecommons.org','www.creativecommons.org'])?meta.LicenseUrl.value:null,provider:'Wikimedia Commons'}]})
+}
+async function getGallery(scientific,signal){
+  if(galleryCache.has(scientific))return galleryCache.get(scientific);let pictures=[];try{pictures=await iNatGallery(scientific,signal)}catch(e){if(signal.aborted)throw e}
+  if(pictures.length<3){try{pictures.push(...await commonsGallery(scientific,signal))}catch(e){if(signal.aborted)throw e}}
+  const dedup=[...new Map(pictures.map(p=>[p.source,p])).values()].slice(0,6);if(dedup.length){if(galleryCache.size>=80)galleryCache.delete(galleryCache.keys().next().value);galleryCache.set(scientific,dedup)}return dedup
+}
+function displayGallery(pictures,photo,credit,host,label){
+  host.replaceChildren();if(!pictures.length){photo.replaceChildren(node('span','Ingen licensverifierad artbild hittades.'));credit.textContent='Prova igen senare. Vi visar inte en osäker bild.';return}
+  const buttons=[];
+  function show(i){const p=pictures[i],img=node('img');img.alt='Artbild: '+label;img.referrerPolicy='no-referrer';img.onerror=()=>{if(photo.contains(img))photo.replaceChildren(node('span','Bilden kunde inte laddas. Välj en annan om det finns.'))};img.src=p.url;photo.replaceChildren(img);credit.replaceChildren(node('span',p.author+' · '+p.license+' · '+p.provider+' · '),externalLink('Bildkälla',p.source));if(p.licenseUrl)credit.append(node('span',' · '),externalLink('Licens',p.licenseUrl));buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))}
+  if(pictures.length>1){for(const [i,p] of pictures.entries()){const b=node('button');b.type='button';b.setAttribute('aria-label','Visa bild '+(i+1));const img=node('img');img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.src=p.url;b.title=p.author+' · '+p.license;b.append(img);b.onclick=()=>show(i);host.append(b);buttons.push(b)}}show(0)
+}
+async function openBird(input){
+  birdController?.abort();const bc=new AbortController();birdController=bc;const signal=bc.signal,run=++birdSeq,dialog=$('birdDialog'),body=$('birdBody');let scientific=input.scientific||'',label=input.label||names[catalogKey(scientific)]||scientific||'Artguide',key=input.key||null,record=input.record||null;
+  body.replaceChildren();$('birdTitle').textContent=label;$('birdLatin').textContent=scientific;if(!dialog.open)dialog.showModal();
+  const hero=node('div',null,'birdhero'),left=node('div'),right=node('div'),photo=node('div','Hämtar licensierad artbild…','birdphoto'),credit=node('div',null,'credit'),gallery=node('div',null,'gallery');left.append(photo,credit,gallery);right.append(node('p','Hämtar artinformation…','inlineMsg'));hero.append(left,right);body.append(hero);
+  let tax=null;
+  const timer=setTimeout(()=>bc.abort(),26000);
+  try{
+    try{if(key)tax=await json(base+'species/'+encodeURIComponent(key),signal);else{const m=await lookupSpeciesKey(scientific||label,signal);key=m.usageKey;tax=m}}catch(e){if(signal.aborted)throw e}
+    if(run!==birdSeq)return;
+    if(tax?.rank==='SPECIES'&&tax?.class==='Aves'){scientific=tax.canonicalName||tax.species||scientific;label=names[catalogKey(scientific)]||input.label||scientific}else if(names[catalogKey(scientific)]){key=null}else{right.replaceChildren(node('p','Ingen säker artmatchning hittades.','inlineMsg'));photo.textContent='Ingen säker artbild';return}
+    const canonical=catalogKey(scientific);label=names[canonical]||label;$('birdTitle').textContent=label;$('birdLatin').textContent=scientific;
+    const profile=guideProfiles[label];right.replaceChildren();
+    if(profile){for(const [heading,content] of [['Kännetecken',profile.id],['Livsmiljö',profile.habitat],['När kan du se den?',profile.season]]){const s=node('div',null,'guideSection');s.append(node('h3',heading),node('p',content));right.append(s)}right.append(node('p','Naturkolls redaktionella artkort · ännu inte expertgranskat.','sourceNote'))}
+    else right.append(node('p','Redaktionellt artkort saknas ännu. Verifierad taxonomi och rapporterade fynd visas när de finns.','inlineMsg'));
+    const actions=node('div',null,'guideActions'),search=node('button','Visa fynd för arten','secondary');search.type='button';search.onclick=()=>{$('species').value=label;selectedKey=key||null;dialog.close();load()};actions.append(favouriteButton(canonical,true),search);right.append(actions);
+    if(tax){const grid=node('div',null,'taxonomy');for(const [k,v] of [['Ordning',tax.order],['Familj',tax.family],['Släkte',tax.genus],['Art',scientific]])addTax(grid,k,v);right.append(grid)}
+    if(record){const s=node('div',null,'section'),grid=node('div',null,'factgrid');s.append(node('h3','Observation i Naturkoll'));addFact(grid,'Datum',(record.eventDate||'').slice(0,10));addFact(grid,'Region',record.stateProvince||'Sverige');addFact(grid,'Rapporterat antal',record.individualCount??'Ej angivet');addFact(grid,'Plats','Visas endast ungefärligt');addFact(grid,'Fynd-ID',record.key);addFact(grid,'Licens',record.license||'Ej angiven');addFact(grid,'Rapportör enligt källan',record.recordedBy);addFact(grid,'Dataset',record.datasetName||record.datasetKey);s.append(grid);body.append(s);if(record.datasetKey)json(base+'dataset/'+encodeURIComponent(record.datasetKey),signal).then(d=>{if(run===birdSeq)addFact(grid,'Datapublicerare / dataset',d.title||record.datasetKey)}).catch(()=>{})}
+    const seasonButton=node('button','Visa artens säsongskalender','secondary');seasonButton.type='button';const season=node('div',null,'section');season.append(node('h3','Säsongskalender · Sverige'),node('p','Rapporterade fynd under de tio senaste avslutade kalenderåren.','muted'),seasonButton);body.append(season);seasonButton.disabled=!key;
+    seasonButton.onclick=async()=>{seasonButton.disabled=true;const c=new AbortController(),timer=setTimeout(()=>c.abort(),18000);signal.addEventListener('abort',()=>c.abort(),{once:true});const out=node('div',null,'section');season.querySelector('.calendarResult')?.remove();out.className='calendarResult section';season.append(out);out.textContent='Hämtar statistik…';try{const last=Number(dateStr(new Date()).slice(0,4))-1,p=new URLSearchParams({country:'SE',taxonKey:String(key),year:(last-9)+','+last,occurrenceStatus:'PRESENT',basisOfRecord:'HUMAN_OBSERVATION',limit:'0',facet:'month',facetLimit:'12'});p.append('license','CC0_1_0');p.append('license','CC_BY_4_0');const d=await json(base+'occurrence/search?'+p,c.signal);if(run!==birdSeq)return;const f=facets(d,'month');if(!f)throw Error('Missing facet');const counts=new Map(f.map(x=>[Number(x.name),x.count])),max=Math.max(1,...counts.values()),cal=node('div',null,'calendar');for(const [i,name] of ['J','F','M','A','M','J','J','A','S','O','N','D'].entries()){const v=counts.get(i+1)||0,cell=node('div'),bar=node('i');bar.style.opacity=String(v?0.18+0.82*v/max:0.05);cell.title='Månad '+(i+1)+': '+fmt(v)+' rapporter';cell.setAttribute('aria-label',cell.title);cell.append(bar,node('span',name));cal.append(cell)}out.replaceChildren(cal,node('p',fmt(d.count)+' matchande rapporter. Mörkare färg = fler fynd; inte en skattning av populationen.','muted'))}catch{if(run===birdSeq)out.textContent='Säsongsdata kunde inte hämtas.'}finally{clearTimeout(timer);seasonButton.disabled=false}};
+    const pictures=await getGallery(scientific,signal);if(run===birdSeq)displayGallery(pictures,photo,credit,gallery,label);
+  }catch(e){if(run===birdSeq){if(right.textContent==='Hämtar artinformation…')right.replaceChildren(node('p','Artinformation kunde inte hämtas just nu.','inlineMsg'));photo.replaceChildren(node('span','Bild saknas just nu.'))}}finally{clearTimeout(timer)}
+}
+
+function addFact(grid, label, value){ if(value===null||value===undefined||value==='') return; const d = node('div'); d.append(node('small', label), node('strong', String(value))); grid.append(d); }
+function addTax(grid, label, value){ if(!value) return; const d = node('div'); d.append(node('small', label), node('strong', String(value))); grid.append(d); }
+
+function renderHotspots(rows){
+  const el = $('hotspots');
+  el.replaceChildren();
+  if(!rows.length){ el.append(node('p', 'Inga data i urvalet.', 'muted')); return; }
+  const cells = new Map();
+  for(const r of rows){
+    if(!Number.isFinite(r.decimalLatitude) || !Number.isFinite(r.decimalLongitude)) continue;
+    const lat = Math.round(r.decimalLatitude * 10) / 10;
+    const lon = Math.round(r.decimalLongitude * 5) / 5;
+    const key = `${lat},${lon}`;
+    const item = cells.get(key) || {lat, lon, count:0, species:new Set(), sample:r};
+    item.count++;
+    if(r.species) item.species.add(r.species);
+    cells.set(key, item);
+  }
+  const top = [...cells.values()].sort((a,b) => b.count - a.count).slice(0,8);
+  for(const c of top){
+    const card = node('div', null, 'hotspot');
+    const btn = node('button', `${fmt(c.count)} fynd i urvalet`, 'hotspotBtn');
+    btn.type = 'button';
+    btn.onclick = () => { if(map) map.setView([c.lat, c.lon], Math.max(7, map.getZoom())); };
+    const nearby=c.sample.stateProvince||'Kartområde';card.append(btn,node('small',nearby+' · '+c.species.size+' arter i urvalet'),node('small','Visa ungefärlig plats på kartan'))
+    el.append(card);
+  }
+}
+
+async function renderRanking(data, rows, run, signal){
+  const counts = facets(data, 'speciesKey');
+  const list = $('ranking');
+  list.replaceChildren();
+  if(!counts?.length){ list.append(node('p', 'Ingen artstatistik tillgänglig.', 'empty')); return; }
+  const labels = new Map(rows.filter(r => r.speciesKey).map(r => [String(r.speciesKey), {label:speciesLabel(r), scientific:r.species || r.scientificName || ''}]));
+  const top = counts.slice(0,10);
+  for(const g of top){
+    const key = String(g.name);
+    const known = labels.get(key);
+    const row = node('div', null, 'item');
+    const main = node('div', null, 'itemMain');
+    const title = node('div', null, 'itemTitle');
+    const nameBtn = node('button', known?.label || ('Art ' + key), 'nameBtn');
+    nameBtn.type = 'button';
+    nameBtn.onclick = () => { $('species').value = nameBtn.textContent; selectedKey = Number(key); load(); };
+    title.append(nameBtn);
+    main.append(title, node('small', known?.scientific || 'Hämtar artnamn…', 'muted'));
+    const bar = node('div', null, 'bar');
+    const fill = node('i');
+    fill.style.width = (100 * g.count / Math.max(1, top[0].count)) + '%';
+    bar.append(fill); main.append(bar);
+    row.append(main, node('span', fmt(g.count), 'count'), infoButton(() => openBird({key:Number(key), scientific:known?.scientific, label:known?.label || ''})));
+    list.append(row);
+    if(!known){
+      json(base + 'species/' + encodeURIComponent(key) + '?language=sv', signal).then(t => {
+        if(run !== seq) return;
+        nameBtn.textContent = names[t.canonicalName] || t.vernacularName || t.canonicalName || ('Art ' + key);
+        main.querySelector('small').textContent = t.canonicalName || t.scientificName || '';
+      }).catch(() => { if(run === seq) main.querySelector('small').textContent = 'GBIF art-ID ' + key; });
+    }
+  }
+}
+
+function renderRecords(rows){
+  const wrap = $('records');
+  wrap.replaceChildren();
+  if(!rows.length){ wrap.append(node('p', 'Inga matchande fynd.', 'empty')); return; }
+  const sorted = [...rows].sort((a,b) => (b.eventDate || '').localeCompare(a.eventDate || ''));
+  for(const r of sorted.slice(0, 40)){
+    const row = node('div', null, 'obs');
+    const btn = node('button', speciesLabel(r), 'recordBtn');
+    btn.type = 'button';
+    btn.onclick = () => openBird({key:r.speciesKey, scientific:r.species || r.scientificName, label:speciesLabel(r), record:r});
+    row.append(btn, node('span', (r.eventDate || 'Okänt datum').slice(0,10)), node('span', r.stateProvince || 'Sverige'), node('span', r.individualCount ? fmt(r.individualCount) : '–'));
+    wrap.append(row);
+  }
+}
+
+function renderMap(rows, bounds){
+  if(!map) return;
+  layer.clearLayers();
+  const cells = new Map();
+  for(const r of rows){
+    const lat = Math.round(r.decimalLatitude * 10) / 10;
+    const lon = Math.round(r.decimalLongitude * 5) / 5;
+    const key = lat + ',' + lon;
+    const c = cells.get(key) || {lat, lon, count:0, records:[]};
+    c.count++; c.records.push(r); cells.set(key, c);
+  }
+  for(const c of cells.values()){
+    const circle = L.circleMarker([c.lat, c.lon], {radius:Math.min(16, 4 + Math.sqrt(c.count) * 2), color:'#e4f2dc', weight:1.2, fillColor:'#246449', fillOpacity:.78});
+    const popup = node('div');
+    popup.append(node('strong', `${fmt(c.count)} fynd i karturvalet`));
+    for(const r of c.records.slice(0,5)){
+      const line = node('div');
+      const btn = node('button', speciesLabel(r), 'secondary');
+      btn.type = 'button'; btn.style.minHeight='30px'; btn.style.marginTop='6px'; btn.style.fontSize='12px';
+      btn.onclick = () => openBird({key:r.speciesKey, scientific:r.species || r.scientificName, label:speciesLabel(r), record:r});
+      line.append(btn); popup.append(line);
+    }
+    circle.bindPopup(popup);
+    circle.addTo(layer);
+  }
+  if($('region').value !== 'viewport'){
+    if(bounds) map.fitBounds([[bounds[1], bounds[0]], [bounds[3], bounds[2]]]); else map.setView(DEFAULT_CENTER, 4);
+  }
+}
+
+function renderSummary(rows, total){
+  $('total').textContent = fmt(total);
+  $('shown').textContent = fmt(rows.length);
+  $('speciesCount').textContent = fmt(new Set(rows.map(r => r.speciesKey || r.species || r.scientificName).filter(Boolean)).size);
+}
+
+async function load(){
+  controller?.abort();
+  controller = new AbortController();
+  const signal = controller.signal;
+  const run = ++seq;
+  selectedKey = $('species').value.trim() && selectedKey ? selectedKey : null;
+  invalidateOptionalPanels();
+  clearOutputs();
+  $('load').disabled = true;
+  setStatus('Hämtar offentliga fynd från GBIF…');
+  const activeController=controller;const timeout = setTimeout(() => activeController.abort(), 25000);
+  try {
+    const end = new Date();
+    const start = new Date(end.getTime() - (Number($('days').value) - 1) * 86400000);
+    const params = new URLSearchParams({
+      country:'SE', taxonKey:'212', hasCoordinate:'true', hasGeospatialIssue:'false', occurrenceStatus:'PRESENT',
+      basisOfRecord:'HUMAN_OBSERVATION', eventDate:`${dateStr(start)},${dateStr(end)}`, limit:'300'
+    });
+    params.append('license', 'CC0_1_0');
+    params.append('license', 'CC_BY_4_0');
+
+    const region = $('region').value;
+    if(region==='viewport'&&!viewportBounds)throw Error('Zooma kartan och tryck på Sök i synligt kartområde.');const b = region === 'viewport' ? viewportBounds : regions[region];
+    if(b){ const [w,s,e,n] = b; params.set('geometry', `POLYGON((${w} ${s},${e} ${s},${e} ${n},${w} ${n},${w} ${s}))`); }
+
+    const typed = $('species').value.trim();
+    if(typed){
+      let key = selectedKey;
+      if(!key){
+        const matched = await lookupSpeciesKey(typed, signal);
+        if(!matched.usageKey || matched.class !== 'Aves') throw new Error('Arten hittades inte');
+        key = matched.usageKey; selectedKey = key;
+      }
+      params.set('taxonKey', String(key));
+    }
+    params.set('facet', 'speciesKey');
+    params.set('facetLimit', '10');
+
+    const data = await json(base + 'occurrence/search?' + params, signal);
+    if(run !== seq) return;
+    if(!Array.isArray(data.results) || !Number.isFinite(data.count)) throw new Error('Oväntat svar från GBIF');
+
+    const rows = data.results.filter(r => Number.isFinite(r.decimalLatitude) && Number.isFinite(r.decimalLongitude));
+    renderSummary(rows, data.count);
+    renderMap(rows, b);
+    renderHotspots(rows);
+    renderRecords(rows);
+    renderRanking(data, rows, run, signal);
+
+    currentQuery = {params: params.toString()};
+    $('historyScope').textContent = `${$('region').selectedOptions[0].textContent} · ${typed || 'Alla fåglar'} · tio avslutade kalenderår`;
+    $('historyLoad').disabled = false;
+    $('rareLoad').disabled = false;$('recentLoad').disabled=false;
+    setStatus(`${dateStr(start)} – ${dateStr(end)} · ${fmt(data.count)} matchande fynd. ${data.count > rows.length ? 'Kartan visar ett begränsat urval; topplistan använder GBIF:s statistik.' : 'Alla returnerade fynd i detta urval visas.'} GBIF kan ligga efter Artportalen.`);
+  } catch(e){
+    if(run === seq){
+      setStatus(e.name === 'AbortError' ? 'Förfrågan avbröts eller tog för lång tid. Försök igen.' : 'Kunde inte hämta fynd: ' + e.message, true);
+      $('ranking').replaceChildren(node('p', 'Inga data att visa.', 'empty'));
+      $('records').replaceChildren(node('p', 'Inga data att visa.', 'empty'));
+      $('hotspots').replaceChildren(node('p', 'Inga data att visa.', 'muted'));
+    }
+  } finally {
+    clearTimeout(timeout);
+    if(run === seq) $('load').disabled = false;
+  }
+}
+
+async function loadHistory(){
+  if(!currentQuery) return;
+  historyController?.abort();
+  historyController = new AbortController();
+  const signal = historyController.signal;
+  const run = seq;
+  const hc=historyController;const timeout = setTimeout(() => hc.abort(), 25000);
+  $('historyLoad').disabled = true;
+  $('yearChart').replaceChildren(node('p', 'Hämtar statistik från GBIF…', 'muted'));
+  $('monthChart').replaceChildren();
+  try {
+    const p = new URLSearchParams(currentQuery.params);
+    p.delete('eventDate'); p.delete('facet'); p.set('limit','0'); p.set('facetLimit','20');
+    p.append('facet','year'); p.append('facet','month');
+    const last = Number(dateStr(new Date()).slice(0,4)) - 1; const first = last - 9;
+    p.set('year', `${first},${last}`);
+    const data = await json(base + 'occurrence/search?' + p, signal);
+    if(run !== seq) return;
+    const y = facets(data, 'year'), m = facets(data, 'month');if(!y||!m)throw Error('Missing facets');
+    const ym = new Map((y || []).map(x => [Number(x.name), x.count]));
+    const mm = new Map((m || []).map(x => [Number(x.name), x.count]));
+    drawChart('yearChart', Array.from({length:10}, (_,i) => [String(first + i), ym.get(first + i) || 0]));
+    drawChart('monthChart', ['Jan','Feb','Mar','Apr','Maj','Jun','Jul','Aug','Sep','Okt','Nov','Dec'].map((s,i) => [s, mm.get(i + 1) || 0]));
+    $('historyNote').textContent = `${first}–${last} · ${fmt(data.count)} matchande fynd. Graferna visar rapporterade fynd, inte populationsstorlek.`;
+    const q = new URLSearchParams(currentQuery.params);
+    if(q.get('taxonKey') && q.get('taxonKey') !== '212') await compareSeason(q, mm, last + 1, signal, run);
+  } catch {
+    if(run === seq){
+      $('yearChart').replaceChildren(node('p', 'Historiken kunde inte hämtas. Försök igen.', 'muted'));
+      $('monthChart').replaceChildren();
+    }
+  } finally {
+    clearTimeout(timeout);
+    if(run === seq) $('historyLoad').disabled = false;
+  }
+}
+
+async function compareSeason(params, baselineMap, currentYear, signal, run){
+  const el = $('seasonCompare');
+  const now = new Date();
+  const lastMonth = Number(dateStr(now).slice(5,7))-1;
+  if(lastMonth < 1) return;
+  const q = new URLSearchParams(params);
+  q.delete('facet');
+  q.set('eventDate', `${currentYear}-01-01,${currentYear}-${String(lastMonth).padStart(2,'0')}-${String(new Date(Date.UTC(currentYear, lastMonth, 0)).getUTCDate()).padStart(2,'0')}`);
+  q.set('limit','0'); q.append('facet','month'); q.set('facetLimit','12');
+  try {
+    const data = await json(base + 'occurrence/search?' + q, signal);
+    if(run !== seq) return;
+    const f=facets(data,'month');if(!f)return;const current = new Map(f.map(x => [Number(x.name), x.count]));
+    let baseSum = 0, currentSum = 0;
+    for(let i=1;i<=lastMonth;i++){ baseSum += baselineMap.get(i) || 0; currentSum += current.get(i) || 0; }
+    el.hidden = false;
+    const average=baseSum/10;const diff = average ? Math.round((currentSum - average) / average * 100) : null;
+    el.textContent = diff == null ? 'För få data för säsongsjämförelse.' : `Säsong hittills: ${fmt(currentSum)} fynd i år jämfört med ${fmt(Math.round(average))} som snitt över de föregående tio åren för samma månader (${diff >= 0 ? '+' : ''}${diff}%).`;
+  } catch {}
+}
+
+async function loadRare(){
+  if(!currentQuery) return;
+  rareController?.abort();
+  rareController = new AbortController();
+  const signal = rareController.signal;
+  const run = seq;
+  const rc=rareController;const timeout = setTimeout(() => rc.abort(), 25000);
+  $('rareLoad').disabled = true;
+  const el = $('rareList'); el.replaceChildren(node('p', 'Hämtar artfördelning…', 'muted'));
+  try {
+    const p = new URLSearchParams(currentQuery.params);
+    p.set('taxonKey', '212'); p.set('limit', '0'); p.set('facet', 'speciesKey'); p.set('facetLimit', '600');
+    const d = await json(base + 'occurrence/search?' + p, signal);
+    if(run !== seq) return;
+    const fs=facets(d,'speciesKey');if(!fs||fs.length>=600)throw Error('Ofullständig artfördelning');const counts=fs.filter(x=>x.count>=1&&x.count<=5).sort((a,b)=>a.count-b.count).slice(0,12);
+    el.replaceChildren();
+    if(!counts.length){ el.append(node('p', 'Inga fyndtips tillgängliga.', 'muted')); return; }
+    for(const c of counts){
+      const card = node('div', null, 'rarecard');
+      const title = node('h4', 'Laddar…');
+      const meta = node('p', `${fmt(c.count)} rapporter i urvalet`, 'muted');
+      const actions = node('div', null, 'guideActions');
+      const a = node('button', 'Visa fynd', 'secondary');
+      a.type = 'button';
+      a.onclick = () => { selectedKey = Number(c.name); lookupSpeciesName(c.name).then(sv => { $('species').value = sv; load(); }); };
+      const b = node('button', 'Info', 'secondary');
+      b.type = 'button'; b.onclick = () => openBird({key:Number(c.name)});
+      actions.append(a,b); card.append(title, meta, actions); el.append(card);
+      lookupSpeciesMeta(c.name, signal).then(t => { if(run===seq)title.textContent = names[catalogKey(t.canonicalName)] || t.vernacularName || t.canonicalName || ('Art ' + c.name); }).catch(()=>{title.textContent='Art '+c.name});
+    }
+  } catch {
+    if(run === seq){ el.replaceChildren(node('p', 'Fyndtips kunde inte hämtas nu.', 'muted')); }
+  } finally {
+    clearTimeout(timeout);
+    if(run === seq) $('rareLoad').disabled = false;
+  }
+}
+
+async function lookupSpeciesMeta(id, signal){ return json(base + 'species/' + encodeURIComponent(id) + '?language=sv', signal); }
+async function lookupSpeciesName(id){ try { const t = await lookupSpeciesMeta(id); return names[t.canonicalName] || t.vernacularName || t.canonicalName || ('Art ' + id); } catch { return 'Art ' + id; } }
+
+for(const [scientific, sv] of Object.entries(names).sort((a,b) => a[1].localeCompare(b[1], 'sv'))){
+  const o = node('option'); o.value = sv; o.label = scientific; $('specieslist').append(o);
+}
+
+$('guideFilter').addEventListener('input', renderGuideList);
+$('guideOnlyFav').onclick = () => { guideOnlyFav = !guideOnlyFav; $('guideOnlyFav').textContent = guideOnlyFav ? 'Visa alla arter' : 'Visa favoriter'; renderGuideList(); };
+async function loadRecent(){
+ if(!currentQuery)return;recentController?.abort();const rc=new AbortController();recentController=rc;const run=seq,el=$('recentList'),button=$('recentLoad');button.disabled=true;el.replaceChildren(node('p','Hämtar rapporterade fynd…','muted'));const timer=setTimeout(()=>rc.abort(),25000);
+ try{const p=new URLSearchParams(currentQuery.params),end=new Date(),start=new Date(end.getTime()-6*86400000);p.set('eventDate',dateStr(start)+','+dateStr(end));p.set('taxonKey','212');p.set('limit','0');p.set('facet','speciesKey');p.set('facetLimit','600');const d=await json(base+'occurrence/search?'+p,rc.signal);if(run!==seq||rc!==recentController)return;const all=facets(d,'speciesKey');if(!all||all.length>=600)throw Error('Ofullständig artfördelning');const picks=all.filter(x=>x.count>=1&&x.count<=5).sort((a,b)=>a.count-b.count).slice(0,6);el.replaceChildren();if(!picks.length){el.append(node('p','Inga fyndtips matchar kriteriet. Data kan vara fördröjda.','muted'));return}
+ for(const item of picks){const card=node('div',null,'rarecard'),name=node('h4','Art '+item.name),btn=node('button','Öppna artkort','secondary');btn.type='button';let scientific='',label='Art '+item.name;btn.onclick=()=>openBird({key:Number(item.name),scientific,label});card.append(name,node('p',fmt(item.count)+' rapporter · '+dateStr(start)+'–'+dateStr(end),'muted'),btn);el.append(card);try{const t=await lookupSpeciesMeta(item.name,rc.signal);if(run!==seq||rc!==recentController)return;scientific=t.canonicalName||t.scientificName||'';label=names[catalogKey(scientific)]||t.vernacularName||scientific||label;name.textContent=label}catch{if(rc.signal.aborted)throw new DOMException('Avbruten','AbortError')}}
+ }catch(e){if(run===seq&&rc===recentController)el.replaceChildren(node('p','Fyndtips kunde inte hämtas. Prova igen eller välj ett mindre område.','muted'))}finally{clearTimeout(timer);if(run===seq&&rc===recentController)button.disabled=false}
+}
+$('recentLoad').onclick=loadRecent;
+$('historyLoad').onclick = loadHistory;
+$('rareLoad').onclick = loadRare;
+$('guideSearch').onclick = () => {
+  const label = $('species').value.trim();
+  if(!label){ setStatus('Skriv en fågelart i artfältet och tryck på Artguide.', true); $('species').focus(); return; }
+  openBird({key:selectedKey, scientific:localNames.get(label.toLocaleLowerCase('sv')) || '', label});
+};
+$('birdClose').onclick = () => $('birdDialog').close();
+$('birdDialog').addEventListener('close', () => { birdController?.abort(); birdSeq++; });
+$('mapSearch').onclick = () => {
+  if(!map) return;
+  const b = map.getBounds();
+  viewportBounds = [Math.max(10,b.getWest()), Math.max(54,b.getSouth()), Math.min(25,b.getEast()), Math.min(70,b.getNorth())];
+  if(viewportBounds[0] >= viewportBounds[2] || viewportBounds[1] >= viewportBounds[3]){ setStatus('Flytta kartan till Sverige först.', true); return; }
+  $('region').value = 'viewport'; load();
+};
+$('filters').addEventListener('submit', e => { e.preventDefault(); load(); });
+$('species').addEventListener('input', () => { selectedKey = null; });
+$('reset').onclick = () => { $('region').value='se'; $('days').value='30'; $('species').value=''; selectedKey=null; viewportBounds=null; load(); };
+
+initMap();
+$('mapSearch').disabled=!map;
+$('favCount').textContent = String(favorites.size);
+renderGuideList();
+load();
+</script>
+</body>
+</html>
