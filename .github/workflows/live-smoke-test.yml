@@ -27,14 +27,14 @@ jobs:
               assert headers.get("Access-Control-Allow-Origin")==origin,"Incorrect CORS"
               return json.loads(body)
           html,_=get(origin+"/")
-          assert b'v0.8.2' in html and root.encode() in html,"Published page missing version or endpoint"
+          assert b'v0.8.3' in html and root.encode() in html,"Published page missing version or endpoint"
           cat,_=get(origin+"/bird-catalog.json")
           species=json.loads(cat)["species"]
           assert len(species)==710 and all(isinstance(v.get("taxonId"),int) for v in species.values()),"Catalogue IDs missing"
-          print("Firebase v0.8.2 and 710 Dyntaxa IDs verified",flush=True)
+          print("Firebase v0.8.3 and 710 Dyntaxa IDs verified",flush=True)
           health=data("/")
-          assert health.get("apiVersion")==2 and health.get("allowedBirds")==710,"Worker version mismatch"
-          print("Worker v2 and CORS verified",flush=True)
+          assert health.get("apiVersion")==3 and health.get("allowedBirds")==710,"Worker version mismatch"
+          print("Worker v3 and CORS verified; detailedMap="+str(health.get("detailedMap")),flush=True)
           today=datetime.datetime.now(ZoneInfo("Europe/Stockholm")).date().isoformat()
           for days,region,taxon in [(1,"se",0),(7,"se",103026),(7,"stockholm",103026)]:
               q=urllib.parse.urlencode(dict(days=days,region=region,taxonId=taxon))
@@ -51,4 +51,18 @@ jobs:
                   if r["longitude"] is not None:
                       assert r["longitude"]==round(r["longitude"])
               print(f"days={days} region={region} taxon={taxon}: total={d['totalCount']} returned={d['returnedCount']}",flush=True)
+          detail=data("/v2/observations?days=7&region=stockholm&taxonId=103026")
+          assert detail["connected"] and detail["apiVersion"]==3
+          assert detail["detailed"]==health["detailedMap"]
+          exact=[r for r in detail["records"] if r.get("precise")]
+          if not health["detailedMap"]:
+              assert not exact,"Detail unexpectedly enabled"
+          for r in exact:
+              assert isinstance(r["latitude"],(float,int)) and isinstance(r["longitude"],(float,int))
+          print(f"v3: total={detail['totalCount']} returned={detail['returnedCount']} precise={len(exact)}",flush=True)
+          if health["detailedMap"]:
+              local=data("/v2/observations?days=7&region=viewport&taxonId=103026&bbox=17.8,59.1,18.3,59.5")
+              assert local["connected"] and local["region"]=="viewport"
+              assert all(17.8<=r["longitude"]<=18.3 and 59.1<=r["latitude"]<=59.5 for r in local["records"] if r.get("precise"))
+              print(f"Viewport: total={local['totalCount']} returned={local['returnedCount']} precise={sum(bool(r.get('precise')) for r in local['records'])}",flush=True)
           PY
