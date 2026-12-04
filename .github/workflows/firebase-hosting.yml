@@ -5,10 +5,17 @@ on:
     paths:
       - 'index.html'
       - 'firebase.json'
+      - 'scripts/build-photo-index.mjs'
+      - 'photo-index.json'
       - '.github/workflows/firebase-hosting.yml'
   workflow_dispatch:
+    inputs:
+      refresh_images:
+        description: 'Fill missing photo index entries (bounded batch)'
+        type: boolean
+        default: false
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: naturkoll-firebase-production
   cancel-in-progress: false
@@ -19,14 +26,33 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          persist-credentials: true
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Build or reuse photo index
+        env:
+          REFRESH_IMAGES: ${{ inputs.refresh_images }}
+        run: |
+          set -euo pipefail
+          if [ ! -f photo-index.json ] || [ "$REFRESH_IMAGES" = "true" ]; then
+            if node scripts/build-photo-index.mjs; then
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git add photo-index.json
+              if ! git diff --cached --quiet; then
+                git commit -m "Update Naturkoll photo metadata index"
+                git push origin HEAD:main
+              fi
+            else
+              echo "::warning::Image index could not be refreshed; deploy app with existing index if available."
+            fi
+          fi
       - name: Prepare static site
         run: |
           mkdir -p dist
           cp index.html dist/index.html
+          if [ -f photo-index.json ]; then cp photo-index.json dist/photo-index.json; fi
       - name: Install Firebase CLI
         run: npm install --global firebase-tools@14
       - name: Deploy hosting only
