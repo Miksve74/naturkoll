@@ -1,0 +1,758 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-04T15:12:43.140Z",
+  "catalogSize": 226,
+  "verified": 54,
+  "missing": [
+    "Parus major",
+    "Pica pica",
+    "Corvus corax",
+    "Fringilla coelebs",
+    "Erithacus rubecula",
+    "Passer domesticus",
+    "Passer montanus",
+    "Carduelis carduelis",
+    "Pyrrhula pyrrhula",
+    "Bombycilla garrulus",
+    "Dryocopus martius",
+    "Regulus regulus",
+    "Troglodytes troglodytes",
+    "Poecile montanus",
+    "Poecile palustris",
+    "Periparus ater",
+    "Lophophanes cristatus",
+    "Aegithalos caudatus",
+    "Anas platyrhynchos",
+    "Bucephala clangula",
+    "Cygnus olor",
+    "Cygnus cygnus",
+    "Anser anser",
+    "Branta canadensis",
+    "Branta leucopsis",
+    "Fulica atra",
+    "Ardea cinerea",
+    "Grus grus",
+    "Haliaeetus albicilla",
+    "Aquila chrysaetos",
+    "Buteo buteo",
+    "Accipiter nisus",
+    "Falco tinnunculus",
+    "Strix aluco",
+    "Bubo bubo",
+    "Larus argentatus",
+    "Larus canus",
+    "Chroicocephalus ridibundus",
+    "Columba palumbus",
+    "Sturnus vulgaris",
+    "Turdus pilaris",
+    "Turdus iliacus",
+    "Turdus philomelos",
+    "Motacilla alba",
+    "Hirundo rustica",
+    "Apus apus",
+    "Phylloscopus trochilus",
+    "Phylloscopus collybita",
+    "Emberiza citrinella",
+    "Emberiza schoeniclus",
+    "Vanellus vanellus",
+    "Haematopus ostralegus",
+    "Numenius arquata",
+    "Tringa totanus",
+    "Gavia arctica",
+    "Podiceps cristatus",
+    "Phalacrocorax carbo",
+    "Milvus milvus",
+    "Pandion haliaetus",
+    "Falco peregrinus",
+    "Asio otus",
+    "Glaucidium passerinum",
+    "Aegolius funereus",
+    "Strix uralensis",
+    "Tetrao urogallus",
+    "Lyrurus tetrix",
+    "Lagopus lagopus",
+    "Lagopus muta",
+    "Somateria mollissima",
+    "Mergus merganser",
+    "Mergellus albellus",
+    "Mergus serrator",
+    "Clangula hyemalis",
+    "Anas crecca",
+    "Aythya fuligula",
+    "Tadorna tadorna",
+    "Branta bernicla",
+    "Anser albifrons",
+    "Anser fabalis",
+    "Pluvialis apricaria",
+    "Charadrius hiaticula",
+    "Actitis hypoleucos",
+    "Tringa nebularia",
+    "Gallinago gallinago",
+    "Scolopax rusticola",
+    "Larus marinus",
+    "Larus fuscus",
+    "Sterna hirundo",
+    "Sterna paradisaea",
+    "Alca torda",
+    "Uria aalge",
+    "Fratercula arctica",
+    "Delichon urbicum",
+    "Oenanthe oenanthe",
+    "Luscinia luscinia",
+    "Luscinia svecica",
+    "Prunella modularis",
+    "Alauda arvensis",
+    "Lanius collurio",
+    "Loxia curvirostra",
+    "Loxia pytyopsittacus",
+    "Linaria cannabina",
+    "Acanthis flammea",
+    "Calcarius lapponicus",
+    "Nucifraga caryocatactes",
+    "Perisoreus infaustus",
+    "Poecile cinctus",
+    "Tachybaptus ruficollis",
+    "Podiceps auritus",
+    "Muscicapa striata",
+    "Ficedula albicollis",
+    "Sylvia borin",
+    "Curruca communis",
+    "Curruca curruca",
+    "Hippolais icterina",
+    "Motacilla flava",
+    "Motacilla cinerea",
+    "Anthus trivialis",
+    "Anthus spinoletta",
+    "Anthus petrosus",
+    "Turdus viscivorus",
+    "Saxicola rubicola",
+    "Serinus serinus",
+    "Emberiza hortulana",
+    "Emberiza calandra",
+    "Emberiza rustica",
+    "Dendrocopos minor",
+    "Columba oenas",
+    "Streptopelia decaocto",
+    "Rallus aquaticus",
+    "Gallinula chloropus",
+    "Porzana porzana",
+    "Pluvialis squatarola",
+    "Charadrius dubius",
+    "Calidris alpina",
+    "Calidris canutus",
+    "Calidris alba",
+    "Calidris minuta",
+    "Calidris temminckii",
+    "Calidris pugnax",
+    "Tringa ochropus",
+    "Tringa erythropus",
+    "Limosa limosa",
+    "Limosa lapponica",
+    "Numenius phaeopus",
+    "Arenaria interpres",
+    "Lymnocryptes minimus",
+    "Hydrocoloeus minutus",
+    "Thalasseus sandvicensis",
+    "Sternula albifrons",
+    "Podiceps grisegena",
+    "Podiceps nigricollis",
+    "Spatula clypeata",
+    "Spatula querquedula",
+    "Mareca strepera",
+    "Netta rufina",
+    "Aythya marila",
+    "Melanitta fusca",
+    "Anser brachyrhynchus",
+    "Anser erythropus",
+    "Branta ruficollis",
+    "Gavia immer",
+    "Ciconia nigra",
+    "Ardea alba",
+    "Circus cyaneus",
+    "Circus pygargus",
+    "Buteo lagopus",
+    "Falco subbuteo",
+    "Falco columbarius",
+    "Asio flammeus",
+    "Tyto alba",
+    "Caprimulgus europaeus"
+  ],
+  "requests": 58,
+  "errors": 0,
+  "photos": {
+    "Cyanistes caeruleus": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Parus_caeruleus1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Sławek Staszczuk",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Parus_caeruleus1.jpg",
+        "licenseUrl": null,
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Fringilla montifringilla": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Fringilla_montifringilla_-Poland_-male-8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "mmlolek",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Fringilla_montifringilla_-Poland_-male-8.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Fringilla_montifringilla_2_%28Marek_Szczepanek%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Marek Szczepanek",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Fringilla_montifringilla_2_(Marek_Szczepanek).jpg",
+        "licenseUrl": null,
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Spinus spinus": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Carduelis_spinus_male.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Sławek Staszczuk (photoss [AT] hotmail.co.uk)",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Carduelis_spinus_male.jpg",
+        "licenseUrl": null,
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Dendrocopos major": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/DendrocoposMajor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Sławomir Staszczuk (info [AT] photoss.net)",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:DendrocoposMajor.jpg",
+        "licenseUrl": null,
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Certhia familiaris": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Certhia_familiaris_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Paweł Kuźniar ( Jojo_1 , Jojo )",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Certhia_familiaris_01.jpg",
+        "licenseUrl": null,
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Sylvia atricapilla": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Sylvia_atricapilla_-Lullington_Heath%2C_East_Sussex%2C_England_-male-8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Ron Knight from Seaford, East Sussex, United Kingdom",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Sylvia_atricapilla_-Lullington_Heath,_East_Sussex,_England_-male-8.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Sylvia_atricapilla_male_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "photo taken by Jakub Stančo ,",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Sylvia_atricapilla_male_2.jpg",
+        "licenseUrl": null,
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Cuculus canorus": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Cuculus_canorus2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "GabrielBuissart",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Cuculus_canorus2.jpg",
+        "licenseUrl": null,
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Phoenicurus phoenicurus": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Phoenicurus_phoenicurus_female.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "No machine-readable author provided. Wolfgang K assumed (based on copyright claims).",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Phoenicurus_phoenicurus_female.jpg",
+        "licenseUrl": null,
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Ficedula hypoleuca": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Ficedula_hypoleuca_-Wood_of_Cree_Nature_Reserve%2C_Scotland_-male-8a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Mark Medcalf",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Ficedula_hypoleuca_-Wood_of_Cree_Nature_Reserve,_Scotland_-male-8a.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Alcedo atthis": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/%E2%99%82_Common_Kingfisher_%28Alcedo_atthis%29_Photograph_By_Shantanu_Kuveskar%2C_Mangaon%2C_Maharashtra%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Shantanu Kuveskar",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:%E2%99%82_Common_Kingfisher_(Alcedo_atthis)_Photograph_By_Shantanu_Kuveskar,_Mangaon,_Maharashtra,_India.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Cinclus cinclus": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Cinclus_cinclus_R%28ThKraft%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Thomas Kraft ( ThKraft )",
+        "license": "CC BY-SA 2.5",
+        "source": "https://commons.wikimedia.org/wiki/File:Cinclus_cinclus_R(ThKraft).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Pernis apivorus": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Honeybuzzard.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "J. F. Naumann",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Honeybuzzard.JPG",
+        "licenseUrl": null,
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Circus aeruginosus": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Rohrweihe2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Kaeptn chemnitz",
+        "license": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Rohrweihe2.JPG",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Accipiter gentilis": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Northern_Goshawk_ad_M2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Norbert Kenntner, Berlin",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Northern_Goshawk_ad_M2.jpg",
+        "licenseUrl": null,
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Mareca penelope": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/1994._%D0%9C%D0%B0%D1%80%D0%BA%D0%B0_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8_0170_hi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Почта России",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:1994._%D0%9C%D0%B0%D1%80%D0%BA%D0%B0_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8_0170_hi.jpg",
+        "licenseUrl": null,
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Wigeon_%28Anas_penelope%29_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Ken Billington",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Wigeon_(Anas_penelope)_(1).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Aythya ferina": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Aythya_ferina_Gentofte_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Hunter Desportes",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Aythya_ferina_Gentofte_1.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Riparia riparia": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Riparia_riparia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Axel Strauß",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Riparia_riparia.jpg",
+        "licenseUrl": null,
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Riparia_riparia_-Markinch%2C_Fife%2C_Scotland_-flying-8-4c.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Riparia_riparia_-Markinch,_Fife,_Scotland_-flying-8.jpg : Nigel Wedge from Fife, Scotland derivative work: Snowmanradio ( talk )",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Riparia_riparia_-Markinch,_Fife,_Scotland_-flying-8-4c.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Saxicola rubetra": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Saxicola_rubetra_poklaskwa_AM.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Artur Mikołajewski",
+        "license": "CC BY 2.5",
+        "source": "https://commons.wikimedia.org/wiki/File:Saxicola_rubetra_poklaskwa_AM.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Anthus pratensis": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Meadow-Pipit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Andreas Trepte",
+        "license": "CC BY-SA 2.5",
+        "source": "https://commons.wikimedia.org/wiki/File:Meadow-Pipit.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Lanius excubitor": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Lanius_excubitor_1_%28Marek_Szczepanek%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Marek Szczepanek",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Lanius_excubitor_1_(Marek_Szczepanek).jpg",
+        "licenseUrl": null,
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Oriolus oriolus": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Oriolus_oriolus_Ayodar_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Paco Gómez from Castellón, Spain",
+        "license": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Oriolus_oriolus_Ayodar_2.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Coccothraustes coccothraustes": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Coccothraustes_coccothraustes_1_%28Marek_Szczepanek%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Marek Szczepanek",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Coccothraustes_coccothraustes_1_(Marek_Szczepanek).jpg",
+        "licenseUrl": null,
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Coccothraustes_coccothraustes_1_%28Martin_Mecnarowski%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Martin Mecnarowski ( http://www.photomecan.eu/ )",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Coccothraustes_coccothraustes_1_(Martin_Mecnarowski).jpg",
+        "licenseUrl": null,
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Plectrophenax nivalis": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Plectrophenax_nivalis_P3130099.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Amasuela - Luis Lafuente Agudín",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Plectrophenax_nivalis_P3130099.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Corvus monedula": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Dohle_%28Corvus_monedula%29_d1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Darkone",
+        "license": "CC BY-SA 2.5",
+        "source": "https://commons.wikimedia.org/wiki/File:Dohle_(Corvus_monedula)_d1.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Corvus frugilegus": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Corvus_frugilegus_pastinator%2C_Gunsan%2C_South_Korea_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Kim Hyun-tae",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Corvus_frugilegus_pastinator,_Gunsan,_South_Korea_1.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Gavia stellata": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Gavia_stellata_-Iceland_-swimming-8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Ómar Runólfsson",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Gavia_stellata_-Iceland_-swimming-8.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Botaurus stellaris": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Eurasian_Bittern_-_Torrile_-_Italy_4528_%2815409347121%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Francesco Veronesi from Italy",
+        "license": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Eurasian_Bittern_-_Torrile_-_Italy_4528_(15409347121).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Ciconia ciconia": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Ciconia_ciconia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Krzysztof Kin",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Ciconia_ciconia.jpg",
+        "licenseUrl": null,
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Acrocephalus scirpaceus": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Eurasian_Reed_Warbler.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Ron Knight",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Eurasian_Reed_Warbler.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Acrocephalus schoenobaenus": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Acrocephalus_schoenobaenus_1_%28Marek_Szczepanek%29-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Acrocephalus schoenobaenus 1 (Marek Szczepanek).jpg : Marek Szczepanek Derivative work: Bogbumper ( talk )",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Acrocephalus_schoenobaenus_1_(Marek_Szczepanek)-2.jpg",
+        "licenseUrl": null,
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Phylloscopus sibilatrix": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/P_sibilatrix.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Oskila",
+        "license": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:P_sibilatrix.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Locustella naevia": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Grashoppsangare-070512.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Stefan Hage, Birds.se",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Grashoppsangare-070512.jpg",
+        "licenseUrl": null,
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Carpodacus erythrinus": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Common_Rosefinch_Baur_reservoir_Uttarakhand_03.12.2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Dibyendu Ash",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Common_Rosefinch_Baur_reservoir_Uttarakhand_03.12.2014.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Linaria flavirostris": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Carduelis_flavirostris.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "MPF",
+        "license": "CC BY 2.5",
+        "source": "https://commons.wikimedia.org/wiki/File:Carduelis_flavirostris.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Picoides tridactylus": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Three-toed_Woodpecker_-_Finlandia_0005_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Francesco Veronesi from Italy",
+        "license": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Three-toed_Woodpecker_-_Finlandia_0005_(3).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Jynx torquilla": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Jynx_torquilla_vlaskop_cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Jynx_torquilla_vlaskop.jpg : Martien Brand from Mariënberg, The Netherlands derivative work: Bogbumper ( talk )",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Jynx_torquilla_vlaskop_cropped.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Crex crex": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Corncrake2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Rachel Davies",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Corncrake2.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Calidris ferruginea": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Calidris_ferruginea_%28Marek_Szczepanek%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Marek Szczepanek",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Calidris_ferruginea_(Marek_Szczepanek).jpg",
+        "licenseUrl": null,
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Tringa glareola": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/Wood_Sandpiper_%2850206067826%29%2C_crop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Koshy Koshy from Faridabad, Haryana, India",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Wood_Sandpiper_(50206067826),_crop.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Gallinago media": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Gallinago_media_kilnsea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Jimfbleak",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Gallinago_media_kilnsea.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Hydroprogne caspia": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Sterna_caspiaPCCA20031225-0908B.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Patrick Coin ( Patrick Coin )",
+        "license": "CC BY-SA 2.5",
+        "source": "https://commons.wikimedia.org/wiki/File:Sterna_caspiaPCCA20031225-0908B.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Chlidonias niger": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Chlidonias_niger.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "USGov",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Chlidonias_niger.jpg",
+        "licenseUrl": null,
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Cepphus grylle": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Tystie1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "No machine-readable author provided. Kelson assumed (based on copyright claims).",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Tystie1.jpg",
+        "licenseUrl": null,
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Anas acuta": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Northern_Pintail_%28Female%29-_Feeding_I_IMG_0910.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "J.M.Garg",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Northern_Pintail_(Female)-_Feeding_I_IMG_0910.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Melanitta nigra": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Sj%C3%B6orre_-_Common_Scoter_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Stefan Berndtsson",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Sj%C3%B6orre_-_Common_Scoter_2.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Surnia ulula": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Surnia-ulula-002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "No machine-readable author provided. Krun assumed (based on copyright claims).",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Surnia-ulula-002.jpg",
+        "licenseUrl": null,
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Tetrastes bonasia": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Tetrastes_bonasia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "kallerna",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Tetrastes_bonasia.jpg",
+        "licenseUrl": null,
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Upupa epops": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Common_Hoopoe_Photograph_By_Shantanu_Kuveskar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "Shantanu Kuveskar",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Common_Hoopoe_Photograph_By_Shantanu_Kuveskar.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "Turdus merula": [
+      {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/356885346/medium.jpg",
+        "author": "(c) Luiz Lapa, some rights reserved (CC BY)",
+        "license": "CC-BY",
+        "source": "https://www.inaturalist.org/photos/356885346",
+        "provider": "iNaturalist"
+      }
+    ],
+    "Corvus cornix": [
+      {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/114176979/medium.jpg",
+        "author": "(c) hedera.baltica, some rights reserved (CC BY-SA)",
+        "license": "CC-BY-SA",
+        "source": "https://www.inaturalist.org/photos/114176979",
+        "provider": "iNaturalist"
+      }
+    ],
+    "Garrulus glandarius": [
+      {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/168146456/medium.jpg",
+        "author": "(c) Luc Viatour, some rights reserved (CC BY-SA)",
+        "license": "CC-BY-SA",
+        "source": "https://www.inaturalist.org/photos/168146456",
+        "provider": "iNaturalist"
+      }
+    ],
+    "Chloris chloris": [
+      {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/61258110/medium.jpg",
+        "author": "(c) Martin Kunz, some rights reserved (CC BY)",
+        "license": "CC-BY",
+        "source": "https://www.inaturalist.org/photos/61258110",
+        "provider": "iNaturalist"
+      }
+    ],
+    "Picus viridis": [
+      {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/242668015/medium.jpg",
+        "author": "(c) Andrea Poggi, some rights reserved (CC BY), uploaded by Andrea Poggi",
+        "license": "CC-BY",
+        "source": "https://www.inaturalist.org/photos/242668015",
+        "provider": "iNaturalist"
+      }
+    ],
+    "Sitta europaea": [
+      {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/98789726/medium.jpg",
+        "author": "(c) Frank Vassen, some rights reserved (CC BY)",
+        "license": "CC-BY",
+        "source": "https://www.inaturalist.org/photos/98789726",
+        "provider": "iNaturalist"
+      }
+    ]
+  }
+}
