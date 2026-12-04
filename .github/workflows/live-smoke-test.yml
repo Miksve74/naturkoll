@@ -1,0 +1,54 @@
+name: Verify Naturkoll live integration
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/live-smoke-test.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify published site and bounded live API queries
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, urllib.parse, datetime
+          from zoneinfo import ZoneInfo
+          root="https://naturkoll-api.miksve123.workers.dev"
+          origin="https://naturkoll.web.app"
+          def get(url):
+              req=urllib.request.Request(url,headers={"Origin":origin,"User-Agent":"Naturkoll integration smoke test"})
+              with urllib.request.urlopen(req,timeout=25) as r:
+                  return r.read(),r.headers
+          def data(path):
+              body,headers=get(root+path)
+              assert headers.get("Access-Control-Allow-Origin")==origin,"Incorrect CORS"
+              return json.loads(body)
+          html,_=get(origin+"/")
+          assert b'v0.8.2' in html and root.encode() in html,"Published page missing version or endpoint"
+          cat,_=get(origin+"/bird-catalog.json")
+          species=json.loads(cat)["species"]
+          assert len(species)==710 and all(isinstance(v.get("taxonId"),int) for v in species.values()),"Catalogue IDs missing"
+          print("Firebase v0.8.2 and 710 Dyntaxa IDs verified",flush=True)
+          health=data("/")
+          assert health.get("apiVersion")==2 and health.get("allowedBirds")==710,"Worker version mismatch"
+          print("Worker v2 and CORS verified",flush=True)
+          today=datetime.datetime.now(ZoneInfo("Europe/Stockholm")).date().isoformat()
+          for days,region,taxon in [(1,"se",0),(7,"se",103026),(7,"stockholm",103026)]:
+              q=urllib.parse.urlencode(dict(days=days,region=region,taxonId=taxon))
+              d=data("/v1/observations?"+q)
+              assert d.get("connected") is True and d.get("apiVersion")==2
+              assert (d["days"],d["region"],d["taxonId"])==(days,region,taxon),"Filter mismatch"
+              assert d["endDate"]==today and d["startDate"]==(datetime.date.fromisoformat(today)-datetime.timedelta(days=days-1)).isoformat()
+              assert 0<=len(d["records"])<=300 and d["returnedCount"]==len(d["records"])
+              for r in d["records"]:
+                  assert not taxon or r["taxonId"]==taxon
+                  assert d["startDate"]<=r["date"]<=today
+                  if r["latitude"] is not None:
+                      assert r["latitude"]*2==round(r["latitude"]*2)
+                  if r["longitude"] is not None:
+                      assert r["longitude"]==round(r["longitude"])
+              print(f"days={days} region={region} taxon={taxon}: total={d['totalCount']} returned={d['returnedCount']}",flush=True)
+          PY
