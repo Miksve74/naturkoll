@@ -146,7 +146,7 @@
       <p>Upptäck naturen omkring dig</p>
     </div>
   </div>
-  <div class="headerActions"><button type="button" class="headerBtn" id="radarJump">Flyttfåglar</button><button type="button" class="headerBtn" id="bookJump">Fågelbok</button><span class="version">v0.8.1</span></div>
+  <div class="headerActions"><button type="button" class="headerBtn" id="radarJump">Flyttfåglar</button><button type="button" class="headerBtn" id="bookJump">Fågelbok</button><span class="version">v0.8.2</span></div>
 </header>
 
 <main>
@@ -170,8 +170,8 @@
     <label>Observationsperiod
       <select id="days">
         <option value="1">Idag</option>
-        <option value="7">Senaste 7 dagarna</option>
-        <option value="30" selected>Senaste 30 dagarna</option>
+        <option value="7" selected>Senaste 7 dagarna</option>
+        <option value="30">Senaste 30 dagarna</option>
         <option value="90">Senaste 90 dagarna</option>
         <option value="365">Senaste året</option>
       </select>
@@ -185,10 +185,10 @@
     <button type="button" class="secondary" id="reset">Återställ</button>
   </form>
 
-  <div class="status" id="status" role="status" aria-live="polite">Ansluter till GBIF…</div>
+  <div class="status" id="status" role="status" aria-live="polite">Ansluter till fynddatakällan…</div>
 
   <div class="stats">
-    <div class="stat"><b id="total">–</b><span>Matchande fynd i GBIF</span></div>
+    <div class="stat"><b id="total">–</b><span id="totalLabel">Matchande fynd</span></div>
     <div class="stat"><b id="shown">–</b><span>Fynd i karturvalet</span></div>
     <div class="stat"><b id="speciesCount">–</b><span>Arter bland kartfynden</span></div>
     <div class="stat"><b id="favCount">0</b><span>Favoriter</span></div>
@@ -245,11 +245,11 @@
         <div class="hotspots" id="hotspots"><p class="muted">Inväntar data.</p></div>
       </section>
 
-      <section class="panel details"><div class="panelhead"><div><h3>Aktuella fyndtips</h3><p class="muted">Arter med 1–5 rapporterade fynd i valt område under de senaste sju dagarna. Inte en officiell raritetslista.</p></div><button id="recentLoad" type="button" class="secondary" disabled>Hämta aktuella tips</button></div><div class="rarecards" id="recentList"><p class="muted">Hämtas vid behov. GBIF kan ligga efter Artportalen.</p></div></section>
+      <section class="panel details"><div class="panelhead"><div><h3>Aktuella fyndtips</h3><p class="muted" id="recentNote">Senaste fynd från Artportalen i valt område. Visar ett urval, inte en officiell raritetslista.</p></div><button id="recentLoad" type="button" class="secondary" disabled>Hämta aktuella tips</button></div><div class="rarecards" id="recentList"><p class="muted">Hämtas vid behov. GBIF kan ligga efter Artportalen.</p></div></section>
       <section class="panel details">
         <div class="panelhead">
           <div>
-            <h3>Mindre ofta rapporterade arter</h3>
+            <h3>Mindre ofta rapporterade arter · GBIF</h3>
             <p class="muted">Inte en officiell raritetslista, men användbar för att hitta ovanligare fynd i ditt urval.</p>
           </div>
           <button id="rareLoad" type="button" class="secondary" disabled>Visa fyndtips</button>
@@ -272,8 +272,8 @@
       <section class="panel">
         <div class="panelhead">
           <div>
-            <h3>Topp 10 · rapporterade arter</h3>
-            <p class="muted">Tryck på namnet för att filtrera eller på Info för artguide.</p>
+            <h3 id="rankingHeading">Topp 10 · rapporterade arter</h3>
+            <p class="muted"><span id="rankingNote">Tryck på namnet för att filtrera eller på Info för artguide.</span></p>
           </div>
         </div>
         <div class="list" id="ranking"><p class="empty">Inväntar data.</p></div>
@@ -295,7 +295,7 @@
     </div>
   </div>
 
-  <p class="foot">Fynddata: <a href="https://www.gbif.org/" target="_blank" rel="noopener noreferrer">GBIF</a> och dess datapublicerare. Sökningen använder CC0/CC BY-licensierade fynd. Artkort: Naturkolls egna redaktionella fälttexter, ännu inte expertgranskade. För vidare läsning: <a href="https://www.slu.se/artdatabanken/arter-och-natur/artfakta/" target="_blank" rel="noopener noreferrer">SLU Artdatabanken – Artfakta</a>. Artbilder: iNaturalist och Wikimedia Commons, med fotograf och licens i artkortet. Ljud: öppet licensierade inspelningar via GBIF. Svensk rödlistestatus: SLU Artdatabanken, Rödlistearbete 2025 (CC0). Kartdata © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>. Ingen egen observationsdatabas eller bakgrundsuppdatering.</p>
+  <p class="foot"><strong>Aktuella fynd:</strong> SLU Artdatabanken / Artportalen. Naturkoll är en fristående app. Historiska analyser och flyttfågelradar använder GBIF. <a href="https://www.slu.se/artdatabanken/rapportering-och-fynd/oppna-data-och-apier/api-villkor/" target="_blank" rel="noopener noreferrer">SLU:s API-villkor och regler för användning av information</a>.</p><p class="foot">Genom att använda denna applikation åtar jag mig att följa regler för användning av SLU Artdatabankens information, inklusive att respektera tredje mans upphovsrätt. Detta åtagande görs även direkt mot SLU. Vid brott mot detta kan jag förlora rätten att använda applikationen.</p><p class="foot">Historiska fynddata: <a href="https://www.gbif.org/" target="_blank" rel="noopener noreferrer">GBIF</a> och dess datapublicerare. Sökningen använder CC0/CC BY-licensierade fynd. Artkort: Naturkolls egna redaktionella fälttexter, ännu inte expertgranskade. För vidare läsning: <a href="https://www.slu.se/artdatabanken/arter-och-natur/artfakta/" target="_blank" rel="noopener noreferrer">SLU Artdatabanken – Artfakta</a>. Artbilder: iNaturalist och Wikimedia Commons, med fotograf och licens i artkortet. Ljud: öppet licensierade inspelningar via GBIF. Svensk rödlistestatus: SLU Artdatabanken, Rödlistearbete 2025 (CC0). Kartdata © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>. Ingen egen observationsdatabas eller bakgrundsuppdatering.</p>
 </main><dialog id="compareDialog" aria-labelledby="compareTitle"><div class="dialoghead"><h2 id="compareTitle">Jämför två arter</h2><button type="button" class="secondary" id="compareClose" aria-label="Stäng jämförelse">×</button></div><div class="dialogbody"><div class="compareControls"><label>Art 1<select id="compareA"></select></label><label>Art 2<select id="compareB"></select></label></div><div id="compareResults" class="compareGrid"></div></div></dialog>
 
 <dialog id="birdDialog" aria-labelledby="birdTitle">
@@ -495,7 +495,7 @@ async function openBird(input){
     else right.append(node('p','Redaktionellt artkort saknas ännu. Verifierad taxonomi och rapporterade fynd visas när de finns.','inlineMsg'));
     appendBirdExtras(right,canonical);appendRedStatus(right,canonical);const actions=node('div',null,'guideActions'),search=node('button','Visa fynd för arten','secondary');search.type='button';search.onclick=()=>{$('species').value=label;selectedKey=key||null;dialog.close();load()};const compare=node('button','Jämför med annan art','secondary');compare.type='button';compare.onclick=()=>{dialog.close();openComparison(canonical)};actions.append(favouriteButton(canonical,true),search,compare);right.append(actions);
     if(tax){const grid=node('div',null,'taxonomy');for(const [k,v] of [['Ordning',tax.order],['Familj',tax.family],['Släkte',tax.genus],['Art',scientific]])addTax(grid,k,v);right.append(grid)}
-    if(record){const s=node('div',null,'section'),grid=node('div',null,'factgrid');s.append(node('h3','Observation i Naturkoll'));addFact(grid,'Datum',(record.eventDate||'').slice(0,10));addFact(grid,'Region',record.stateProvince||'Sverige');addFact(grid,'Rapporterat antal',record.individualCount??'Ej angivet');addFact(grid,'Plats','Visas endast ungefärligt');addFact(grid,'Fynd-ID',record.key);addFact(grid,'Licens',record.license||'Ej angiven');addFact(grid,'Rapportör enligt källan',record.recordedBy);addFact(grid,'Dataset',record.datasetName||record.datasetKey);s.append(grid);body.append(s);if(record.datasetKey)json(base+'dataset/'+encodeURIComponent(record.datasetKey),signal).then(d=>{if(run===birdSeq)addFact(grid,'Datapublicerare / dataset',d.title||record.datasetKey)}).catch(()=>{})}
+    if(record){const s=node('div',null,'section'),grid=node('div',null,'factgrid');s.append(node('h3','Observation i Naturkoll'));addFact(grid,'Källa',record.liveSource?'SLU Artdatabanken / Artportalen':'GBIF');addFact(grid,'Datum',(record.eventDate||'').slice(0,10));addFact(grid,'Region',record.stateProvince||'Sverige');addFact(grid,'Rapporterat antal',record.individualCount??'Ej angivet');addFact(grid,'Plats','Visas endast ungefärligt');addFact(grid,'Fynd-ID',record.key);addFact(grid,'Licens',record.license||'Ej angiven');addFact(grid,'Rapportör enligt källan',record.recordedBy);addFact(grid,'Dataset',record.datasetName||record.datasetKey);s.append(grid);body.append(s);if(record.datasetKey)json(base+'dataset/'+encodeURIComponent(record.datasetKey),signal).then(d=>{if(run===birdSeq)addFact(grid,'Datapublicerare / dataset',d.title||record.datasetKey)}).catch(()=>{})}
     appendSounds(body,key,scientific,signal,run);const seasonButton=node('button','Visa artens säsongskalender','secondary');seasonButton.type='button';const season=node('div',null,'section');season.append(node('h3','Säsongskalender · Sverige'),node('p','Rapporterade fynd under de tio senaste avslutade kalenderåren.','muted'),seasonButton);body.append(season);seasonButton.disabled=!key;
     seasonButton.onclick=async()=>{seasonButton.disabled=true;const c=new AbortController(),timer=setTimeout(()=>c.abort(),18000);signal.addEventListener('abort',()=>c.abort(),{once:true});const out=node('div',null,'section');season.querySelector('.calendarResult')?.remove();out.className='calendarResult section';season.append(out);out.textContent='Hämtar statistik…';try{const last=Number(dateStr(new Date()).slice(0,4))-1,p=new URLSearchParams({country:'SE',taxonKey:String(key),year:(last-9)+','+last,occurrenceStatus:'PRESENT',basisOfRecord:'HUMAN_OBSERVATION',limit:'0',facet:'month',facetLimit:'12'});p.append('license','CC0_1_0');p.append('license','CC_BY_4_0');const d=await json(base+'occurrence/search?'+p,c.signal);if(run!==birdSeq)return;const f=facets(d,'month');if(!f)throw Error('Missing facet');const counts=new Map(f.map(x=>[Number(x.name),x.count])),max=Math.max(1,...counts.values()),cal=node('div',null,'calendar');for(const [i,name] of ['J','F','M','A','M','J','J','A','S','O','N','D'].entries()){const v=counts.get(i+1)||0,cell=node('div'),bar=node('i');bar.style.opacity=String(v?0.18+0.82*v/max:0.05);cell.title='Månad '+(i+1)+': '+fmt(v)+' rapporter';cell.setAttribute('aria-label',cell.title);cell.append(bar,node('span',name));cal.append(cell)}out.replaceChildren(cal,node('p',fmt(d.count)+' matchande rapporter. Mörkare färg = fler fynd; inte en skattning av populationen.','muted'))}catch{if(run===birdSeq)out.textContent='Säsongsdata kunde inte hämtas.'}finally{clearTimeout(timer);seasonButton.disabled=false}};
     const pictures=await getGallery(scientific,signal);if(run===birdSeq)displayGallery(pictures,photo,credit,gallery,label);
@@ -616,6 +616,16 @@ function renderSummary(rows, total){
   $('speciesCount').textContent = fmt(new Set(rows.map(r => r.speciesKey || r.species || r.scientificName).filter(Boolean)).size);
 }
 
+const liveEndpoint='https://naturkoll-api.miksve123.workers.dev/v1/observations';
+async function fetchLive(days,region,id,signal){
+ const p=new URLSearchParams({days:String(days),region,taxonId:String(id)}),r=await fetch(liveEndpoint+'?'+p,{signal,credentials:'omit'});
+ if(!r.ok)throw Error('Artportalen HTTP '+r.status);const d=await r.json();
+ if(d.apiVersion!==2||d.connected!==true||d.taxonId!==id||d.region!==region||d.days!==days||!Number.isInteger(d.totalCount)||d.totalCount<0||!Array.isArray(d.records)||d.records.length>300||!Number.isFinite(Date.parse(d.updatedAt)))throw Error('Fel version eller data från live-API');
+ return d
+}
+function liveRows(d){return d.records.filter(x=>x&&Number.isInteger(x.taxonId)&&typeof x.scientificName==='string'&&typeof x.date==='string'&&x.date>=d.startDate&&x.date<=d.endDate).map(x=>({species:catalogKey(x.scientificName),scientificName:x.scientificName,vernacularName:x.name,eventDate:x.date,decimalLatitude:x.latitude,decimalLongitude:x.longitude,stateProvince:x.county,license:x.license,datasetName:'SLU Artdatabanken / Artportalen',liveSource:true,taxonId:x.taxonId}))}
+function renderLiveRanking(rows){const host=$('ranking');host.replaceChildren();const counts=new Map();for(const r of rows){const k=r.species||r.scientificName,old=counts.get(k)||{count:0,label:names[catalogKey(k)]||r.vernacularName||k};old.count++;counts.set(k,old)}const top=[...counts.entries()].sort((a,b)=>b[1].count-a[1].count).slice(0,10);if(!top.length){host.append(node('p','Inga fynd i urvalet.','empty'));return}for(const [k,v] of top){const row=node('div',null,'item'),main=node('div',null,'itemMain'),title=node('div',null,'itemTitle'),btn=node('button',v.label,'nameBtn'),bar=node('div',null,'bar'),fill=node('i');btn.type='button';btn.onclick=()=>{$('species').value=v.label;selectedKey=null;load()};title.append(btn);main.append(title,node('small',k,'muted'));fill.style.width=(100*v.count/top[0][1].count)+'%';bar.append(fill);main.append(bar);row.append(main,node('span',fmt(v.count),'count'),infoButton(()=>openBird({scientific:k,label:v.label})));host.append(row)}}
+async function liveRecent(region,signal,run,rc){const d=await fetchLive(7,region,0,signal);if(run!==seq||rc!==recentController)return;const host=$('recentList'),rows=liveRows(d).sort((a,b)=>b.eventDate.localeCompare(a.eventDate)),seen=new Set();host.replaceChildren();host.append(node('p',fmt(d.totalCount)+' matchande fynd · Artportalen. Senaste datum bland de returnerade fynden.','muted'));let shown=0;for(const r of rows){const k=r.species;if(seen.has(k))continue;seen.add(k);const card=node('div',null,'rarecard'),name=names[catalogKey(k)]||r.vernacularName||k,btn=node('button','Öppna artkort','secondary');btn.type='button';btn.onclick=()=>openBird({scientific:k,label:name,record:r});card.append(node('h4',name),node('p',r.eventDate+' · '+(r.stateProvince||'Sverige'),'muted'),btn);host.append(card);if(++shown===6)break}if(!shown)host.append(node('p','Inga fynd i det returnerade urvalet.','muted'))}
 async function load(){
   controller?.abort();
   controller = new AbortController();
@@ -625,7 +635,7 @@ async function load(){
   invalidateOptionalPanels();
   clearOutputs();
   $('load').disabled = true;
-  setStatus('Hämtar offentliga fynd från GBIF…');
+  $('totalLabel').textContent='Matchande fynd';$('rankingHeading').textContent='Topp 10 · rapporterade arter';$('rankingNote').textContent='Tryck på namnet för att filtrera eller på Info för artguide.';setStatus('Hämtar offentliga fågelfynd…');
   const activeController=controller;const timeout = setTimeout(() => activeController.abort(), 25000);
   try {
     const end = new Date();
@@ -642,6 +652,32 @@ async function load(){
     if(b){ const [w,s,e,n] = b; params.set('geometry', `POLYGON((${w} ${s},${e} ${s},${e} ${n},${w} ${n},${w} ${s}))`); }
 
     const typed = $('species').value.trim();
+    let fallback='';
+    const liveDays=Number($('days').value),liveScientific=typed?(localNames.get(typed.toLocaleLowerCase('sv'))||catalogKey(typed)):null,liveId=typed?nationalSpecies[catalogKey(liveScientific)]?.taxonId:0;
+    if([1,7,30].includes(liveDays)&&region!=='viewport'&&(!typed||Number.isInteger(liveId))){
+      try{
+        const data=await fetchLive(liveDays,region,liveId,signal);
+        if(run!==seq)return;
+        const all=liveRows(data),rows=all.filter(r=>Number.isFinite(r.decimalLatitude)&&Number.isFinite(r.decimalLongitude));
+        renderSummary(rows,data.totalCount);renderMap(rows,b);renderHotspots(rows);renderRecords(all);renderLiveRanking(all);
+        $('totalLabel').textContent='Matchande offentliga fynd · Artportalen';
+        $('rankingHeading').textContent='Topp 10 · i fyndurvalet';
+        $('rankingNote').textContent='Artportalen: högst 300 returnerade fynd, inte en fullständig ranking.';
+        const msg=data.startDate+' – '+data.endDate+' · '+fmt(data.totalCount)+' matchande fynd i Artportalen. '+fmt(all.length)+' i visat urval ('+fmt(rows.length)+' på kartan). Hämtat '+new Date(data.updatedAt).toLocaleTimeString('sv-SE',{timeZone:'Europe/Stockholm',hour:'2-digit',minute:'2-digit'})+'.';
+        setStatus(msg);
+        currentQuery={params:params.toString(),source:'live',region,days:liveDays};
+        $('recentNote').textContent='Aktuella rapporter från Artportalen i valt område. Urval, inte en raritetslista.';
+        $('recentLoad').disabled=false;
+        $('historyScope').textContent=$('region').selectedOptions[0].textContent+' · '+(typed||'Alla fåglar')+' · GBIF-historik';
+        try{
+          if(typed){const matched=await lookupSpeciesKey(liveScientific,signal);if(run!==seq)return;selectedKey=matched.usageKey;params.set('taxonKey',String(matched.usageKey))}
+          if(run!==seq)return;
+          currentQuery.params=params.toString();$('historyLoad').disabled=false;$('distributionLoad').disabled=false;$('rareLoad').disabled=false;
+        }catch{if(run===seq){$('historyScope').textContent='Historisk artmatchning i GBIF kunde inte göras. Livefynden visas ändå.';$('rareList').replaceChildren(node('p','GBIF-historik ej tillgänglig för denna sökning.','muted'))}}
+        return;
+      }catch(e){if(signal.aborted||run!==seq)throw e;fallback='Artportalen inte tillgänglig – visar GBIF i stället. '}
+    }else if([1,7,30].includes(liveDays)){fallback=region==='viewport'?'Eget kartutsnitt använder GBIF tills vidare. ':'Art-ID saknas i SLU-katalogen – visar GBIF. '}
+    $('totalLabel').textContent='Matchande fynd · GBIF';$('recentNote').textContent='Artportalens senaste fynd för fasta områden; eget kartutsnitt använder GBIF.';
     if(typed){
       let key = selectedKey;
       if(!key){
@@ -665,11 +701,11 @@ async function load(){
     renderRecords(rows);
     renderRanking(data, rows, run, signal);
 
-    currentQuery = {params: params.toString()};
+    currentQuery = {params: params.toString(),source:'gbif',region,days:Number($('days').value)};
     $('historyScope').textContent = `${$('region').selectedOptions[0].textContent} · ${typed || 'Alla fåglar'} · valbar historik`;
     $('historyLoad').disabled = false;$('distributionLoad').disabled=false;
     $('rareLoad').disabled = false;$('recentLoad').disabled=false;
-    setStatus(`${dateStr(start)} – ${dateStr(end)} · ${fmt(data.count)} matchande fynd. ${data.count > rows.length ? 'Kartan visar ett begränsat urval; topplistan använder GBIF:s statistik.' : 'Alla returnerade fynd i detta urval visas.'} GBIF kan ligga efter Artportalen.`);
+    setStatus(`${fallback}${dateStr(start)} – ${dateStr(end)} · ${fmt(data.count)} matchande fynd i GBIF. ${data.count > rows.length ? 'Kartan visar ett begränsat urval; topplistan använder GBIF:s statistik.' : 'Alla returnerade fynd i detta urval visas.'} GBIF kan ligga efter Artportalen.`);
   } catch(e){
     if(run === seq){
       setStatus(e.name === 'AbortError' ? 'Förfrågan avbröts eller tog för lång tid. Försök igen.' : 'Kunde inte hämta fynd: ' + e.message, true);
@@ -792,8 +828,8 @@ $('guideFilter').addEventListener('input', renderGuideList);
 $('guideOnlyFav').onclick = () => { guideOnlyFav = !guideOnlyFav; $('guideOnlyFav').textContent = guideOnlyFav ? 'Visa alla arter' : 'Visa favoriter'; renderGuideList(); };
 async function loadRecent(){
  if(!currentQuery)return;recentController?.abort();const rc=new AbortController();recentController=rc;const run=seq,el=$('recentList'),button=$('recentLoad');button.disabled=true;el.replaceChildren(node('p','Hämtar rapporterade fynd…','muted'));const timer=setTimeout(()=>rc.abort(),25000);
- try{const p=new URLSearchParams(currentQuery.params),end=new Date(),start=new Date(end.getTime()-6*86400000);p.set('eventDate',dateStr(start)+','+dateStr(end));p.set('taxonKey','212');p.set('limit','0');p.set('facet','speciesKey');p.set('facetLimit','600');const d=await json(base+'occurrence/search?'+p,rc.signal);if(run!==seq||rc!==recentController)return;const all=facets(d,'speciesKey');if(!all||all.length>=600)throw Error('Ofullständig artfördelning');const picks=all.filter(x=>x.count>=1&&x.count<=5).sort((a,b)=>a.count-b.count).slice(0,6);el.replaceChildren();if(!picks.length){el.append(node('p','Inga fyndtips matchar kriteriet. Data kan vara fördröjda.','muted'));return}
- for(const item of picks){const card=node('div',null,'rarecard'),name=node('h4','Art '+item.name),btn=node('button','Öppna artkort','secondary');btn.type='button';let scientific='',label='Art '+item.name;btn.onclick=()=>openBird({key:Number(item.name),scientific,label});card.append(name,node('p',fmt(item.count)+' rapporter · '+dateStr(start)+'–'+dateStr(end),'muted'),btn);el.append(card);try{const t=await lookupSpeciesMeta(item.name,rc.signal);if(run!==seq||rc!==recentController)return;scientific=t.canonicalName||t.scientificName||'';label=names[catalogKey(scientific)]||t.vernacularName||scientific||label;name.textContent=label}catch{if(rc.signal.aborted)throw new DOMException('Avbruten','AbortError')}}
+ try{if(currentQuery.region&&currentQuery.region!=='viewport'){try{await liveRecent(currentQuery.region,rc.signal,run,rc);return}catch(e){if(rc.signal.aborted)throw e;el.replaceChildren(node('p','Artportalen kunde inte hämtas. Visar GBIF-baserade tips.','muted'))}}const p=new URLSearchParams(currentQuery.params),end=new Date(),start=new Date(end.getTime()-6*86400000);p.set('eventDate',dateStr(start)+','+dateStr(end));p.set('taxonKey','212');p.set('limit','0');p.set('facet','speciesKey');p.set('facetLimit','600');const d=await json(base+'occurrence/search?'+p,rc.signal);if(run!==seq||rc!==recentController)return;const all=facets(d,'speciesKey');if(!all||all.length>=600)throw Error('Ofullständig artfördelning');const picks=all.filter(x=>x.count>=1&&x.count<=5).sort((a,b)=>a.count-b.count).slice(0,6);el.replaceChildren();if(!picks.length){el.append(node('p','Inga fyndtips matchar kriteriet. Data kan vara fördröjda.','muted'));return}
+ for(const item of picks){const card=node('div',null,'rarecard'),name=node('h4','Art '+item.name),btn=node('button','Öppna artkort','secondary');btn.type='button';let scientific='',label='Art '+item.name;btn.onclick=()=>openBird({key:Number(item.name),scientific,label});card.append(name,node('p',fmt(item.count)+' rapporter i GBIF · '+dateStr(start)+'–'+dateStr(end),'muted'),btn);el.append(card);try{const t=await lookupSpeciesMeta(item.name,rc.signal);if(run!==seq||rc!==recentController)return;scientific=t.canonicalName||t.scientificName||'';label=names[catalogKey(scientific)]||t.vernacularName||scientific||label;name.textContent=label}catch{if(rc.signal.aborted)throw new DOMException('Avbruten','AbortError')}}
  }catch(e){if(run===seq&&rc===recentController)el.replaceChildren(node('p','Fyndtips kunde inte hämtas. Prova igen eller välj ett mindre område.','muted'))}finally{clearTimeout(timer);if(run===seq&&rc===recentController)button.disabled=false}
 }
 function birdGroup(k){const g=k.split(' ')[0];for(const [group,genus] of Object.entries(groupGenus))if(genus.split(' ').includes(g))return group;return nationalSpecies[k]?.family||'Övriga fåglar'}
@@ -945,7 +981,7 @@ $('mapSearch').onclick = () => {
 };
 $('filters').addEventListener('submit', e => { e.preventDefault(); load(); });
 $('species').addEventListener('input', () => { selectedKey = null; });
-$('reset').onclick = () => { $('region').value='se'; $('days').value='30'; $('species').value=''; selectedKey=null; viewportBounds=null; load(); };
+$('reset').onclick = () => { $('region').value='se'; $('days').value='7'; $('species').value=''; selectedKey=null; viewportBounds=null; load(); };
 
 initMap();
 $('mapSearch').disabled=!map;
@@ -953,8 +989,7 @@ $('favCount').textContent = String(favorites.size);
 initBook();
 initRadar();
 renderGuideList();
-loadBirdCatalog().finally(()=>loadPhotoIndex());
-load();
+loadBirdCatalog().finally(()=>{loadPhotoIndex();load()});
 </script>
 </body>
 </html>
