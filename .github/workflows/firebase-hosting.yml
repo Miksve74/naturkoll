@@ -41,7 +41,7 @@ jobs:
           REFRESH_CATALOG: ${{ inputs.refresh_catalog }}
         run: |
           set -euo pipefail
-          if [ ! -f bird-catalog.json ] || [ "$REFRESH_CATALOG" = "true" ]; then
+          if [ ! -f bird-catalog.json ] || [ "$REFRESH_CATALOG" = "true" ] || ! python3 -c 'import json; assert json.load(open("bird-catalog.json"))["species"]["Parus major"]["taxonId"] == 103026'; then
             if ! python3 scripts/import-bird-catalog.py; then
               echo "::warning::SLU catalogue import unsuccessful; preserve the existing catalogue and display missing status honestly."
             fi
